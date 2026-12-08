@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding: 24px; }
+    .box { max-width: 960px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; width: 100%; }
+    button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1 id="appTitle">Painel Admin</h1>
+
+    <div id="authSection">
+      <div class="row">
+        <input id="email" type="email" placeholder="Seu e-mail" />
+        <input id="password" type="password" placeholder="Sua senha" />
+      </div>
+      <div class="row">
+        <button onclick="signIn()">Entrar</button>
+        <button style="background:#0f172a;" onclick="signUp()">Criar conta de lojista</button>
+      </div>
+    </div>
+
+    <div id="panelSection" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <span id="storeLink"></span>
+        <button style="width:auto;background:#64748b;" onclick="sb.auth.signOut().then(() => location.reload())">Sair</button>
+      </div>
+
+      <h3>Dados da sua Vitrine</h3>
+      <div class="row">
+        <input id="stName" placeholder="Nome da loja (ex: Goguen Colecionáveis)" />
+        <input id="stSlug" placeholder="Link curto (ex: goguen-colecionaveis)" />
+        <input id="stWa" placeholder="WhatsApp (55629...)" />
+        <input id="stZip" placeholder="CEP de origem" />
+      </div>
+      <button onclick="saveStore()">Salvar / Cadastrar Vitrine</button>
+
+            <h3 style="margin-top:24px;">Importar dados do seu goguen.json (1 clique)</h3>
+      <div class="row">
+        <input id="jsonImportFile" type="file" accept=".json,application/json" />
+        <button style="background:#0f172a;" onclick="importGoguenJson()">Importar Produtos e Fotos</button>
+      </div>
+      <div id="importStatus" style="font-size:0.9rem;color:#2563eb;margin-bottom:12px;"></div>
+
+      <h3 style="margin-top:24px;">Cadastrar Produto</h3>
+      <div class="row">
+        <input id="pName" placeholder="Nome do produto" />
+        <input id="pCat" placeholder="Categoria" />
+        <input id="pPrice" type="number" step="0.01" placeholder="Preço de venda (R$)" />
+        <input id="pQty" type="number" placeholder="Estoque" />
+        <input id="pFile" type="file" accept="image/*" />
+      </div>
+      <button onclick="addProduct()">Adicionar Produto</button>
+
+      <h3 style="margin-top:24px;">Produtos & Pedidos Recentes</h3>
+      <table>
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estoque</th></tr></thead>
+        <tbody id="prodList"></tbody>
+      </table>
+      <table>
+        <thead><tr><th>Pedido</th><th>Cliente</th><th>Canal</th><th>Status</th><th>Total</th></tr></thead>
+        <tbody id="orderList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const { appName, supabaseUrl, supabaseAnonKey } = window.APP_CONFIG;
+    document.getElementById("appTitle").textContent = `${appName} — Painel do Lojista`;
+    const sb = supabaseUrl ? window.supabase.createClient(supabaseUrl, supabaseAnonKey) : null;
+    let user = null, store = null;
+
+    async function checkSession() {
+      if (!sb) return alert("Configure supabaseUrl e supabaseAnonKey em config.js");
+      const { data } = await sb.auth.getUser();
+      if (data.user) {
+        user = data.user;
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("panelSection").classList.remove("hidden");
+        loadStore();
+      }
+    }
+
+    async function signIn() {
+      const { error } = await sb.auth.signInWithPassword({ email: email.value, password: password.value });
+      if (error) return alert(error.message);
+      async function importGoguenJson() {
+      if (!store) return alert("Salve sua vitrine primeiro.");
+      const file = document.getElementById("jsonImportFile").files[0];
+      if (!file) return alert("Selecione o arquivo goguen.json.");
+      const statusEl = document.getElementById("importStatus");
+      statusEl.textContent = "Lendo arquivo...";
+      const raw = JSON.parse(await file.text());
+
+      for (const cat of raw.categories || []) {
+        await sb.from("categories").upsert({ store_id: store.id, name: cat }, { onConflict: "store_id,name" });
+      }
+      for (const ch of raw.pricingChannels || []) {
+        await sb.from("pricing_channels").insert({
+          store_id: store.id, name: ch.name, fee: ch.fee || 0, fixed: ch.fixed || 0,
+          shipping: ch.shipping || 0, extra: ch.extra || 0, note: ch.note || ""
+        });
+      }
+
+      let count = 0;
+      const legacyMap = {};
+      for (const p of raw.products || []) {
+        statusEl.textContent = `Importando produto ${++count} de ${(raw.products || []).length}...`;
+        let image_url = "";
+        if (p.image && p.image.startsWith("data:image/")) {
+          const res = await fetch(p.image);
+          const blob = await res.blob();
+          const ext = blob.type.split("/")[1] || "jpg";
+          const path = `${store.id}/${p.sku || p.id}.${ext}`;
+          const { error: upErr } = await sb.storage.from("product-images").upload(path, blob, { upsert: true });
+          if (!upErr) image_url = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+        }
+        const { data: inserted } = await sb.from("products").insert({
+          store_id: store.id, category_name: p.category || "GERAL", subcategory: p.subcategory || "",
+          name: p.name, sku: p.sku || "", qty: p.qty || 0, min_qty: p.min || 1,
+          cost: p.cost || 0, inbound_freight: p.inboundFreight || 0, supplies: p.supplies || 0,
+          outbound_freight: p.outboundFreight || 0, sale_price: p.sale || 0, image_url, notes: p.notes || ""
+        }).select().single();
+        if (inserted) legacyMap[p.id] = inserted.id;
+      }
+
+      for (const m of raw.movements || []) {
+        await sb.from("movements").insert({
+          store_id: store.id, product_id: legacyMap[m.productId] || null,
+          date: m.date, type: m.type, qty: m.qty, note: m.note || ""
+        });
+      }
+      statusEl.textContent = `Concluído! ${count} produtos importados com sucesso.`;
+      loadProductsAndOrders();
+    }
+
+    checkSession();
+    }
+
+    async function signUp() {
+      const { error } = await sb.auth.signUp({ email: email.value, password: password.value });
+      if (error) return alert(error.message);
+      alert("Conta criada! Verifique seu e-mail ou faça login.");
+    }
+
+    async function loadStore() {
+      const { data } = await sb.from("stores").select("*").eq("owner_id", user.id).maybeSingle();
+      if (data) {
+        store = data;
+        stName.value = data.name; stSlug.value = data.slug; stWa.value = data.whatsapp; stZip.value = data.origin_zip;
+        document.getElementById("storeLink").innerHTML = `Sua vitrine: <a href="./vitrine.html?loja=${data.slug}" target="_blank">vitrine.html?loja=${data.slug}</a>`;
+        loadProductsAndOrders();
+      }
+    }
+
+    async function saveStore() {
+      const payload = {
+        owner_id: user.id,
+        name: stName.value.trim(),
+        slug: stSlug.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-"),
+        whatsapp: stWa.value.replace(/\D/g, ""),
+        origin_zip: stZip.value.replace(/\D/g, ""),
+      };
+      const { data, error } = await sb.from("stores").upsert(store ? { id: store.id, ...payload } : payload).select().single();
+      if (error) return alert(error.message);
+      store = data;
+      alert("Vitrine salva!");
+      loadStore();
+    }
+
+    async function addProduct() {
+      if (!store) return alert("Cadastre sua vitrine primeiro.");
+      let image_url = "";
+      const file = document.getElementById("pFile").files[0];
+      if (file) {
+        const path = `${store.id}/${Date.now()}-${file.name}`;
+        const { error: upErr } = await sb.storage.from("product-images").upload(path, file);
+        if (!upErr) image_url = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+      }
+      const { error } = await sb.from("products").insert({
+        store_id: store.id,
+        name: pName.value,
+        category_name: pCat.value || "GERAL",
+        sale_price: Number(pPrice.value || 0),
+        qty: Number(pQty.value || 0),
+        image_url,
+      });
+      if (error) return alert(error.message);
+      loadProductsAndOrders();
+    }
+
+    async function loadProductsAndOrders() {
+      const { data: prods } = await sb.from("products").select("*").eq("store_id", store.id).order("created_at", { ascending: false });
+      prodList.innerHTML = (prods || []).map(p => `<tr><td>${p.name}</td><td>${p.category_name}</td><td>R$ ${Number(p.sale_price).toFixed(2)}</td><td>${p.qty}</td></tr>`).join("");
+
+      const { data: orders } = await sb.from("orders").select("*").eq("store_id", store.id).order("created_at", { ascending: false }).limit(20);
+      orderList.innerHTML = (orders || []).map(o => `<tr><td>#${o.order_code}</td><td>${o.customer_name}</td><td>${o.checkout_channel}</td><td>${o.payment_status}</td><td>R$ ${Number(o.total).toFixed(2)}</td></tr>`).join("");
+    }
+
+    async function importGoguenJson() {
+      if (!store) return alert("Salve sua vitrine primeiro.");
+      const file = document.getElementById("jsonImportFile").files[0];
+      if (!file) return alert("Selecione o arquivo goguen.json.");
+      const statusEl = document.getElementById("importStatus");
+      statusEl.textContent = "Lendo arquivo...";
+      const raw = JSON.parse(await file.text());
+
+      for (const cat of raw.categories || []) {
+        await sb.from("categories").upsert({ store_id: store.id, name: cat }, { onConflict: "store_id,name" });
+      }
+      for (const ch of raw.pricingChannels || []) {
+        await sb.from("pricing_channels").insert({
+          store_id: store.id, name: ch.name, fee: ch.fee || 0, fixed: ch.fixed || 0,
+          shipping: ch.shipping || 0, extra: ch.extra || 0, note: ch.note || ""
+        });
+      }
+
+      let count = 0;
+      const legacyMap = {};
+      for (const p of raw.products || []) {
+        statusEl.textContent = `Importando produto ${++count} de ${(raw.products || []).length}...`;
+        let image_url = "";
+        if (p.image && p.image.startsWith("data:image/")) {
+          const res = await fetch(p.image);
+          const blob = await res.blob();
+          const ext = blob.type.split("/")[1] || "jpg";
+          const path = `${store.id}/${p.sku || p.id}.${ext}`;
+          const { error: upErr } = await sb.storage.from("product-images").upload(path, blob, { upsert: true });
+          if (!upErr) image_url = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+        }
+        const { data: inserted } = await sb.from("products").insert({
+          store_id: store.id, category_name: p.category || "GERAL", subcategory: p.subcategory || "",
+          name: p.name, sku: p.sku || "", qty: p.qty || 0, min_qty: p.min || 1,
+          cost: p.cost || 0, inbound_freight: p.inboundFreight || 0, supplies: p.supplies || 0,
+          outbound_freight: p.outboundFreight || 0, sale_price: p.sale || 0, image_url, notes: p.notes || ""
+        }).select().single();
+        if (inserted) legacyMap[p.id] = inserted.id;
+      }
+
+      for (const m of raw.movements || []) {
+        await sb.from("movements").insert({
+          store_id: store.id, product_id: legacyMap[m.productId] || null,
+          date: m.date, type: m.type, qty: m.qty, note: m.note || ""
+        });
+      }
+      statusEl.textContent = `Concluído! ${count} produtos importados com sucesso.`;
+      loadProductsAndOrders();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine Online</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--card); border-bottom: 1px solid #e2e8f0; padding: 14px 20px; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .controls { display: flex; gap: 10px; flex: 1; max-width: 540px; }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    input, select { width: 100%; background: #fff; }
+    button { background: var(--primary); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 210px; object-fit: contain; background: #f1f5f9; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-top: auto; }
+    .drawer { position: fixed; right: 0; top: 0; bottom: 0; width: 380px; max-width: 100%; background: #fff; box-shadow: -4px 0 24px rgba(0,0,0,.15); padding: 20px; display: none; flex-direction: column; gap: 12px; z-index: 20; overflow-y: auto; }
+    .drawer.open { display: flex; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding: 8px 0; font-size: 0.9rem; }
+    .btn-wa { background: #16a34a; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="storeName">Carregando vitrine...</div>
+    <div class="controls">
+      <input id="searchInput" placeholder="Buscar produto..." oninput="renderProducts()" />
+      <select id="catSelect" onchange="renderProducts()"><option value="">Todas categorias</option></select>
+    </div>
+    <button onclick="toggleCart(true)">Carrinho (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <div id="statusMsg"></div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <aside class="drawer" id="cartDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Seu Pedido</h2>
+      <button style="background:#64748b;" onclick="toggleCart(false)">Fechar</button>
+    </div>
+    <div id="cartItems"></div>
+    <strong id="cartTotal">Total: R$ 0,00</strong>
+    <input id="custName" placeholder="Seu nome completo" />
+    <input id="custWa" placeholder="Seu WhatsApp (com DDD)" />
+    <input id="custZip" placeholder="CEP para entrega" />
+    <input id="custAddr" placeholder="Endereço completo + número" />
+    <button onclick="checkout('site')">Finalizar e Pagar no Site (Pix)</button>
+    <button class="btn-wa" onclick="checkout('whatsapp')">Enviar Pedido no WhatsApp</button>
+    <div id="pixBox" style="font-size:0.85rem;word-break:break-all;"></div>
+  </aside>
+
+  <script>
+    const { supabaseUrl, supabaseAnonKey } = window.APP_CONFIG;
+    const sb = supabaseUrl ? window.supabase.createClient(supabaseUrl, supabaseAnonKey) : null;
+    const slug = new URLSearchParams(location.search).get("loja") || "goguen-colecionaveis";
+    let store = null, products = [], cart = [];
+
+    async function init() {
+      if (!sb) {
+        document.getElementById("statusMsg").textContent = "Configure supabaseUrl e supabaseAnonKey em config.js.";
+        return;
+      }
+      const { data: s } = await sb.from("stores").select("*").eq("slug", slug).single();
+      if (!s) { document.getElementById("storeName").textContent = "Loja não encontrada"; return; }
+      store = s;
+      document.title = s.name;
+      document.getElementById("storeName").textContent = s.name;
+      if (s.primary_color) document.documentElement.style.setProperty("--primary", s.primary_color);
+
+      const { data: prods } = await sb.from("public_vitrine_products").select("*").eq("store_id", s.id).order("name");
+      products = prods || [];
+      const cats = [...new Set(products.map(p => p.category_name))];
+      const sel = document.getElementById("catSelect");
+      cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("catSelect").value;
+      const list = products.filter(p => (!cat || p.category_name === cat) && p.name.toLowerCase().includes(q));
+      document.getElementById("productGrid").innerHTML = list.map(p => `
+        <div class="card">
+          <img src="${p.image_url || 'https://placehold.co/300x210?text=Sem+Foto'}" alt="${p.name}" />
+          <div class="card-body">
+            <small style="color:var(--muted)">${p.category_name}${p.subcategory ? ' • ' + p.subcategory : ''}</small>
+            <strong>${p.name}</strong>
+            <div class="price">R$ ${Number(p.sale_price).toFixed(2).replace('.', ',')}</div>
+            <button ${p.qty <= 0 ? 'disabled' : ''} onclick="addToCart('${p.id}')">
+              ${p.qty <= 0 ? 'Esgotado' : 'Adicionar ao carrinho'}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      const existing = cart.find(c => c.product_id === id);
+      if (existing) { if (existing.qty < prod.qty) existing.qty++; }
+      else cart.push({ product_id: id, name: prod.name, price: Number(prod.sale_price), qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function updateCartUI() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartItems").innerHTML = cart.map((i, idx) => `
+        <div class="cart-item">
+          <span>${i.qty}x ${i.name}</span>
+          <span>R$ ${(i.qty * i.price).toFixed(2)} <a href="#" onclick="cart.splice(${idx},1);updateCartUI();return false;">✕</a></span>
+        </div>
+      `).join("");
+      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById("cartTotal").textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function toggleCart(open) { document.getElementById("cartDrawer").classList.toggle("open", open); }
+
+    async function checkout(channel) {
+      if (!cart.length) return alert("Carrinho vazio.");
+      const customer = {
+        name: document.getElementById("custName").value.trim(),
+        whatsapp: document.getElementById("custWa").value.trim(),
+        zip: document.getElementById("custZip").value.trim(),
+        address: document.getElementById("custAddr").value.trim(),
+      };
+      if (!customer.name || !customer.whatsapp) return alert("Informe seu nome e WhatsApp.");
+
+      const res = await fetch(`${supabaseUrl}/functions/v1/checkout-pix`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": supabaseAnonKey },
+        body: JSON.stringify({ store_slug: store.slug, customer, items: cart, channel })
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || "Erro ao registrar pedido.");
+
+      if (channel === "whatsapp") {
+        const resumo = cart.map(i => `• ${i.qty}x ${i.name} (R$ ${(i.qty*i.price).toFixed(2)})`).join("\n");
+        const msg = encodeURIComponent(`Olá! Pedido #${data.order.order_code} na ${store.name}:\n${resumo}\nTotal: R$ ${Number(data.order.total).toFixed(2)}\nCliente: ${customer.name}\nCEP: ${customer.zip}\nEndereço: ${customer.address}`);
+        window.open(`https://wa.me/${store.whatsapp}?text=${msg}`, "_blank");
+      } else if (data.payment?.qr_code) {
+        document.getElementById("pixBox").innerHTML = `<p><strong>Pix Copia e Cola (Pedido #${data.order.order_code}):</strong></p><code>${data.payment.qr_code}</code>`;
+      } else {
+        alert(`Pedido #${data.order.order_code} registrado!`);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
