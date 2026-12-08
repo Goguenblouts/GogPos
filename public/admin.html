@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel Admin</title>
+  <title>GogPos — Sistema ERP</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding: 24px; }
-    .box { max-width: 960px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    body { margin: 0; background: #090512; color: #f8fafc; padding: 24px; }
+    .box { max-width: 960px; margin: 0 auto; background: #130d24; border: 1px solid #2e1d52; padding: 24px; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,.45); }
     .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; width: 100%; }
-    button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #3b2667; background: #1c1333; color: #f8fafc; width: 100%; }
+    button { background: #9333ea; color: #fff; border: none; font-weight: 600; cursor: pointer; }
     table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2e1d52; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1 id="appTitle">Painel Admin</h1>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #2e1d52;"><img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" style="height:54px;border-radius:8px;object-fit:contain;" /><span id="appTitle" style="font-size:0.95rem;color:#c084fc;font-weight:600;">GogPos — Painel do Lojista</span></div>
 
     <div id="authSection">
       <div class="row">
@@ -53,7 +53,7 @@
         <input id="jsonImportFile" type="file" accept=".json,application/json" />
         <button style="background:#0f172a;" onclick="importGoguenJson()">Importar Produtos e Fotos</button>
       </div>
-      <div id="importStatus" style="font-size:0.9rem;color:#2563eb;margin-bottom:12px;"></div>
+      <div id="importStatus" style="font-size:0.9rem;color:#c084fc;margin-bottom:12px;"></div>
 
       <h3 style="margin-top:24px;">Cadastrar Produto</h3>
       <div class="row">
