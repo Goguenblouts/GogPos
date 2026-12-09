@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#1e063b" />
   <link rel="icon" type="image/png" href="./assets/goguen-icone.png" />
-  <title>GOGUEN Colecionáveis | Loja Oficial</title>
+  <title>Vitrine Online | GogPos</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <style>
@@ -183,6 +183,13 @@
     .social-btn { background: #2b1354; border: 1px solid #4c2889; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
     .social-btn:hover { background: #3b1a73; }
     .footer-bottom { padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11px; color: #9c93b5; align-items: center; }
+  
+    .top-banner-wrap { max-width: 1440px; margin: 18px auto 0; padding: 0 24px; }
+    .top-banner-wrap img { width: 100%; max-height: 290px; object-fit: cover; border-radius: 14px; display: block; box-shadow: 0 8px 24px rgba(19,3,41,0.12); border: 1px solid var(--border); }
+    .side-banners { display: grid; gap: 12px; margin-top: 16px; }
+    .side-banners img { width: 100%; border-radius: 12px; display: block; object-fit: cover; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(19,3,41,0.08); transition: transform .15s; }
+    .side-banners a:hover img, .top-banner-wrap a:hover img { transform: translateY(-2px); }
+    @media (max-width: 900px) { .top-banner-wrap { padding: 0 14px; } }
   </style>
 </head>
 <body>
@@ -191,7 +198,7 @@
       <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
         <span class="mark"><img id="storeLogoImg" src="./assets/goguen-icone.png" alt="Logo da loja" /></span>
         <span>
-          <span class="brand-name" id="storeName">GOGUEN COLECIONÁVEIS</span>
+          <span class="brand-name" id="storeName">Carregando loja...</span>
           <span class="brand-sub" id="storeSub">Peças selecionadas · Loja Oficial</span>
         </span>
       </a>
@@ -212,9 +219,10 @@
     </div>
   </section>
 
+  <div id="topBannerWrap" class="top-banner-wrap" style="display:none;"></div>
   <div class="bar" id="top">
     <div>
-      <h1 id="catalogHeading">Catálogo Geek &amp; Colecionáveis</h1>
+      <h1 id="catalogHeading">Catálogo de Produtos</h1>
       <small id="productCount">Carregando produtos...</small>
     </div>
     <div class="filters">
@@ -235,6 +243,7 @@
       <p class="side-title" id="subTitle" style="display:none;">Linhas / Franquias</p>
       <div class="side-list" id="sideSubcategories"></div>
       <label class="stock-check"><input type="checkbox" id="onlyInStock" onchange="renderProducts()" /> Mostrar só em estoque</label>
+      <div id="sideBannersWrap" class="side-banners" style="display:none;"></div>
     </aside>
     <main class="product-grid" id="productGrid"></main>
   </div>
@@ -300,7 +309,7 @@
     <div class="site-footer-inner">
       <div class="footer-grid">
         <div>
-          <h4 id="footerStore">GOGUEN COLECIONÁVEIS</h4>
+          <h4 id="footerStore">Loja Online</h4>
           <p id="footerDesc">Produtos selecionados com envio seguro para todo o Brasil.</p>
           <p id="footerLegal" style="display:none;"></p>
           <p id="footerCity" style="display:none;"></p>
@@ -422,6 +431,40 @@
       }
       const cp = document.getElementById("footerCopy");
       if (cp) cp.textContent = `© ${new Date().getFullYear()} ${ft.legalName || s.name} — Todos os direitos reservados.`;
+      renderStoreBanners(ft.banners || {});
+    }
+
+    function renderStoreBanners(bn) {
+      const topEl = document.getElementById("topBannerWrap");
+      if (topEl) {
+        if (bn.topUrl) {
+          topEl.style.display = "block";
+          const img = `<img src="${bn.topUrl}" alt="Banner promocional" />`;
+          topEl.innerHTML = bn.topLink ? `<a href="${bn.topLink}" target="_blank" rel="noopener">${img}</a>` : img;
+        } else {
+          topEl.style.display = "none";
+          topEl.innerHTML = "";
+        }
+      }
+      const sideEl = document.getElementById("sideBannersWrap");
+      if (sideEl) {
+        const list = [];
+        if (bn.side1Url) {
+          const img1 = `<img src="${bn.side1Url}" alt="Banner lateral 1" />`;
+          list.push(bn.side1Link ? `<a href="${bn.side1Link}" target="_blank" rel="noopener">${img1}</a>` : img1);
+        }
+        if (bn.side2Url) {
+          const img2 = `<img src="${bn.side2Url}" alt="Banner lateral 2" />`;
+          list.push(bn.side2Link ? `<a href="${bn.side2Link}" target="_blank" rel="noopener">${img2}</a>` : img2);
+        }
+        if (list.length) {
+          sideEl.style.display = "grid";
+          sideEl.innerHTML = list.join("");
+        } else {
+          sideEl.style.display = "none";
+          sideEl.innerHTML = "";
+        }
+      }
     }
 
     async function init() {
@@ -502,7 +545,7 @@
       else if (sort === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
       else if (sort === "name-desc") list.sort((a, b) => b.name.localeCompare(a.name, "pt-BR"));
 
-      document.getElementById("catalogHeading").textContent = selectedCat || "Catálogo Geek & Colecionáveis";
+      document.getElementById("catalogHeading").textContent = selectedCat || "Catálogo de Produtos";
       document.getElementById("productCount").textContent = `${list.length} produto(s) encontrado(s)`;
       const grid = document.getElementById("productGrid");
 

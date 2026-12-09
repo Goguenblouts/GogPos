@@ -71,11 +71,11 @@
         <input id="gpRegPass" type="password" placeholder="Crie uma senha (mín. 6 caracteres) *" autocomplete="new-password" />
         <button type="button" class="eye-btn" onclick="togglePassVis('gpRegPass', this)" title="Ver ou ocultar senha">👁</button>
       </div>
-      <input id="gpRegName" placeholder="Nome da loja * (ex: Goguen Colecionáveis)" oninput="autoFillRegSlug(this.value)" />
-      <input id="gpRegSlug" placeholder="Link curto * (ex: goguen-colecionaveis)" />
+      <input id="gpRegName" placeholder="Nome da loja * (ex: Minha Loja)" oninput="autoFillRegSlug(this.value)" />
+      <input id="gpRegSlug" placeholder="Link curto * (ex: minha-loja)" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <input id="gpRegWa" placeholder="WhatsApp * (55629...)" />
-        <input id="gpRegZip" placeholder="CEP origem * (75385002)" />
+        <input id="gpRegWa" placeholder="WhatsApp * (55119...)" />
+        <input id="gpRegZip" placeholder="CEP origem * (00000000)" />
       </div>
       <input id="gpRegCnpj" placeholder="CNPJ (opcional)" />
       <button type="button" onclick="gpSignUp()">Criar conta e cadastrar loja</button>
@@ -120,10 +120,10 @@
       <span style="font-size:1rem;color:#c084fc;font-weight:600;">Configure sua Vitrine</span>
     </div>
     <div class="gogpos-auth-stack">
-      <input id="gpStName" placeholder="Nome da loja (ex: Goguen Colecionáveis)" />
-      <input id="gpStSlug" placeholder="Link curto (ex: goguen-colecionaveis)" />
-      <input id="gpStWa" placeholder="WhatsApp com DDD (ex: 5562986369673)" />
-      <input id="gpStZip" placeholder="CEP de origem (ex: 75385002)" />
+      <input id="gpStName" placeholder="Nome da loja (ex: Minha Loja)" />
+      <input id="gpStSlug" placeholder="Link curto (ex: minha-loja)" />
+      <input id="gpStWa" placeholder="WhatsApp com DDD (ex: 5511999999999)" />
+      <input id="gpStZip" placeholder="CEP de origem (ex: 00000000)" />
       <button type="button" onclick="gpSaveInitialStore()">Salvar Vitrine e Abrir ERP</button>
       <button type="button" class="sec" onclick="gogposLogout()">Sair</button>
     </div>
@@ -140,7 +140,7 @@
   <button data-page="pricing" title="Formar preço"><span class="ico">％</span><span class="label">Formar preço</span></button>
   <button data-page="settings" title="Configurações"><span class="ico">⚙</span><span class="label">Configurações</span></button>
 </nav><input hidden type="file" id="restoreFile" accept=".json"><div class="sidefoot"><span id="sideStoreName">GogPos ERP</span><br><b style="color:#c084fc">Sincronizado na nuvem</b><button type="button" onclick="gogposLogout()" style="margin-top:10px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid #3b2667;background:#1c1333;color:#e9d5ff;font-weight:700;cursor:pointer;">⎋ Sair da conta</button></div></aside><main class="main"><div class="top"><div class="crumb"><span id="crumbStore">GogPos</span> <span style="color:#c3c4cf"> / </span> <span id="crumb">Visão geral</span></div><div class="topright"><span class="today" id="today"></span><span id="erpStoreSub" style="background:#f3e8ff;color:#6b21a8;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">Minha Loja</span><div class="avatar" id="cloudAvatar" title="Conta logada">G</div><button class="btn" type="button" onclick="gogposLogout()" style="padding:7px 12px;font-size:12px">Sair</button></div></div>
-<section class="view active" id="view-dashboard"><div class="pagehead"><div><h1>Visão geral</h1><p>Um panorama rápido do seu negócio de colecionáveis.</p></div><div class="actions"><button class="btn" onclick="openModal('movement')">⇄ &nbsp;Registrar saída</button><button class="btn primary" onclick="openModal('purchase')">＋ &nbsp;Nova compra</button></div></div><div class="stats" id="stats"></div><div class="dashgrid"><div class="card"><div class="cardhead"><div><h3>Movimentação do estoque</h3><span>Entradas e saídas nos últimos 7 dias</span></div><span id="chartTotal"></span></div><div class="chart"><svg viewBox="0 0 620 170" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7566e9" stop-opacity=".22"/><stop offset="1" stop-color="#7566e9" stop-opacity="0"/></linearGradient></defs><g id="chartGrid"></g><path id="chartArea" class="area" d=""/><path id="chartLine" class="linechart" d=""/><g id="chartLabels"></g></svg></div><div class="legend"><span><i class="dot"></i>Itens movimentados</span></div></div><div class="card"><div class="cardhead"><div><h3>Estoque por categoria</h3><span>Distribuição dos itens cadastrados</span></div></div><div class="donutrow"><div class="donut" id="donut"><div class="donutlabel"><span id="donutTotal">0</span><small>unidades</small></div></div><div class="legendlist" id="categoryLegend"></div></div></div></div><div class="card tablecard"><div class="cardhead"><div><h3>Estoque para acompanhar</h3><span>Itens com baixo estoque ou sem unidades</span></div><span class="textpurple" onclick="navigate('products')">Ver produtos →</span></div><div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Situação</th><th>Preço de venda</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div></section>
+<section class="view active" id="view-dashboard"><div class="pagehead"><div><h1>Visão geral</h1><p>Um panorama rápido da sua operação.</p></div><div class="actions"><button class="btn" onclick="openModal('movement')">⇄ &nbsp;Registrar saída</button><button class="btn primary" onclick="openModal('purchase')">＋ &nbsp;Nova compra</button></div></div><div class="stats" id="stats"></div><div class="dashgrid"><div class="card"><div class="cardhead"><div><h3>Movimentação do estoque</h3><span>Entradas e saídas nos últimos 7 dias</span></div><span id="chartTotal"></span></div><div class="chart"><svg viewBox="0 0 620 170" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7566e9" stop-opacity=".22"/><stop offset="1" stop-color="#7566e9" stop-opacity="0"/></linearGradient></defs><g id="chartGrid"></g><path id="chartArea" class="area" d=""/><path id="chartLine" class="linechart" d=""/><g id="chartLabels"></g></svg></div><div class="legend"><span><i class="dot"></i>Itens movimentados</span></div></div><div class="card"><div class="cardhead"><div><h3>Estoque por categoria</h3><span>Distribuição dos itens cadastrados</span></div></div><div class="donutrow"><div class="donut" id="donut"><div class="donutlabel"><span id="donutTotal">0</span><small>unidades</small></div></div><div class="legendlist" id="categoryLegend"></div></div></div></div><div class="card tablecard"><div class="cardhead"><div><h3>Estoque para acompanhar</h3><span>Itens com baixo estoque ou sem unidades</span></div><span class="textpurple" onclick="navigate('products')">Ver produtos →</span></div><div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Situação</th><th>Preço de venda</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div></section>
 <section class="view" id="view-products">
   <div class="subtabs">
     <button type="button" class="subtab active" data-sub="products" onclick="switchSubtab('products','products')">Produtos</button>
@@ -190,7 +190,7 @@
   </div>
   <div class="subpanel active" id="sub-finance"><div class="pagehead"><div><h1>Financeiro</h1><p>Controle contas a pagar, contas a receber e vendas a prazo.</p></div><div class="actions"><button class="btn" onclick="openModal('account','payable')">＋ &nbsp;Conta a pagar</button><button class="btn primary" onclick="openModal('account','receivable')">＋ &nbsp;Conta a receber</button></div></div><div class="stats" id="financeStats"></div><div class="toolbar"><div class="filters"><select id="financeFilter" onchange="renderFinance()"><option value="all">Todas as contas</option><option value="payable">A pagar</option><option value="receivable">A receber</option><option value="open">Em aberto</option><option value="paid">Pagas/recebidas</option></select></div></div><div class="card tablecard"><div class="tablewrap"><table><thead><tr><th>Tipo</th><th>Descrição</th><th>Cliente / fornecedor</th><th>Vencimento</th><th>Valor</th><th>Situação</th><th></th></tr></thead><tbody id="financeRows"></tbody></table></div></div></div>
   <div class="subpanel" id="sub-cash"><div class="pagehead"><div><h1>Caixa</h1><p>Acompanhe abertura, entradas, retiradas e fechamento do caixa.</p></div><div class="actions" id="cashActions"></div></div><div class="stats" id="cashStats"></div><div class="toolbar"><span id="cashStatus" style="color:var(--muted);font-size:12px"></span></div><div class="card tablecard"><div class="tablewrap"><table><thead><tr><th>Data</th><th>Movimento</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="cashRows"></tbody></table></div></div></div>
-  <div class="subpanel" id="sub-reports"><div class="pagehead"><div><h1>Relatórios</h1><p>Consulte e exporte relatórios para acompanhar seu negócio.</p></div><div class="actions"><button class="btn primary" onclick="exportReport()">⇩ &nbsp;Exportar CSV</button></div></div><div class="card" style="padding:16px;margin-bottom:15px"><div class="toolbar" style="margin:0"><div class="filters"><select id="reportType" onchange="runReport()"><option value="sales">Vendas</option><option value="products">Produtos e catálogo</option><option value="purchases">Compras</option><option value="stock">Posição de estoque</option><option value="movements">Movimentações</option></select><input class="search" id="reportFrom" type="date" aria-label="Data inicial" onchange="runReport()"><input class="search" id="reportTo" type="date" aria-label="Data final" onchange="runReport()"></div><span id="reportSummary" style="color:var(--muted);font-size:12px"></span></div></div><div class="card tablecard"><div class="tablewrap"><table><thead id="reportHead"></thead><tbody id="reportRows"></tbody></table></div></div></div>
+  <div class="subpanel" id="sub-reports"><div class="pagehead"><div><h1>Relatórios</h1><p>Consulte e exporte relatórios, Kardex de estoque e histórico de clientes.</p></div><div class="actions"><button class="btn" onclick="printReport()">🖨 &nbsp;Imprimir / PDF</button><button class="btn primary" onclick="exportReport()">⇩ &nbsp;Exportar CSV</button></div></div><div class="card" style="padding:16px;margin-bottom:15px"><div class="toolbar" style="margin:0"><div class="filters"><select id="reportType" onchange="runReport()"><option value="sales">Vendas</option><option value="kardex">Kardex (Movimentação por produto)</option><option value="customers">Clientes &amp; Compras</option><option value="purchases">Compras</option><option value="stock">Posição de estoque</option><option value="products">Produtos e catálogo</option><option value="movements">Movimentações gerais</option></select><select id="reportProduct" onchange="runReport()" style="display:none"><option value="">Todos os produtos</option></select><input class="search" id="reportFrom" type="date" aria-label="Data inicial" onchange="runReport()"><input class="search" id="reportTo" type="date" aria-label="Data final" onchange="runReport()"></div><span id="reportSummary" style="color:var(--muted);font-size:12px"></span></div></div><div class="card tablecard"><div class="tablewrap"><table><thead id="reportHead"></thead><tbody id="reportRows"></tbody></table></div></div></div>
 </section>
 
 
@@ -199,10 +199,10 @@
 <div class="card quick" style="margin-bottom:16px">
   <h3>Minha Vitrine Online (GogPos)</h3>
   <div class="formgrid" style="margin-top:10px">
-    <div class="field"><label>Nome da loja</label><input id="cfgStoreName" placeholder="Ex: Goguen Colecionáveis"></div>
-    <div class="field"><label>Link curto (slug)</label><input id="cfgStoreSlug" placeholder="Ex: goguen-colecionaveis"></div>
-    <div class="field"><label>WhatsApp da vitrine</label><input id="cfgStoreWa" placeholder="5562986369673"></div>
-    <div class="field"><label>CEP de origem</label><input id="cfgStoreZip" placeholder="75385002"></div>
+    <div class="field"><label>Nome da loja</label><input id="cfgStoreName" placeholder="Ex: Minha Loja"></div>
+    <div class="field"><label>Link curto (slug)</label><input id="cfgStoreSlug" placeholder="Ex: minha-loja"></div>
+    <div class="field"><label>WhatsApp da vitrine</label><input id="cfgStoreWa" placeholder="5511999999999"></div>
+    <div class="field"><label>CEP de origem</label><input id="cfgStoreZip" placeholder="00000000"></div>
     <div class="field"><label>Cor principal da vitrine</label><input id="cfgStoreColor" type="color" value="#7c3aed" style="height:40px;padding:4px"></div>
     <div class="field"><label>Logo da loja (PNG/JPG)</label><input id="cfgStoreLogo" type="file" accept="image/*"></div>
   </div>
@@ -218,13 +218,13 @@
   <p>Preencha apenas o que deseja exibir no rodapé da sua loja. Alterações de <b>CNPJ</b>, <b>Razão Social</b> ou <b>Slug</b> pedem confirmação de segurança.</p>
   <div class="formgrid" style="margin-top:10px">
     <div class="field"><label>CNPJ</label><input id="cfgCnpj" placeholder="00.000.000/0001-00"></div>
-    <div class="field"><label>Razão Social / Nome oficial</label><input id="cfgLegalName" placeholder="Ex: Goguen Colecionáveis LTDA"></div>
+    <div class="field"><label>Razão Social / Nome oficial</label><input id="cfgLegalName" placeholder="Ex: Minha Loja LTDA"></div>
     <div class="field"><label>E-mail de atendimento</label><input id="cfgContactEmail" placeholder="contato@sualoja.com.br"></div>
     <div class="field"><label>Horário de atendimento</label><input id="cfgHours" placeholder="Seg a Sex, 09h às 18h"></div>
-    <div class="field"><label>Cidade / UF</label><input id="cfgCityUf" placeholder="Trindade / GO"></div>
-    <div class="field"><label>Instagram (@ ou link)</label><input id="cfgInstagram" placeholder="@goguencolecionaveis"></div>
+    <div class="field"><label>Cidade / UF</label><input id="cfgCityUf" placeholder="Ex: São Paulo / SP"></div>
+    <div class="field"><label>Instagram (@ ou link)</label><input id="cfgInstagram" placeholder="@sualoja"></div>
     <div class="field"><label>Outra rede social (TikTok / YouTube)</label><input id="cfgSocialExtra" placeholder="https://..."></div>
-    <div class="field"><label>Descrição curta no rodapé</label><input id="cfgFooterDesc" placeholder="Action figures e colecionáveis com envio para todo o Brasil."></div>
+    <div class="field"><label>Descrição curta no rodapé</label><input id="cfgFooterDesc" placeholder="Produtos selecionados com envio para todo o Brasil."></div>
     <div class="field full">
       <label>Formas de pagamento exibidas no rodapé</label>
       <div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px;">
@@ -236,6 +236,22 @@
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
     <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar personalização e rodapé</button>
+  </div>
+</div>
+
+<div class="card quick" style="margin-bottom:16px">
+  <h3>Banners da Vitrine (Topo e Laterais)</h3>
+  <p>Envie imagens promocionais para destacar lançamentos, cupons ou frete grátis na sua loja.</p>
+  <div class="formgrid" style="margin-top:10px">
+    <div class="field"><label>Banner Principal (Topo — ex: 1400×320)</label><input id="cfgTopBannerFile" type="file" accept="image/*"><small id="cfgTopBannerStatus" style="color:var(--muted)"></small></div>
+    <div class="field"><label>Link do Banner Principal (opcional)</label><div style="display:flex;gap:6px"><input id="cfgTopBannerLink" placeholder="https://... ou #produtos"><button type="button" class="btn" onclick="clearBanner('top')">Limpar</button></div></div>
+    <div class="field"><label>Banner Lateral 1 (ex: 320×420)</label><input id="cfgSideBanner1File" type="file" accept="image/*"><small id="cfgSideBanner1Status" style="color:var(--muted)"></small></div>
+    <div class="field"><label>Link do Banner Lateral 1 (opcional)</label><div style="display:flex;gap:6px"><input id="cfgSideBanner1Link" placeholder="https://..."><button type="button" class="btn" onclick="clearBanner('side1')">Limpar</button></div></div>
+    <div class="field"><label>Banner Lateral 2 (ex: 320×420)</label><input id="cfgSideBanner2File" type="file" accept="image/*"><small id="cfgSideBanner2Status" style="color:var(--muted)"></small></div>
+    <div class="field"><label>Link do Banner Lateral 2 (opcional)</label><div style="display:flex;gap:6px"><input id="cfgSideBanner2Link" placeholder="https://..."><button type="button" class="btn" onclick="clearBanner('side2')">Limpar</button></div></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar banners na vitrine</button>
   </div>
 </div>
 <div class="notice">As taxas de marketplace mudam e podem variar por categoria, logística, programas e campanhas. Confira os valores atuais antes de formar seu preço.</div><div class="card tablecard" style="margin-bottom:16px"><div class="cardhead"><div><h3>Perfis de taxas por canal</h3><span>Edite os valores usados pela calculadora</span></div><div class="actions"><button class="btn" onclick="openModal('rate')">＋ Novo canal</button><button class="btn primary" onclick="saveMarketRates()">Salvar taxas</button></div></div><div class="tablewrap"><table><thead><tr><th>Canal</th><th>Comissão %</th><th>Taxa extra %</th><th>Tarifa fixa</th><th>Frete pago por você</th><th></th></tr></thead><tbody id="marketRateRows"></tbody></table></div></div><div class="card quick" style="margin-bottom:16px"><h3>Backup e restauração</h3><p>Baixe uma cópia de segurança dos seus dados em JSON ou restaure um arquivo anterior.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="backupBtn">⇩ &nbsp;Exportar backup (.json)</button><button class="btn" type="button" id="restoreBtn">⇧ &nbsp;Restaurar backup</button></div></div><div class="card quick"><h3>Começar do zero</h3><p>Apaga produtos, categorias, fornecedores, compras, vendas, pedidos, clientes, vendedores, contas e histórico de caixa deste arquivo de dados. Os perfis de taxa serão mantidos.</p><button class="btn danger" onclick="resetOperation()">Zerar dados da operação</button></div></section>
@@ -277,9 +293,84 @@ function renderProducts(){let q=(document.getElementById('productSearch')?.value
 function renderPurchases(){let q=(document.getElementById('purchaseSearch')?.value||'').toLowerCase(),arr=[...db.purchases].sort((a,b)=>b.date.localeCompare(a.date)).filter(x=>{let p=product(x.productId),s=supplier(x.supplierId);return !q||`${p?.name||''} ${s?.name||''}`.toLowerCase().includes(q)});document.getElementById('purchaseCount').textContent=`${db.purchases.length} compras registradas`;document.getElementById('purchaseRows').innerHTML=arr.length?arr.map(x=>`<tr><td>${fmt(x.date)}</td><td>${esc(product(x.productId)?.name||'Produto removido')}</td><td>${esc(supplier(x.supplierId)?.name||'—')}</td><td>${x.qty}</td><td>${money(x.cost)}</td><td>${money(x.freight||0)}</td><td>${money(x.supplies||0)}</td><td><b>${money(x.qty*(x.cost+Number(x.freight||0)+Number(x.supplies||0)))}</b></td><td>${esc(x.note||'—')}</td></tr>`).join(''):emptyRow(9,'Nenhuma compra encontrada.')}
 function renderSales(){db.sales=db.sales||[];let q=(document.getElementById('salesSearch')?.value||'').toLowerCase(),arr=[...db.sales].sort((a,b)=>b.date.localeCompare(a.date)).filter(x=>`${product(x.productId)?.name||x.productName||''} ${x.customer||''} ${x.payment||''}`.toLowerCase().includes(q));let month=new Date().toISOString().slice(0,7),monthSales=db.sales.filter(x=>x.date?.slice(0,7)===month),monthTotal=monthSales.reduce((a,x)=>a+x.qty*x.unitPrice,0),items=monthSales.reduce((a,x)=>a+x.qty,0);document.getElementById('salesStats').innerHTML=`<div class="card stat"><div class="stathead">Vendas no mês <span class="stat-icon">▣</span></div><strong>${monthSales.length}</strong><small>vendas registradas</small></div><div class="card stat"><div class="stathead">Faturamento no mês <span class="stat-icon" style="background:#e4f7ef;color:#21936b">R$</span></div><strong>${money(monthTotal)}</strong><small>valor bruto das vendas</small></div><div class="card stat"><div class="stathead">Unidades vendidas <span class="stat-icon" style="background:#fff2db;color:#cb8c22">↗</span></div><strong>${items}</strong><small>unidades neste mês</small></div><div class="card stat"><div class="stathead">Ticket médio <span class="stat-icon">◉</span></div><strong>${money(monthSales.length?monthTotal/monthSales.length:0)}</strong><small>por venda no mês</small></div>`;document.getElementById('salesCount').textContent=`${arr.length} vendas registradas`;document.getElementById('salesRows').innerHTML=arr.length?arr.map(x=>`<tr><td>${fmt(x.date)}</td><td><div class="itemname"><div class="thumb">${productVisual(product(x.productId)||{emoji:'📦'})}</div>${esc(product(x.productId)?.name||x.productName||'Produto')}</div></td><td>${esc(x.customer||'Avulso')}</td><td>${x.qty}</td><td>${money(x.unitPrice)}</td><td><b>${money(x.qty*x.unitPrice)}</b></td><td>${esc(x.payment||'—')}</td><td>${esc(x.channel||'—')}</td><td>${x.status==='Estornada'?'<span class="pill gray">Estornada</span>':`<button class="iconbtn" title="Estornar venda" onclick="refundSale('${x.id}')">↶</button>`}</td></tr>`).join(''):emptyRow(9,'Nenhuma venda registrada.')}
 let reportExport=[];
-function runReport(){let kind=document.getElementById('reportType')?.value||'sales',from=document.getElementById('reportFrom')?.value||'',to=document.getElementById('reportTo')?.value||'',headers=[],rows=[];const inRange=d=>(!from||d>=from)&&(!to||d<=to);if(kind==='sales'){headers=['Data','Produto','Cliente','Vendedor','Quantidade','Preço unitário','Total','Pagamento','Canal','Situação'];rows=db.sales.filter(x=>inRange(x.date)).map(x=>[x.date,product(x.productId)?.name||x.productName||'Produto',x.customer||'Avulso',x.seller||'',x.qty,x.unitPrice,x.qty*x.unitPrice,x.payment||'',x.channel||'',x.status||'Concluída'])}else if(kind==='products'){headers=['Produto','SKU','Categoria','Linha / franquia','Estoque atual','Estoque mínimo','Custo unitário','Preço de venda','Valor em estoque'];rows=db.products.map(p=>[p.name,p.sku,p.category,p.subcategory||'',p.qty,p.min,p.cost,p.sale,p.qty*p.cost])}else if(kind==='purchases'){headers=['Data','Produto','Fornecedor','Quantidade','Custo item','Frete un.','Insumos un.','Total com custos','Observação'];rows=db.purchases.filter(x=>inRange(x.date)).map(x=>[x.date,product(x.productId)?.name||'Produto',supplier(x.supplierId)?.name||'',x.qty,x.cost,x.freight||0,x.supplies||0,x.qty*(x.cost+Number(x.freight||0)+Number(x.supplies||0)),x.note||''])}else if(kind==='stock'){headers=['Produto','SKU','Categoria','Estoque atual','Estoque mínimo','Situação','Custo unitário','Preço de venda'];rows=db.products.map(p=>[p.name,p.sku,p.category,p.qty,p.min,status(p)==='out'?'Sem estoque':status(p)==='low'?'Estoque baixo':'Disponível',p.cost,p.sale])}else{headers=['Data','Tipo','Produto','Quantidade','Observação'];rows=db.movements.filter(x=>inRange(x.date)).map(x=>[x.date,x.type,product(x.productId)?.name||'Produto',x.qty,x.note||''])}reportExport=[headers,...rows];document.getElementById('reportHead').innerHTML=`<tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>`;document.getElementById('reportRows').innerHTML=rows.length?rows.map(row=>`<tr>${row.map((v,i)=>`<td>${i===0&&/\d{4}-\d{2}-\d{2}/.test(String(v))?fmt(v):esc(v??'')}</td>`).join('')}</tr>`).join(''):emptyRow(headers.length,'Nenhum registro para os filtros escolhidos.');document.getElementById('reportSummary').textContent=`${rows.length} registros`}
+function runReport(){
+  let kind=document.getElementById('reportType')?.value||'sales',from=document.getElementById('reportFrom')?.value||'',to=document.getElementById('reportTo')?.value||'',headers=[],rows=[];
+  const prodSel=document.getElementById('reportProduct');
+  if(prodSel){
+    const cur=prodSel.value;
+    prodSel.style.display=(kind==='kardex')?'inline-block':'none';
+    prodSel.innerHTML='<option value="">Todos os produtos</option>'+db.products.map(p=>`<option value="${p.id}">${esc(p.name)}${p.sku?' ('+esc(p.sku)+')':''}</option>`).join('');
+    if(cur)prodSel.value=cur;
+  }
+  const inRange=d=>(!from||d>=from)&&(!to||d<=to);
+  if(kind==='sales'){
+    headers=['Data','Produto','Cliente','Quantidade','Preço unitário','Total','Pagamento','Canal','Situação'];
+    rows=db.sales.filter(x=>inRange(x.date)).map(x=>[x.date,product(x.productId)?.name||x.productName||'Produto',x.customer||'Avulso',x.qty,x.unitPrice,x.qty*x.unitPrice,x.payment||'',x.channel||'',x.status||'Concluída']);
+  }else if(kind==='kardex'){
+    headers=['Data','Produto','Tipo','Entrada','Saída','Saldo após','Custo médio','Observação'];
+    const targetId=prodSel?.value||'';
+    const prods=targetId?db.products.filter(p=>p.id===targetId):db.products;
+    prods.forEach(p=>{
+      const movs=db.movements.filter(m=>m.productId===p.id).slice().sort((a,b)=>a.date.localeCompare(b.date));
+      const netAll=movs.reduce((acc,m)=>acc+(m.type==='Entrada'?Number(m.qty):m.type==='Saída'?-Number(m.qty):0),0);
+      let saldo=Math.max(0,Number(p.qty||0)-netAll);
+      movs.forEach(m=>{
+        const q=Number(m.qty||0);
+        let ent=0,sai=0;
+        if(m.type==='Entrada'){ent=q;saldo+=q;}
+        else if(m.type==='Saída'){sai=q;saldo=Math.max(0,saldo-q);}
+        else{saldo=q;}
+        if(inRange(m.date)){
+          rows.push([m.date,p.name,m.type,ent||'—',sai||'—',saldo,Number(p.cost||0).toFixed(2),m.note||'']);
+        }
+      });
+    });
+  }else if(kind==='customers'){
+    headers=['Cliente','WhatsApp / Contato','Compras','Itens','Total gasto (R$)','Última compra'];
+    const map=new Map();
+    db.customers.forEach(c=>map.set((c.name||'').toLowerCase(),{name:c.name,phone:c.phone||c.email||'—',orders:0,items:0,total:0,last:''}));
+    db.sales.filter(x=>inRange(x.date)).forEach(s=>{
+      const nm=s.customer||'Cliente avulso';
+      const k=nm.toLowerCase();
+      const cur=map.get(k)||{name:nm,phone:'—',orders:0,items:0,total:0,last:''};
+      cur.orders+=1;
+      cur.items+=Number(s.qty||0);
+      cur.total+=Number(s.qty||0)*Number(s.unitPrice||0);
+      if(!cur.last||s.date>cur.last)cur.last=s.date;
+      map.set(k,cur);
+    });
+    rows=[...map.values()].sort((a,b)=>b.total-a.total).map(c=>[c.name,c.phone,c.orders,c.items,c.total.toFixed(2),c.last||'—']);
+  }else if(kind==='products'){
+    headers=['Produto','SKU','Categoria','Linha / franquia','Estoque atual','Estoque mínimo','Custo unitário','Preço de venda','Valor em estoque'];
+    rows=db.products.map(p=>[p.name,p.sku,p.category,p.subcategory||'',p.qty,p.min,p.cost,p.sale,p.qty*p.cost]);
+  }else if(kind==='purchases'){
+    headers=['Data','Produto','Fornecedor','Quantidade','Custo item','Frete un.','Insumos un.','Total com custos','Observação'];
+    rows=db.purchases.filter(x=>inRange(x.date)).map(x=>[x.date,product(x.productId)?.name||'Produto',supplier(x.supplierId)?.name||'',x.qty,x.cost,x.freight||0,x.supplies||0,x.qty*(x.cost+Number(x.freight||0)+Number(x.supplies||0)),x.note||'']);
+  }else if(kind==='stock'){
+    headers=['Produto','SKU','Categoria','Estoque atual','Estoque mínimo','Situação','Custo unitário','Preço de venda'];
+    rows=db.products.map(p=>[p.name,p.sku,p.category,p.qty,p.min,status(p)==='out'?'Sem estoque':status(p)==='low'?'Estoque baixo':'Disponível',p.cost,p.sale]);
+  }else{
+    headers=['Data','Tipo','Produto','Quantidade','Observação'];
+    rows=db.movements.filter(x=>inRange(x.date)).map(x=>[x.date,x.type,product(x.productId)?.name||'Produto',x.qty,x.note||'']);
+  }
+  reportExport=[headers,...rows];
+  document.getElementById('reportHead').innerHTML=`<tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>`;
+  document.getElementById('reportRows').innerHTML=rows.length?rows.map(row=>`<tr>${row.map((v,i)=>`<td>${i===0&&/^\d{4}-\d{2}-\d{2}$/.test(String(v))?fmt(v):esc(v??'')}</td>`).join('')}</tr>`).join(''):emptyRow(headers.length,'Nenhum registro para os filtros escolhidos.');
+  document.getElementById('reportSummary').textContent=`${rows.length} registros`;
+}
+function printReport(){
+  if(!reportExport.length)runReport();
+  const sel=document.getElementById('reportType');
+  const title=sel?.options[sel.selectedIndex]?.text||'Relatório';
+  const storeName=window._gpStore?.name||'GogPos ERP';
+  const [hdr,...body]=reportExport;
+  const w=window.open('','_blank');
+  if(!w)return alert('Permita pop-ups para imprimir ou salvar em PDF.');
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)} — ${esc(storeName)}</title><style>body{font-family:Inter,Arial,sans-serif;padding:24px;color:#111}h2{margin:0 0 4px}p{margin:0 0 16px;color:#555;font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ddd;padding:7px 9px;text-align:left}th{background:#f3f0ff;font-weight:700}</style></head><body><h2>${esc(storeName)} — ${esc(title)}</h2><p>Gerado em ${new Date().toLocaleString('pt-BR')} · ${body.length} registros</p><table><thead><tr>${hdr.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${esc(c??'')}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=()=>{window.print()}<\/script></body></html>`);
+  w.document.close();
+}
 function renderReports(){if(document.getElementById('reportType'))runReport()}
-function exportReport(){if(!reportExport.length)runReport();const csv='\ufeff'+reportExport.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a'),type=document.getElementById('reportType')?.value||'relatorio';a.href=URL.createObjectURL(blob);a.download=`goguen-${type}-${dateBack(0)}.csv`;a.click();URL.revokeObjectURL(a.href);toast('Relatório exportado em CSV.')}function customerAddress(c){return [c.street,c.number,c.complement,c.district,c.city,c.state,c.postalCode].filter(Boolean).join(', ')}function renderCustomers(){let q=(document.getElementById('customerSearch')?.value||'').toLowerCase(),arr=db.customers.filter(c=>(c.name+' '+customerAddress(c)+' '+(c.phone||'')+' '+(c.email||'')+' '+(c.cpf||'')).toLowerCase().includes(q));document.getElementById('customerCount').textContent=db.customers.length+' clientes';document.getElementById('customerRows').innerHTML=arr.length?arr.map(c=>'<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.phone||'—')+'</td><td>'+esc(c.email||'—')+'</td><td>'+esc(c.cpf||'—')+'</td><td title="'+esc(customerAddress(c))+'">'+esc(c.city||'—')+(c.state?' / '+esc(c.state):'')+'<span class="sub">'+esc(c.postalCode||'')+'</span></td><td>'+db.sales.filter(s=>s.customer===c.name).length+'</td><td><button class="iconbtn" title="Editar cliente" onclick="editCustomer(\''+c.id+'\')">✎</button><button class="iconbtn" title="Excluir cliente" onclick="deleteCustomer(\''+c.id+'\')">⌫</button></td></tr>').join(''):emptyRow(7,'Nenhum cliente cadastrado.')}
+function exportReport(){if(!reportExport.length)runReport();const csv='\ufeff'+reportExport.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a'),type=document.getElementById('reportType')?.value||'relatorio';a.href=URL.createObjectURL(blob);a.download=`gogpos-${type}-${dateBack(0)}.csv`;a.click();URL.revokeObjectURL(a.href);toast('Relatório exportado em CSV.')}function customerAddress(c){return [c.street,c.number,c.complement,c.district,c.city,c.state,c.postalCode].filter(Boolean).join(', ')}function renderCustomers(){let q=(document.getElementById('customerSearch')?.value||'').toLowerCase(),arr=db.customers.filter(c=>(c.name+' '+customerAddress(c)+' '+(c.phone||'')+' '+(c.email||'')+' '+(c.cpf||'')).toLowerCase().includes(q));document.getElementById('customerCount').textContent=db.customers.length+' clientes';document.getElementById('customerRows').innerHTML=arr.length?arr.map(c=>'<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.phone||'—')+'</td><td>'+esc(c.email||'—')+'</td><td>'+esc(c.cpf||'—')+'</td><td title="'+esc(customerAddress(c))+'">'+esc(c.city||'—')+(c.state?' / '+esc(c.state):'')+'<span class="sub">'+esc(c.postalCode||'')+'</span></td><td>'+db.sales.filter(s=>s.customer===c.name).length+'</td><td><button class="iconbtn" title="Editar cliente" onclick="editCustomer(\''+c.id+'\')">✎</button><button class="iconbtn" title="Excluir cliente" onclick="deleteCustomer(\''+c.id+'\')">⌫</button></td></tr>').join(''):emptyRow(7,'Nenhum cliente cadastrado.')}
 function editCustomer(cid){let c=db.customers.find(x=>x.id===cid);if(c)openModal('customer',c)}function deleteCustomer(cid){if(!confirm('Excluir este cliente?'))return;db.customers=db.customers.filter(x=>x.id!==cid);save();renderAll();toast('Cliente removido.')}
 function renderOrders(){let arr=[...db.orders].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('orderRows').innerHTML=arr.length?arr.map(o=>`<tr><td>${fmt(o.date)}</td><td>${esc(o.customer||'Avulso')}</td><td>${esc(product(o.productId)?.name||'Produto removido')}</td><td>${o.qty}</td><td>${money(o.qty*o.unitPrice)}</td><td><span class="pill ${o.status==='Concluído'?'':'low'}">${esc(o.status)}</span></td><td>${o.status==='Em aberto'?`<button class="btn primary" onclick="completeOrder('${o.id}')">Concluir venda</button><button class="iconbtn" onclick="cancelOrder('${o.id}')">Cancelar</button>`:''}</td></tr>`).join(''):emptyRow(7,'Nenhum pedido em aberto.')}
 function completeOrder(oid){let o=db.orders.find(x=>x.id===oid),p=product(o.productId);if(!o||!p)return;if(o.qty>p.qty){toast(`Estoque insuficiente. Disponível: ${p.qty}.`);return}p.qty-=o.qty;o.status='Concluído';db.sales.unshift({id:id(),orderId:o.id,date:dateBack(0),productId:p.id,productName:p.name,qty:o.qty,unitPrice:o.unitPrice,customer:o.customer,payment:o.payment||'Pix',channel:'Pedido',note:o.note||''});db.movements.unshift({id:id(),date:dateBack(0),type:'Saída',productId:p.id,qty:o.qty,note:`Pedido concluído · ${o.customer||'Avulso'}`});save();renderAll();toast('Pedido concluído e estoque atualizado.')}
@@ -320,7 +411,7 @@ else if(kind==='account'){let kindName=data==='payable'?'payable':'receivable';t
 if(photoInput)photoInput.onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const max=700,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const dataUrl=canvas.toDataURL('image/jpeg',.78);document.getElementById('photoData').value=dataUrl;document.getElementById('photoPreview').innerHTML=`<img src="${dataUrl}" alt="Prévia da foto">`;URL.revokeObjectURL(img.src)};img.onerror=()=>toast('Não foi possível abrir essa imagem.');img.src=URL.createObjectURL(file)};
 document.getElementById('modalSave').onclick=()=>{let form=document.getElementById('modalBody'),f={};form.querySelectorAll('[name]').forEach(x=>f[x.name]=x.value);try{saveFn(f);save();closeModal();renderAll();toast('Salvo com sucesso!')}catch(e){toast(e.message)}}}function viewProduct(pid){let p=product(pid);if(!p)return;if(document.getElementById('modalback').classList.contains('show'))closeModal();document.getElementById('modalTitle').textContent='Visualizar produto';document.querySelector('.modal').style.width='min(820px,100%)';document.querySelector('.modalfoot .btn').textContent='Fechar';let image=p.image?`<img src="${esc(p.image)}" alt="Foto de ${esc(p.name)}" style="width:100%;height:100%;object-fit:contain">`:`<span style="font-size:72px">${esc(p.emoji||'📦')}</span>`;document.getElementById('modalBody').innerHTML=`<div class="product-detail"><div class="product-detail-photo">${image}</div><div class="product-detail-info"><span class="pill ${status(p)}">${status(p)==='out'?'Sem estoque':status(p)==='low'?'Estoque baixo':'Disponível'}</span><h2>${esc(p.name)}</h2><p>${esc(p.category||'Sem categoria')}${p.subcategory?' · '+esc(p.subcategory):''}</p><div class="quickrow"><span>SKU</span><b>${esc(p.sku||'—')}</b></div><div class="quickrow"><span>Estoque disponível</span><b>${Number(p.qty)||0}</b></div><div class="quickrow"><span>Custo de reposição</span><b>${money(Number(p.cost||0)+Number(p.inboundFreight||0))}</b></div><div class="quickrow"><span>Preço de venda cadastrado</span><b>${money(p.sale)}</b></div><div class="quickrow"><span>Valor do estoque pelo custo</span><b>${money(p.qty*(Number(p.cost||0)+Number(p.inboundFreight||0)))}</b></div>${p.notes?`<div class="product-detail-notes"><b>Detalhes / conservação</b><p>${esc(p.notes)}</p></div>`:''}<button class="btn primary" style="margin-top:16px" onclick="closeModal();editProduct('${p.id}')">Editar produto</button></div></div>`;document.getElementById('modalSave').hidden=true;document.getElementById('modalback').classList.add('show')}function editProduct(pid){openModal('product',product(pid))}function deleteProduct(pid){let p=product(pid);if(!confirm(`Excluir “${p.name}”? O histórico de movimentações será mantido.`))return;db.products=db.products.filter(x=>x.id!==pid);save();renderAll();toast('Produto excluído.')}function editSupplier(sid){let s=supplier(sid);document.getElementById('modalTitle').textContent='Editar fornecedor';document.getElementById('modalBody').innerHTML=`<div class="formgrid"><div class="field full"><label>Nome da empresa *</label><input name="name" value="${esc(s.name)}"></div><div class="field"><label>Contato</label><input name="contact" value="${esc(s.contact||'')}"></div><div class="field"><label>Telefone</label><input name="phone" value="${esc(s.phone||'')}"></div><div class="field full"><label>E-mail</label><input name="email" value="${esc(s.email||'')}"></div></div>`;document.getElementById('modalback').classList.add('show');document.getElementById('modalSave').onclick=()=>{let f={};document.querySelectorAll('#modalBody [name]').forEach(x=>f[x.name]=x.value);Object.assign(s,f);save();closeModal();renderAll();toast('Fornecedor atualizado!')}}function deleteSupplier(sid){let s=supplier(sid);if(!confirm(`Excluir fornecedor “${s.name}”?`))return;db.suppliers=db.suppliers.filter(x=>x.id!==sid);save();renderAll();toast('Fornecedor excluído.')}
 function renameCategory(old){let name=prompt('Novo nome para a categoria:',old);if(!name||name.trim()===old)return;name=name.trim();if(db.categories.includes(name)){toast('Essa categoria já existe.');return}db.categories[db.categories.indexOf(old)]=name;db.products.filter(p=>p.category===old).forEach(p=>p.category=name);save();renderAll();toast('Categoria atualizada.')}function deleteCategory(c){if(db.products.some(p=>p.category===c)){toast('Mova os produtos para outra categoria antes de excluir.');return}if(!confirm(`Excluir a categoria “${c}”?`))return;db.categories=db.categories.filter(x=>x!==c);save();renderAll();toast('Categoria excluída.')}
-document.getElementById('backupBtn').onclick=()=>{let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='goguen-backup-'+dateBack(0)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup baixado.')};document.getElementById('restoreBtn').onclick=()=>document.getElementById('restoreFile').click();document.getElementById('restoreFile').onchange=e=>{let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let n=JSON.parse(r.result);if(!n.products||!n.categories||!n.suppliers)throw 0;db=n;save();renderAll();toast('Backup restaurado.')}catch{toast('Arquivo de backup inválido.')}};r.readAsText(file);e.target.value=''};
+document.getElementById('backupBtn').onclick=()=>{let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='gogpos-backup-'+dateBack(0)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup baixado.')};document.getElementById('restoreBtn').onclick=()=>document.getElementById('restoreFile').click();document.getElementById('restoreFile').onchange=e=>{let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let n=JSON.parse(r.result);if(!n.products||!n.categories||!n.suppliers)throw 0;db=n;save();renderAll();toast('Backup restaurado.')}catch{toast('Arquivo de backup inválido.')}};r.readAsText(file);e.target.value=''};
 const appShell=document.getElementById('appShell');
 appShell.style.display='none';
 const _cfg=window.APP_CONFIG||{};
@@ -358,6 +449,21 @@ function populateVitrineBranding(){
   if(g('cfgPayPix'))g('cfgPayPix').checked=ft.payPix!==false;
   if(g('cfgPayCard'))g('cfgPayCard').checked=ft.payCard!==false;
   if(g('cfgPayBoleto'))g('cfgPayBoleto').checked=Boolean(ft.payBoleto);
+  const bn=ft.banners||{};
+  window._gpBanners={topUrl:bn.topUrl||'',side1Url:bn.side1Url||'',side2Url:bn.side2Url||''};
+  if(g('cfgTopBannerLink'))g('cfgTopBannerLink').value=bn.topLink||'';
+  if(g('cfgSideBanner1Link'))g('cfgSideBanner1Link').value=bn.side1Link||'';
+  if(g('cfgSideBanner2Link'))g('cfgSideBanner2Link').value=bn.side2Link||'';
+  if(g('cfgTopBannerStatus'))g('cfgTopBannerStatus').textContent=bn.topUrl?'Banner ativo na vitrine':'Nenhum banner enviado';
+  if(g('cfgSideBanner1Status'))g('cfgSideBanner1Status').textContent=bn.side1Url?'Banner ativo na vitrine':'Nenhum banner enviado';
+  if(g('cfgSideBanner2Status'))g('cfgSideBanner2Status').textContent=bn.side2Url?'Banner ativo na vitrine':'Nenhum banner enviado';
+}
+async function clearBanner(which){
+  if(!window._gpBanners)window._gpBanners={};
+  if(which==='top'){window._gpBanners.topUrl='';const el=document.getElementById('cfgTopBannerFile');if(el)el.value='';const lk=document.getElementById('cfgTopBannerLink');if(lk)lk.value='';}
+  if(which==='side1'){window._gpBanners.side1Url='';const el=document.getElementById('cfgSideBanner1File');if(el)el.value='';const lk=document.getElementById('cfgSideBanner1Link');if(lk)lk.value='';}
+  if(which==='side2'){window._gpBanners.side2Url='';const el=document.getElementById('cfgSideBanner2File');if(el)el.value='';const lk=document.getElementById('cfgSideBanner2Link');if(lk)lk.value='';}
+  await saveVitrineBranding();
 }
 
 async function verifySensitiveChange(){
@@ -398,7 +504,8 @@ async function saveVitrineBranding(){
     desc:(document.getElementById('cfgFooterDesc')?.value||'').trim(),
     payPix:Boolean(document.getElementById('cfgPayPix')?.checked),
     payCard:Boolean(document.getElementById('cfgPayCard')?.checked),
-    payBoleto:Boolean(document.getElementById('cfgPayBoleto')?.checked)
+    payBoleto:Boolean(document.getElementById('cfgPayBoleto')?.checked),
+    banners:oldFt.banners||{}
   };
   const sensitiveChanged=(slug!==(s.slug||''))||(newFt.cnpj!==(oldFt.cnpj||''))||(newFt.legalName!==(oldFt.legalName||''));
   if(sensitiveChanged){
@@ -413,6 +520,24 @@ async function saveVitrineBranding(){
     const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,file,{upsert:true});
     if(!upErr)logo_url=window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
   }
+  const curBn=window._gpBanners||{};
+  const upBanner=async(inputId,key,curUrl)=>{
+    const f=document.getElementById(inputId)?.files?.[0];
+    if(!f)return curUrl||'';
+    const ext=(f.name.split('.').pop()||'png').toLowerCase();
+    const path=`${s.id}/banner-${key}.${ext}`;
+    const {error:upE}=await window._gpSb.storage.from('product-images').upload(path,f,{upsert:true});
+    if(!upE)return window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
+    return curUrl||'';
+  };
+  newFt.banners={
+    topUrl:await upBanner('cfgTopBannerFile','top',curBn.topUrl),
+    topLink:(document.getElementById('cfgTopBannerLink')?.value||'').trim(),
+    side1Url:await upBanner('cfgSideBanner1File','side1',curBn.side1Url),
+    side1Link:(document.getElementById('cfgSideBanner1Link')?.value||'').trim(),
+    side2Url:await upBanner('cfgSideBanner2File','side2',curBn.side2Url),
+    side2Link:(document.getElementById('cfgSideBanner2Link')?.value||'').trim()
+  };
   db.storefrontFooter=newFt;
   db.catalogWhatsApp=whatsapp||db.catalogWhatsApp;
   const {data,error}=await window._gpSb.from('stores').update({name,slug,whatsapp,origin_zip,primary_color,logo_url,erp_data:db}).eq('id',s.id).select().single();
