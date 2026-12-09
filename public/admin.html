@@ -138,6 +138,7 @@
   <button data-page="customers" title="Clientes"><span class="ico">♙</span><span class="label">Clientes</span></button>
   <button data-page="finance" title="Financeiro, caixa e relatórios"><span class="ico">＄</span><span class="label">Financeiro</span></button>
   <button data-page="pricing" title="Formar preço"><span class="ico">％</span><span class="label">Formar preço</span></button>
+  <button data-page="vitrine" title="Personalizar vitrine, rodapé e banners"><span class="ico">🛍</span><span class="label">Minha Vitrine</span></button>
   <button data-page="settings" title="Configurações"><span class="ico">⚙</span><span class="label">Configurações</span></button>
 </nav><input hidden type="file" id="restoreFile" accept=".json"><div class="sidefoot"><span id="sideStoreName">GogPos ERP</span><br><b style="color:#c084fc">Sincronizado na nuvem</b><button type="button" onclick="gogposLogout()" style="margin-top:10px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid #3b2667;background:#1c1333;color:#e9d5ff;font-weight:700;cursor:pointer;">⎋ Sair da conta</button></div></aside><main class="main"><div class="top"><div class="crumb"><span id="crumbStore">GogPos</span> <span style="color:#c3c4cf"> / </span> <span id="crumb">Visão geral</span></div><div class="topright"><span class="today" id="today"></span><span id="erpStoreSub" style="background:#f3e8ff;color:#6b21a8;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">Minha Loja</span><div class="avatar" id="cloudAvatar" title="Conta logada">G</div><button class="btn" type="button" onclick="gogposLogout()" style="padding:7px 12px;font-size:12px">Sair</button></div></div>
 <section class="view active" id="view-dashboard"><div class="pagehead"><div><h1>Visão geral</h1><p>Um panorama rápido da sua operação.</p></div><div class="actions"><button class="btn" onclick="openModal('movement')">⇄ &nbsp;Registrar saída</button><button class="btn primary" onclick="openModal('purchase')">＋ &nbsp;Nova compra</button></div></div><div class="stats" id="stats"></div><div class="dashgrid"><div class="card"><div class="cardhead"><div><h3>Movimentação do estoque</h3><span>Entradas e saídas nos últimos 7 dias</span></div><span id="chartTotal"></span></div><div class="chart"><svg viewBox="0 0 620 170" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7566e9" stop-opacity=".22"/><stop offset="1" stop-color="#7566e9" stop-opacity="0"/></linearGradient></defs><g id="chartGrid"></g><path id="chartArea" class="area" d=""/><path id="chartLine" class="linechart" d=""/><g id="chartLabels"></g></svg></div><div class="legend"><span><i class="dot"></i>Itens movimentados</span></div></div><div class="card"><div class="cardhead"><div><h3>Estoque por categoria</h3><span>Distribuição dos itens cadastrados</span></div></div><div class="donutrow"><div class="donut" id="donut"><div class="donutlabel"><span id="donutTotal">0</span><small>unidades</small></div></div><div class="legendlist" id="categoryLegend"></div></div></div></div><div class="card tablecard"><div class="cardhead"><div><h3>Estoque para acompanhar</h3><span>Itens com baixo estoque ou sem unidades</span></div><span class="textpurple" onclick="navigate('products')">Ver produtos →</span></div><div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Situação</th><th>Preço de venda</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div></section>
@@ -195,8 +196,9 @@
 
 
 <section class="view" id="view-pricing"><div class="pagehead"><div><h1>Formar preço</h1><p>Calcule um preço de venda com custo, taxas, frete e margem desejada.</p></div></div><div class="notice">As tarifas variam por categoria, plano, logística e campanha. Confira as taxas na sua conta e mantenha os perfis atualizados em Configurações. O cálculo é uma estimativa.</div><div class="card" style="padding:18px;margin-bottom:16px"><div class="formgrid"><div class="field"><label>Produto</label><input id="priceProductSearch" placeholder="Pesquise por nome ou SKU" oninput="filterPriceProducts()" autocomplete="off"><select id="priceProduct" onchange="loadPriceProduct()"></select><div id="priceProductPreview" style="display:none;align-items:center;gap:12px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fafaff;min-height:82px" aria-live="polite"></div><small style="color:var(--muted)">A margem é calculada sobre o custo total. 100% dobra o custo antes das taxas.</small></div><div class="field"><label>Canal de venda</label><select id="priceChannel" onchange="runPriceCalc()"></select></div><div class="field"><label>Impostos estimados (%)</label><input id="priceTax" type="number" min="0" max="99" step="0.1" value="0" oninput="runPriceCalc()"></div><div class="field"><label>Margem sobre o custo (%)</label><input id="priceMargin" type="number" min="0" step="0.1" value="25" oninput="runPriceCalc()"></div></div></div><div class="twostat"><div class="card quick"><h3>Custos considerados por unidade</h3><p>Os custos vêm do cadastro do produto e do perfil de canal.</p><div id="priceCostBreakdown"></div></div><div class="card quick"><h3>Resultado estimado</h3><div id="priceResult"></div><div style="margin-top:14px"><button class="btn primary" onclick="saveSuggestedPrice()">Usar preço recomendado no produto</button></div></div></div></section>
-<section class="view" id="view-settings"><div class="pagehead"><div><h1>Configurações</h1><p>Personalize sua vitrine online, taxas por canal e dados da operação.</p></div></div>
-<div class="card quick" style="margin-bottom:16px">
+<section class="view" id="view-vitrine">
+  <div class="pagehead"><div><h1>Minha Vitrine</h1><p>Personalize a aparência, o link, o rodapé e os banners da sua loja online.</p></div><div class="actions"><button class="btn" type="button" onclick="openMyVitrine()">Abrir vitrine ↗</button></div></div>
+  <div class="card quick" style="margin-bottom:16px">
   <h3>Minha Vitrine Online (GogPos)</h3>
   <div class="formgrid" style="margin-top:10px">
     <div class="field"><label>Nome da loja</label><input id="cfgStoreName" placeholder="Ex: Minha Loja"></div>
@@ -254,7 +256,60 @@
     <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar banners na vitrine</button>
   </div>
 </div>
-<div class="notice">As taxas de marketplace mudam e podem variar por categoria, logística, programas e campanhas. Confira os valores atuais antes de formar seu preço.</div><div class="card tablecard" style="margin-bottom:16px"><div class="cardhead"><div><h3>Perfis de taxas por canal</h3><span>Edite os valores usados pela calculadora</span></div><div class="actions"><button class="btn" onclick="openModal('rate')">＋ Novo canal</button><button class="btn primary" onclick="saveMarketRates()">Salvar taxas</button></div></div><div class="tablewrap"><table><thead><tr><th>Canal</th><th>Comissão %</th><th>Taxa extra %</th><th>Tarifa fixa</th><th>Frete pago por você</th><th></th></tr></thead><tbody id="marketRateRows"></tbody></table></div></div><div class="card quick" style="margin-bottom:16px"><h3>Backup e restauração</h3><p>Baixe uma cópia de segurança dos seus dados em JSON ou restaure um arquivo anterior.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="backupBtn">⇩ &nbsp;Exportar backup (.json)</button><button class="btn" type="button" id="restoreBtn">⇧ &nbsp;Restaurar backup</button></div></div><div class="card quick"><h3>Começar do zero</h3><p>Apaga produtos, categorias, fornecedores, compras, vendas, pedidos, clientes, vendedores, contas e histórico de caixa deste arquivo de dados. Os perfis de taxa serão mantidos.</p><button class="btn danger" onclick="resetOperation()">Zerar dados da operação</button></div></section>
+
+</section>
+<section class="view" id="view-settings">
+  <div class="pagehead"><div><h1>Configurações da Loja</h1><p>Taxas de marketplace, backup dos dados e ferramentas protegidas de inventário e correção.</p></div></div>
+  <div class="notice">As taxas de marketplace mudam e podem variar por categoria, logística, programas e campanhas. Confira os valores atuais antes de formar seu preço.</div><div class="card tablecard" style="margin-bottom:16px"><div class="cardhead"><div><h3>Perfis de taxas por canal</h3><span>Edite os valores usados pela calculadora</span></div><div class="actions"><button class="btn" onclick="openModal('rate')">＋ Novo canal</button><button class="btn primary" onclick="saveMarketRates()">Salvar taxas</button></div></div><div class="tablewrap"><table><thead><tr><th>Canal</th><th>Comissão %</th><th>Taxa extra %</th><th>Tarifa fixa</th><th>Frete pago por você</th><th></th></tr></thead><tbody id="marketRateRows"></tbody></table></div></div><div class="card quick" style="margin-bottom:16px"><h3>Backup e restauração</h3><p>Baixe uma cópia de segurança dos seus dados em JSON ou restaure um arquivo anterior.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="backupBtn">⇩ &nbsp;Exportar backup (.json)</button><button class="btn" type="button" id="restoreBtn">⇧ &nbsp;Restaurar backup</button></div></div>
+  
+<div class="card quick" style="margin-bottom:16px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <h3 style="margin:0 0 4px">🔒 Inventário &amp; Correções Protegidas</h3>
+      <p style="margin:0">Área restrita para acerto de inventário, correção de movimentações e limpeza de dados. Exige a senha da conta.</p>
+    </div>
+    <button class="btn primary" type="button" id="unlockAdminBtn" onclick="unlockProtectedSettings()">🔓 Desbloquear com senha</button>
+  </div>
+  <div id="protectedToolsArea" style="display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <strong style="color:#16a34a">✅ Área desbloqueada nesta sessão</strong>
+      <button class="btn" type="button" onclick="lockProtectedSettings()">🔒 Bloquear novamente</button>
+    </div>
+
+    <div class="card tablecard" style="margin-bottom:16px">
+      <div class="cardhead">
+        <div><h3>Inventário Rápido (Contagem Física)</h3><span>Ajuste a quantidade real em estoque — gera lançamento automático no Kardex</span></div>
+        <button class="btn primary" type="button" onclick="applyBulkInventory()">Aplicar contagem de inventário</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Produto</th><th>SKU</th><th>Estoque atual</th><th>Nova contagem</th><th>Motivo</th></tr></thead>
+          <tbody id="inventoryRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card tablecard" style="margin-bottom:16px">
+      <div class="cardhead">
+        <div><h3>Correção de Movimentações</h3><span>Corrija ou remova lançamentos errados de entrada/saída</span></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Data</th><th>Tipo</th><th>Produto</th><th>Qtd</th><th>Observação</th><th>Ação</th></tr></thead>
+          <tbody id="fixMovementRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card quick" style="border-color:#fecaca;background:#fff5f5">
+      <h3 style="color:#b91c1c">Começar do zero</h3>
+      <p>Apaga produtos, categorias, fornecedores, compras, vendas, pedidos, clientes, contas e histórico de caixa. As taxas por canal serão mantidas.</p>
+      <button class="btn danger" type="button" onclick="resetOperation()">Zerar dados da operação</button>
+    </div>
+  </div>
+</div>
+
+</section>
 
 </main></div><div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" id="modalSave">Salvar</button></div></div></div><div class="toast" id="toast"></div>
 
@@ -285,7 +340,90 @@ function save(){
 document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 document.querySelectorAll('.navgroup').forEach(group=>group.addEventListener('toggle',()=>{if(group.open)document.querySelectorAll('.navgroup').forEach(other=>{if(other!==group)other.open=false})}));document.querySelector('.side').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b){navigate(b.dataset.page);let group=b.closest('.navgroup');if(group)group.open=true}});const SUBTAB_MAP={products:['products','products'],categories:['products','categories'],movements:['products','movements'],orders:['orders','orders'],sales:['orders','sales'],purchases:['purchases','purchases'],suppliers:['purchases','suppliers'],finance:['finance','finance'],cash:['finance','cash'],reports:['finance','reports']};
 function switchSubtab(viewId,subId){const sec=document.getElementById('view-'+viewId);if(!sec)return;sec.querySelectorAll('.subtab').forEach(b=>b.classList.toggle('active',b.dataset.sub===subId));sec.querySelectorAll('.subpanel').forEach(p=>p.classList.toggle('active',p.id==='sub-'+subId))}
-function navigate(page){const mapped=SUBTAB_MAP[page];const targetView=mapped?mapped[0]:page;document.querySelectorAll('.nav [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===targetView));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+targetView));if(mapped)switchSubtab(mapped[0],mapped[1]);const crumbs={dashboard:'Visão geral',products:'Produtos & Categorias',categories:'Produtos / Categorias',movements:'Produtos / Movimentações',pdv:'Ponto de venda',orders:'Pedidos & Vendas',sales:'Pedidos & Vendas / Histórico',purchases:'Compras & Fornecedores',suppliers:'Compras / Fornecedores',customers:'Clientes',finance:'Financeiro',cash:'Financeiro / Caixa',reports:'Financeiro / Relatórios',pricing:'Formar preço',settings:'Configurações'};document.getElementById('crumb').textContent=crumbs[page]||'Painel';renderAll();window.scrollTo(0,0)}
+function navigate(page){const mapped=SUBTAB_MAP[page];const targetView=mapped?mapped[0]:page;document.querySelectorAll('.nav [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===targetView));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+targetView));if(mapped)switchSubtab(mapped[0],mapped[1]);const crumbs={dashboard:'Visão geral',products:'Produtos & Categorias',categories:'Produtos / Categorias',movements:'Produtos / Movimentações',pdv:'Ponto de venda',orders:'Pedidos & Vendas',sales:'Pedidos & Vendas / Histórico',purchases:'Compras & Fornecedores',suppliers:'Compras / Fornecedores',customers:'Clientes',finance:'Financeiro',cash:'Financeiro / Caixa',reports:'Financeiro / Relatórios',pricing:'Formar preço',vitrine:'Minha Vitrine',settings:'Configurações'};document.getElementById('crumb').textContent=crumbs[page]||'Painel';renderAll();window.scrollTo(0,0)}
+
+let _adminUnlocked=false;
+async function unlockProtectedSettings(){
+  const email=window._gpUser?.email||'';
+  if(!email||!window._gpSb)return;
+  const pwd=prompt('Digite a senha da sua conta para desbloquear Inventário e Correções:');
+  if(!pwd)return;
+  const {error}=await window._gpSb.auth.signInWithPassword({email,password:pwd});
+  if(error){alert('Senha incorreta.');return;}
+  _adminUnlocked=true;
+  document.getElementById('protectedToolsArea').style.display='block';
+  document.getElementById('unlockAdminBtn').style.display='none';
+  renderProtectedTools();
+  toast('Área de inventário e correções desbloqueada!');
+}
+function lockProtectedSettings(){
+  _adminUnlocked=false;
+  const area=document.getElementById('protectedToolsArea');
+  const btn=document.getElementById('unlockAdminBtn');
+  if(area)area.style.display='none';
+  if(btn)btn.style.display='inline-flex';
+}
+function renderProtectedTools(){
+  if(!_adminUnlocked)return;
+  const invBody=document.getElementById('inventoryRows');
+  if(invBody){
+    invBody.innerHTML=db.products.length?db.products.map(p=>`<tr>
+      <td><b>${esc(p.name)}</b></td>
+      <td>${esc(p.sku||'—')}</td>
+      <td><b>${p.qty}</b></td>
+      <td><input type="number" min="0" data-inv-id="${p.id}" value="${p.qty}" style="width:85px;padding:6px;border:1px solid var(--line);border-radius:6px"></td>
+      <td><input type="text" data-inv-note="${p.id}" placeholder="Ex: Contagem física" style="width:160px;padding:6px;border:1px solid var(--line);border-radius:6px"></td>
+    </tr>`).join(''):emptyRow(5,'Nenhum produto cadastrado.');
+  }
+  const movBody=document.getElementById('fixMovementRows');
+  if(movBody){
+    const rec=db.movements.slice(0,30);
+    movBody.innerHTML=rec.length?rec.map(m=>`<tr>
+      <td>${fmt(m.date)}</td>
+      <td>${esc(m.type)}</td>
+      <td>${esc(product(m.productId)?.name||'Produto')}</td>
+      <td>${m.qty}</td>
+      <td>${esc(m.note||'—')}</td>
+      <td><button class="iconbtn" type="button" title="Excluir lançamento e estornar estoque" onclick="deleteMovementFix('${m.id}')">⌫</button></td>
+    </tr>`).join(''):emptyRow(6,'Nenhuma movimentação registrada.');
+  }
+}
+function applyBulkInventory(){
+  if(!_adminUnlocked)return;
+  let changed=0;
+  const today=dateBack(0);
+  document.querySelectorAll('[data-inv-id]').forEach(inp=>{
+    const pid=inp.dataset.invId;
+    const newQty=Math.max(0,Number(inp.value||0));
+    const p=product(pid);
+    if(!p||newQty===Number(p.qty))return;
+    const noteEl=document.querySelector(`[data-inv-note="${pid}"]`);
+    const reason=(noteEl?.value||'').trim()||'Inventário / Contagem física';
+    const diff=newQty-Number(p.qty);
+    p.qty=newQty;
+    db.movements.unshift({id:id(),date:today,type:diff>0?'Entrada':'Saída',productId:p.id,qty:Math.abs(diff),note:`${reason} (era ${newQty-diff}, foi para ${newQty})`});
+    changed++;
+  });
+  if(!changed){toast('Nenhuma quantidade foi alterada.');return;}
+  save();renderAll();renderProtectedTools();
+  toast(`${changed} produto(s) ajustado(s) no inventário!`);
+}
+function deleteMovementFix(movId){
+  if(!_adminUnlocked)return;
+  const idx=db.movements.findIndex(m=>m.id===movId);
+  if(idx===-1)return;
+  const m=db.movements[idx];
+  if(!confirm(`Excluir esta movimentação (${m.type} de ${m.qty} un.) e ajustar o estoque?`))return;
+  const p=product(m.productId);
+  if(p){
+    if(m.type==='Entrada')p.qty=Math.max(0,Number(p.qty)-Number(m.qty));
+    else if(m.type==='Saída')p.qty=Number(p.qty)+Number(m.qty);
+  }
+  db.movements.splice(idx,1);
+  save();renderAll();renderProtectedTools();
+  toast('Movimentação corrigida e estoque estornado.');
+}
+
 function renderAll(){db.sales=db.sales||[];db.customers=db.customers||[];db.sellers=db.sellers||[];db.orders=db.orders||[];db.payables=db.payables||[];db.receivables=db.receivables||[];db.cashMoves=db.cashMoves||[];db.pricingChannels=db.pricingChannels||defaultPricingChannels.map(x=>({...x}));renderPricing();renderSettings();renderDashboard();renderProducts();renderPurchases();renderSales();renderPos();renderOrders();renderCustomers();renderFinance();renderCash();renderReports();renderMovements();renderSuppliers();renderCategories();fillSelects()}
 function renderDashboard(){let units=db.products.reduce((a,p)=>a+Number(p.qty),0),low=db.products.filter(p=>status(p)!=='ok').length,value=db.products.reduce((a,p)=>a+p.qty*(p.cost+Number(p.inboundFreight||0)),0),month=db.purchases.filter(x=>x.date.slice(0,7)===new Date().toISOString().slice(0,7)).reduce((a,x)=>a+x.qty*x.cost,0);document.getElementById('stats').innerHTML=`<div class="card stat"><div class="stathead">Itens em estoque <span class="stat-icon">▦</span></div><strong>${units}</strong><small>unidades em ${db.products.length} produtos</small></div><div class="card stat"><div class="stathead">Valor do estoque <span class="stat-icon">◉</span></div><strong>${money(value)}</strong><small>considerando o custo de aquisição</small></div><div class="card stat"><div class="stathead">Atenção no estoque <span class="stat-icon" style="background:#fff2db;color:#cb8c22">⚑</span></div><strong>${low}</strong><small>produtos no mínimo ou sem unidades</small></div><div class="card stat"><div class="stathead">Compras no mês <span class="stat-icon" style="background:#e4f7ef;color:#21936b">↗</span></div><strong>${money(month)}</strong><small><em>●</em> total registrado neste mês</small></div>`;let cats=db.categories.map((c,i)=>({c,i,n:db.products.filter(p=>p.category===c).reduce((a,p)=>a+p.qty,0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n),colors=['#6b5ce7','#38b88b','#f3b44f','#ed7180','#85a9e8'];let sum=cats.reduce((a,x)=>a+x.n,0);let stops=[],pos=0;cats.forEach((x,i)=>{let end=pos+x.n/sum*100;stops.push(`${colors[i%5]} ${pos}% ${end}%`);pos=end});document.getElementById('donut').style.background=sum?`conic-gradient(${stops.join(',')})`:'#e6e7ef';document.getElementById('donutTotal').textContent=units;document.getElementById('categoryLegend').innerHTML=cats.length?cats.slice(0,5).map((x,i)=>`<div class="legenditem"><span><i style="background:${colors[i%5]}"></i>${esc(x.c)}</span><b>${x.n}</b></div>`).join(''):'<span style="color:var(--muted);font-size:11px">Sem produtos cadastrados</span>';renderChart();let att=db.products.filter(p=>status(p)!=='ok').sort((a,b)=>a.qty-b.qty);document.getElementById('attentionRows').innerHTML=att.length?att.slice(0,6).map(p=>`<tr><td><div class="itemname"><div class="thumb">${productVisual(p)}</div><div>${esc(p.name)}<span class="sub">${esc(p.sku||'Sem SKU')}</span></div></div></td><td>${esc(p.category||'—')}</td><td>${p.qty} un.</td><td>${statusPill(p)}</td><td>${money(p.sale)}</td></tr>`).join(''):emptyRow(5,'Tudo certo com seu estoque!')}
 function renderChart(){let days=[];for(let n=6;n>=0;n--){let d=new Date();d.setDate(d.getDate()-n);let iso=d.toISOString().slice(0,10);days.push({iso,label:d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),v:db.movements.filter(m=>m.date===iso).reduce((a,m)=>a+m.qty,0)})}let max=Math.max(4,...days.map(x=>x.v)),path='';days.forEach((x,i)=>{let px=22+i*91,y=145-(x.v/max*116);path+=(i?' L':'M')+px+' '+y});document.getElementById('chartLine').setAttribute('d',path);document.getElementById('chartArea').setAttribute('d',path+` L ${22+6*91} 151 L 22 151 Z`);document.getElementById('chartGrid').innerHTML=[0,1,2,3].map(i=>`<line class="gridline" x1="14" x2="620" y1="${28+i*39}" y2="${28+i*39}"/>`).join('');document.getElementById('chartLabels').innerHTML=days.map((x,i)=>`<text class="axis" x="${22+i*91}" y="167" text-anchor="middle">${x.label}</text>`).join('');document.getElementById('chartTotal').textContent=days.reduce((a,x)=>a+x.v,0)+' unidades'}
