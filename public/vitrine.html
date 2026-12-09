@@ -22,7 +22,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 14px Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-    /* Cabeçalho fixo com cores da logo */
+    /* Cabeçalho fixo */
     .hero { position: sticky; top: 0; z-index: 20; background: linear-gradient(90deg, #130329 0%, #2a0854 60%, #4c1d95 100%); color: #fff; box-shadow: 0 4px 16px rgba(19, 3, 41, 0.28); }
     .head-inner { max-width: 1440px; min-height: 78px; margin: auto; padding: 12px 24px; display: grid; grid-template-columns: auto minmax(220px, 1fr) auto; align-items: center; gap: 22px; }
     .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; min-width: 0; }
@@ -38,25 +38,36 @@
     .cart-toggle { background: #fff; color: var(--primary-dark); border-color: #fff; }
     .cart-badge { display: inline-grid; place-items: center; min-width: 21px; height: 21px; border-radius: 20px; margin-left: 5px; padding: 0 6px; background: #ede9fe; color: var(--primary); font-weight: 800; }
 
-    /* Faixa de confiança (legitimidade) */
+    /* Faixa de confiança */
     .trust-bar { background: #fff; border-bottom: 1px solid var(--border); }
     .trust-inner { max-width: 1440px; margin: auto; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #3b354a; }
     .trust-item { display: flex; align-items: center; gap: 7px; font-weight: 600; }
     .trust-dot { color: var(--accent); font-size: 14px; }
 
-    /* Barra de filtros */
+    /* Barra superior da vitrine */
     .bar { max-width: 1440px; margin: 0 auto; padding: 20px 24px 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .bar h1 { font-size: 20px; margin: 0; }
     .bar small { display: block; color: var(--muted); margin-top: 3px; }
-    .filters { display: flex; gap: 8px; }
+    .filters { display: flex; gap: 8px; align-items: center; }
     .filter { height: 39px; min-width: 160px; border: 1px solid #d9d5e6; border-radius: 8px; background: #fff; padding: 0 10px; font: inherit; color: #3b354a; }
 
-    /* Grade de produtos (padrão original) */
-    .wrap { max-width: 1440px; padding: 0 24px 42px; margin: auto; }
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 16px; }
+    /* Layout com Menu Lateral + Grade de Produtos */
+    .wrap { max-width: 1440px; padding: 0 24px 42px; margin: auto; display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .sidebar { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: sticky; top: 96px; }
+    .side-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+    .side-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+    .side-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: transparent; padding: 8px 10px; border-radius: 8px; font: 600 13px Inter, system-ui, sans-serif; color: #3b354a; cursor: pointer; text-align: left; transition: background .12s, color .12s; }
+    .side-btn:hover { background: #f5f3ff; color: var(--primary); }
+    .side-btn.active { background: #ede9fe; color: var(--primary-dark); font-weight: 750; }
+    .side-count { font-size: 11px; color: var(--muted); background: #f5f4f8; padding: 2px 7px; border-radius: 999px; }
+    .side-btn.active .side-count { background: #fff; color: var(--primary); }
+    .stock-check { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #3b354a; cursor: pointer; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    /* Grade de produtos */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .product { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 12px rgba(27,22,38,0.05); transition: box-shadow .16s, transform .16s; display: flex; flex-direction: column; }
     .product:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(91,33,182,0.12); }
-    .photo { height: 225px; position: relative; background: #fff; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid #f1eff6; cursor: pointer; }
+    .photo { height: 220px; position: relative; background: #fff; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid #f1eff6; cursor: pointer; }
     .photo img { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
     .stock-tag { position: absolute; left: 10px; top: 10px; border-radius: 5px; padding: 5px 8px; background: #ecfdf5; color: #166534; font-size: 10px; font-weight: 750; }
     .stock-tag.out-stock { background: #fef2f2; color: #991b1b; }
@@ -122,6 +133,12 @@
     .pix-box.show { display: block; }
     footer { text-align: center; padding: 18px 20px 28px; color: var(--muted); font-size: 11px; }
 
+    @media(max-width:900px) {
+      .wrap { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .side-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .side-btn { width: auto; border: 1px solid var(--border); padding: 6px 10px; }
+    }
     @media(max-width:760px) {
       .head-inner { grid-template-columns: 1fr auto; gap: 10px; padding: 10px 14px; }
       .header-search { grid-column: 1/-1; grid-row: 2; height: 38px; }
@@ -134,6 +151,18 @@
       .photo { height: 170px; }
       .help-strip { margin: 0 14px 28px; flex-direction: column; align-items: flex-start; }
     }
+  
+    .cep-row { display: flex; gap: 6px; align-items: stretch; }
+    .cep-row input { flex: 1; }
+    .cep-btn { border: 1px solid #d9d5e6; background: #f5f3ff; color: var(--primary); border-radius: 7px; padding: 0 10px; font: 700 11px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+    .cep-btn:hover { background: #ede9fe; }
+    .shipping-box { margin: 8px 0; display: grid; gap: 6px; }
+    .ship-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid #e5e2ee; border-radius: 8px; cursor: pointer; font-size: 11px; background: #fff; transition: .15s; }
+    .ship-opt:hover { border-color: var(--accent); background: #faf8ff; }
+    .ship-opt.selected { border-color: var(--accent); background: #f5f3ff; box-shadow: 0 0 0 2px rgba(124,58,237,0.15); }
+    .ship-opt-left { display: flex; align-items: center; gap: 8px; }
+    .ship-opt img { height: 18px; max-width: 48px; object-fit: contain; }
+    .ship-msg { font-size: 11px; color: var(--muted); padding: 4px 0; }
   </style>
 </head>
 <body>
@@ -165,11 +194,10 @@
 
   <div class="bar" id="top">
     <div>
-      <h1>Catálogo de Produtos</h1>
+      <h1 id="catalogHeading">Catálogo Geek &amp; Colecionáveis</h1>
       <small id="productCount">Carregando produtos...</small>
     </div>
     <div class="filters">
-      <select class="filter" id="categoryFilter" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select>
       <select class="filter" id="sortProducts" aria-label="Ordenar produtos">
         <option value="default">Ordenar por</option>
         <option value="price-asc">Menor preço</option>
@@ -181,18 +209,24 @@
   </div>
 
   <div class="wrap">
+    <aside class="sidebar" aria-label="Menu de categorias">
+      <p class="side-title">Categorias</p>
+      <div class="side-list" id="sideCategories"></div>
+      <p class="side-title" id="subTitle" style="display:none;">Linhas / Franquias</p>
+      <div class="side-list" id="sideSubcategories"></div>
+      <label class="stock-check"><input type="checkbox" id="onlyInStock" onchange="renderProducts()" /> Mostrar só em estoque</label>
+    </aside>
     <main class="product-grid" id="productGrid"></main>
   </div>
 
   <section class="help-strip">
     <div>
       <strong>Precisa de ajuda ou procura alguma peça específica?</strong>
-      <p>Chame nossa equipe pelo WhatsApp para tirar dúvidas sobre conservação, medidas ou envio.</p>
+      <p>Chame nossa equipe pelo WhatsApp para tirar dúvidas sobre conservação, medidas ou encomendas.</p>
     </div>
     <button class="help-button" id="contactHelp" type="button">Falar com a loja</button>
   </section>
 
-  <!-- Modal de Detalhes do Produto -->
   <div class="modal-back" id="productModalBack" onclick="if(event.target===this)closeProductModal()">
     <div class="modal">
       <div class="modal-img"><img id="mImg" src="" alt="" /></div>
@@ -211,7 +245,6 @@
     </div>
   </div>
 
-  <!-- Carrinho Lateral -->
   <div class="cart-backdrop" id="cartBackdrop"></div>
   <aside class="panel" id="panel" aria-label="Resumo do pedido" aria-modal="true" role="dialog">
     <div class="panel-head">
@@ -221,14 +254,14 @@
     <div class="items" id="items"></div>
     <div class="panel-foot">
       <div class="total">
-        <div class="total-label"><strong>Total dos produtos</strong><small style="color:var(--muted);">Frete calculado após informar o CEP</small></div>
+        <div class="total-label"><strong id="totalTitle">Total dos produtos</strong><small id="shippingSummary" style="color:var(--muted);">Informe o CEP para calcular o frete</small></div>
         <span class="total-value" id="total">R$ 0,00</span>
       </div>
       <form id="quoteForm" class="quote-form" onsubmit="return false;">
         <div class="quote-grid">
           <label class="quote-field quote-wide">Nome completo *<input id="quoteName" required></label>
           <label class="quote-field">WhatsApp *<input id="quotePhone" type="tel" required placeholder="(62) 99999-9999"></label>
-          <label class="quote-field">CEP *<input id="quotePostalCode" required placeholder="00000-000"></label>
+          <label class="quote-field">CEP *<div class="cep-row"><input id="quotePostalCode" required placeholder="00000-000" maxlength="9" oninput="onCepInput(this.value)"><button class="cep-btn" type="button" onclick="calcShipping()">Calcular</button></div></label><div class="quote-wide shipping-box" id="shippingOptions"></div>
           <label class="quote-field quote-wide">Endereço + número *<input id="quoteStreet" required></label>
           <label class="quote-field">Bairro<input id="quoteDistrict"></label>
           <label class="quote-field">Cidade / UF<input id="quoteCity" placeholder="Ex: Goiânia/GO"></label>
@@ -253,7 +286,8 @@
     const slug = new URLSearchParams(location.search).get("loja") || "goguen-colecionaveis";
     const money = (n) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-    let store = null, products = [], cart = new Map();
+    let store = null, products = [], allCategories = [], cart = new Map();
+    let selectedCat = "", selectedSub = "";
 
     async function init() {
       if (!sb) return;
@@ -272,26 +306,59 @@
         document.documentElement.style.setProperty("--accent", s.primary_color);
       }
 
-      const { data: prods } = await sb.from("public_vitrine_products").select("*").eq("store_id", s.id).order("name");
+      const [{ data: prods }, { data: cats }] = await Promise.all([
+        sb.from("public_vitrine_products").select("*").eq("store_id", s.id).order("name"),
+        sb.from("categories").select("name").eq("store_id", s.id).order("name")
+      ]);
+
       products = prods || [];
+      const catSet = new Set([...(cats || []).map(c => c.name), ...products.map(p => p.category_name).filter(Boolean)]);
+      allCategories = [...catSet];
 
-      const cats = [...new Set(products.map(p => p.category_name).filter(Boolean))];
-      const catSel = document.getElementById("categoryFilter");
-      cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; catSel.appendChild(o); });
-
+      renderSidebar();
       renderProducts();
       renderCart();
     }
 
+    function renderSidebar() {
+      const catEl = document.getElementById("sideCategories");
+      let html = `<button class="side-btn ${selectedCat === "" ? "active" : ""}" onclick="pickCategory('')"><span>Todos os itens</span><span class="side-count">${products.length}</span></button>`;
+      allCategories.forEach(c => {
+        const count = products.filter(p => p.category_name === c).length;
+        html += `<button class="side-btn ${selectedCat === c ? "active" : ""}" onclick="pickCategory('${c.replace(/'/g, "\\'")}')"><span>${c}</span><span class="side-count">${count}</span></button>`;
+      });
+      catEl.innerHTML = html;
+
+      const subs = [...new Set(products.filter(p => !selectedCat || p.category_name === selectedCat).map(p => p.subcategory).filter(Boolean))].sort();
+      const subTitle = document.getElementById("subTitle");
+      const subEl = document.getElementById("sideSubcategories");
+      if (subs.length) {
+        subTitle.style.display = "block";
+        subEl.innerHTML = `<button class="side-btn ${selectedSub === "" ? "active" : ""}" onclick="pickSub('')"><span>Todas as linhas</span></button>` +
+          subs.map(sub => {
+            const cnt = products.filter(p => (!selectedCat || p.category_name === selectedCat) && p.subcategory === sub).length;
+            return `<button class="side-btn ${selectedSub === sub ? "active" : ""}" onclick="pickSub('${sub.replace(/'/g, "\\'")}')"><span>${sub}</span><span class="side-count">${cnt}</span></button>`;
+          }).join("");
+      } else {
+        subTitle.style.display = "none";
+        subEl.innerHTML = "";
+      }
+    }
+
+    function pickCategory(cat) { selectedCat = cat; selectedSub = ""; renderSidebar(); renderProducts(); }
+    function pickSub(sub) { selectedSub = sub; renderSidebar(); renderProducts(); }
+
     function renderProducts() {
       const term = document.getElementById("searchProducts").value.trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
       const sort = document.getElementById("sortProducts").value;
+      const inStockOnly = document.getElementById("onlyInStock").checked;
 
       let list = products.filter(p => {
-        const matchCat = !cat || p.category_name === cat;
+        const matchCat = !selectedCat || p.category_name === selectedCat;
+        const matchSub = !selectedSub || p.subcategory === selectedSub;
+        const matchStock = !inStockOnly || Number(p.qty) > 0;
         const text = `${p.name} ${p.sku || ""} ${p.category_name || ""} ${p.subcategory || ""}`.toLowerCase();
-        return matchCat && (!term || text.includes(term));
+        return matchCat && matchSub && matchStock && (!term || text.includes(term));
       });
 
       if (sort === "price-asc") list.sort((a, b) => Number(a.sale_price) - Number(b.sale_price));
@@ -299,11 +366,15 @@
       else if (sort === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
       else if (sort === "name-desc") list.sort((a, b) => b.name.localeCompare(a.name, "pt-BR"));
 
+      document.getElementById("catalogHeading").textContent = selectedCat || "Catálogo Geek & Colecionáveis";
       document.getElementById("productCount").textContent = `${list.length} produto(s) encontrado(s)`;
       const grid = document.getElementById("productGrid");
 
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;background:#fff;border:1px solid var(--border);border-radius:10px;padding:42px 20px;color:var(--muted);"><strong>Nenhum produto encontrado</strong><p>Quer consultar uma peça? Fale com a loja pelo WhatsApp.</p><button class="help-button" type="button" onclick="openStoreWhatsApp()">Consultar produto</button></div>`;
+        const msg = selectedCat
+          ? `Em breve novidades em <b>${selectedCat}</b>! Quer encomendar algo dessa categoria?`
+          : "Nenhum produto encontrado com esses filtros.";
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;background:#fff;border:1px solid var(--border);border-radius:10px;padding:42px 20px;color:var(--muted);"><strong>${msg}</strong><p>Fale com a loja pelo WhatsApp para consultar disponibilidade ou encomendas.</p><button class="help-button" type="button" onclick="openStoreWhatsApp()">Consultar no WhatsApp</button></div>`;
         return;
       }
 
@@ -378,9 +449,108 @@
       }
       if (!count) itemsEl.innerHTML = `<div style="text-align:center;padding:60px 16px;color:var(--muted);"><b>Sua sacola está vazia</b><br><small>Adicione os produtos que deseja pedir.</small></div>`;
       document.getElementById("count").textContent = count;
-      document.getElementById("total").textContent = money(sum);
+      window._cartSubtotal = sum;
+      updateCartTotals();
       document.getElementById("checkoutWa").disabled = !count;
       document.getElementById("checkoutSite").disabled = !count;
+    }
+
+    let selectedShipping = null;
+    let shippingList = [];
+
+    function updateCartTotals() {
+      const sub = Number(window._cartSubtotal || 0);
+      const ship = selectedShipping ? Number(selectedShipping.price || 0) : 0;
+      document.getElementById("total").textContent = money(sub + ship);
+      const titleEl = document.getElementById("totalTitle");
+      const sumEl = document.getElementById("shippingSummary");
+      if (selectedShipping) {
+        if (titleEl) titleEl.textContent = "Total com frete";
+        if (sumEl) sumEl.textContent = `Produtos: ${money(sub)} + ${selectedShipping.company} ${selectedShipping.name} (${money(ship)})`;
+      } else {
+        if (titleEl) titleEl.textContent = "Total dos produtos";
+        if (sumEl) sumEl.textContent = "Informe o CEP para calcular o frete";
+      }
+    }
+
+    function selectShipping(idx) {
+      selectedShipping = shippingList[idx] || null;
+      document.querySelectorAll(".ship-opt").forEach((el, i) => el.classList.toggle("selected", i === idx));
+      updateCartTotals();
+    }
+
+    function onCepInput(val) {
+      const clean = String(val || "").replace(/\D/g, "");
+      if (clean.length === 8) calcShipping();
+    }
+
+    async function calcShipping() {
+      const zipInput = document.getElementById("quotePostalCode");
+      const box = document.getElementById("shippingOptions");
+      const toZip = (zipInput?.value || "").replace(/\D/g, "");
+      if (toZip.length !== 8) {
+        box.innerHTML = '<div class="ship-msg">Digite um CEP válido com 8 números.</div>';
+        return;
+      }
+      if (!cart.size) {
+        box.innerHTML = '<div class="ship-msg">Adicione um produto à sacola para calcular o frete.</div>';
+        return;
+      }
+      box.innerHTML = '<div class="ship-msg">Buscando endereço e calculando frete...</div>';
+
+      // Auto-preenche endereço via ViaCEP sem bloquear
+      fetch(`https://viacep.com.br/ws/${toZip}/json/`).then(r => r.json()).then(addr => {
+        if (!addr.erro) {
+          const st = document.getElementById("quoteStreet");
+          const dt = document.getElementById("quoteDistrict");
+          const ct = document.getElementById("quoteCity");
+          if (st && !st.value.trim() && addr.logradouro) st.value = addr.logradouro + ", ";
+          if (dt && !dt.value.trim() && addr.bairro) dt.value = addr.bairro;
+          if (ct && addr.localidade) ct.value = `${addr.localidade}/${addr.uf}`;
+        }
+      }).catch(() => {});
+
+      const itemsArr = [];
+      for (const [id, qty] of cart) {
+        const p = products.find(x => x.id === id);
+        if (p) itemsArr.push({ id: p.id, qty, unit_price: Number(p.sale_price), weight: p.weight || 0.4, width: p.width || 15, height: p.height || 20, length: p.length || 15 });
+      }
+
+      try {
+        const res = await fetch(`${supabaseUrl}/functions/v1/shipping-quote`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": supabaseAnonKey },
+          body: JSON.stringify({ from_zip: store?.origin_zip || "75385002", to_zip: toZip, items: itemsArr })
+        });
+        const data = await res.json();
+        if (!res.ok || !Array.isArray(data.options) || !data.options.length) {
+          shippingList = [];
+          selectedShipping = null;
+          updateCartTotals();
+          box.innerHTML = `<div class="ship-msg">${data?.error || "Nenhuma opção de frete disponível para este CEP."}</div>`;
+          return;
+        }
+        shippingList = data.options;
+        selectedShipping = shippingList[0];
+        box.innerHTML = shippingList.map((opt, idx) => `
+          <div class="ship-opt ${idx === 0 ? "selected" : ""}" onclick="selectShipping(${idx})">
+            <div class="ship-opt-left">
+              ${opt.logo ? `<img src="${opt.logo}" alt="${opt.company}">` : ""}
+              <div>
+                <strong>${opt.company ? opt.company + " - " : ""}${opt.name}</strong><br>
+                <small style="color:var(--muted)">Prazo: ${opt.delivery_days} dia(s) úteis</small>
+              </div>
+            </div>
+            <strong>${money(opt.price)}</strong>
+          </div>
+        `).join("");
+        updateCartTotals();
+      } catch (e) {
+        shippingList = [];
+        selectedShipping = null;
+        updateCartTotals();
+        box.innerHTML = '<div class="ship-msg">Frete será confirmado no atendimento pelo WhatsApp.</div>';
+      }
     }
 
     function adjustCart(id, delta) {
@@ -453,6 +623,10 @@
       }
       const orderCode = Math.random().toString(36).substring(2, 10).toUpperCase();
 
+      const shipCost = selectedShipping ? Number(selectedShipping.price || 0) : 0;
+      const shipLabel = selectedShipping ? `${selectedShipping.company} - ${selectedShipping.name} (${selectedShipping.delivery_days}d)` : "A combinar";
+      const grandTotal = sum + shipCost;
+
       if (channel === "whatsapp") {
         await sb.from("orders").insert({
           store_id: store.id,
@@ -464,7 +638,9 @@
           checkout_channel: "whatsapp",
           payment_status: "pending",
           subtotal: sum,
-          total: sum,
+          shipping_cost: shipCost,
+          shipping_service: shipLabel,
+          total: grandTotal,
           items: itemsArr
         });
         const lines = [
@@ -473,6 +649,8 @@
           ...itemsArr.map(i => `• ${i.qty}x ${i.name} — ${money(i.qty * i.unit_price)}`),
           "",
           `Subtotal: ${money(sum)}`,
+          `Frete (${shipLabel}): ${shipCost ? money(shipCost) : "A combinar"}`,
+          `Total: ${money(grandTotal)}`,
           `Cliente: ${customer.name}`,
           `WhatsApp: ${customer.whatsapp}`,
           `CEP: ${customer.zip}`,
@@ -487,7 +665,7 @@
         const res = await fetch(`${supabaseUrl}/functions/v1/checkout-pix`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "apikey": supabaseAnonKey },
-          body: JSON.stringify({ store_slug: store.slug, customer, items: itemsArr, channel: "site" })
+          body: JSON.stringify({ store_slug: store.slug, customer, items: itemsArr, shipping: selectedShipping, channel: "site" })
         });
         const data = await res.json();
         if (!res.ok) return alert(data.error || "Erro ao gerar Pix.");
@@ -504,7 +682,6 @@
     }
 
     document.getElementById("searchProducts").addEventListener("input", renderProducts);
-    document.getElementById("categoryFilter").addEventListener("change", renderProducts);
     document.getElementById("sortProducts").addEventListener("change", renderProducts);
     document.getElementById("contactStore").onclick = () => openStoreWhatsApp();
     document.getElementById("contactHelp").onclick = () => openStoreWhatsApp();
