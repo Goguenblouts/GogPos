@@ -54,7 +54,7 @@
     </div>
   </div>
 </div>
-<div class="app" id="appShell" style="display:none"><aside class="side"><div class="brand" style="flex-direction:column;align-items:flex-start;gap:6px;"><img src="./assets/gogpos-logo.jpg" alt="GogPos" style="height:36px;border-radius:6px;object-fit:contain;"><div><strong id="erpBrandTitle">GogPos</strong><small id="erpStoreSub">Carregando loja...</small></div></div><div class="nav-label">Navegação</div><nav class="nav" id="nav"><button class="active" data-page="dashboard" title="Visão geral"><span class="ico">◫</span><span class="label">Visão geral</span></button>
+<div class="app" id="appShell" style="display:none"><aside class="side"><div class="brand" style="flex-direction:column;align-items:flex-start;gap:6px;"><img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" style="height:44px;max-width:100%;border-radius:8px;object-fit:contain;"><small id="erpStoreSub" style="color:#c084fc;font-weight:600;font-size:12px;">Carregando loja...</small></div><div class="nav-label">Navegação</div><nav class="nav" id="nav"><button class="active" data-page="dashboard" title="Visão geral"><span class="ico">◫</span><span class="label">Visão geral</span></button>
 <details class="navgroup"><summary title="Estoque"><span class="ico">▦</span><span class="label">Estoque</span></summary><div class="nav"><button data-page="products" title="Produtos"><span class="ico">▦</span><span class="label">Produtos</span></button><button data-page="movements" title="Movimentações"><span class="ico">⇄</span><span class="label">Movimentações</span></button></div></details>
 <details class="navgroup"><summary title="Compras"><span class="ico">🛍</span><span class="label">Compras</span></summary><div class="nav"><button data-page="purchases" title="Compras"><span class="ico">🛍</span><span class="label">Compras</span></button><button data-page="suppliers" title="Fornecedores"><span class="ico">♧</span><span class="label">Fornecedores</span></button></div></details>
 <details class="navgroup"><summary title="Vendas"><span class="ico">🛒</span><span class="label">Vendas</span></summary><div class="nav"><button data-page="pdv" title="Ponto de venda"><span class="ico">🛒</span><span class="label">Ponto de venda</span></button><button data-page="sales" title="Histórico de vendas"><span class="ico">▣</span><span class="label">Histórico de vendas</span></button><button data-page="orders" title="Pedidos"><span class="ico">☷</span><span class="label">Pedidos</span></button><button data-page="catalog" title="Catálogo"><span class="ico">▧</span><span class="label">Catálogo</span></button><button data-page="customers" title="Clientes"><span class="ico">♙</span><span class="label">Clientes</span></button></div></details>
@@ -382,7 +382,7 @@ async function syncErpToVitrineTables(){
 
 async function gpLoadErp(){
   const s=window._gpStore;
-  document.getElementById('erpBrandTitle').textContent='GogPos';
+  
   document.getElementById('erpStoreSub').textContent=s.name||'Minha Loja';
   if(document.getElementById('sideStoreName'))document.getElementById('sideStoreName').textContent=s.name||'GogPos';
   if(document.getElementById('crumbStore'))document.getElementById('crumbStore').textContent=s.name||'GogPos';
