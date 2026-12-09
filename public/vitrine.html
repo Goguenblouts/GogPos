@@ -163,6 +163,9 @@
     .ship-opt-left { display: flex; align-items: center; gap: 8px; }
     .ship-opt img { height: 18px; max-width: 48px; object-fit: contain; }
     .ship-msg { font-size: 11px; color: var(--muted); padding: 4px 0; }
+  
+    .total-label small { display: block; margin-top: 2px; }
+    .qty-controls button.remove { width: auto; height: auto; border: 0; background: transparent; padding: 0 4px; }
   </style>
 </head>
 <body>
@@ -517,11 +520,19 @@
       }
 
       try {
-        const res = await fetch(`${supabaseUrl}/functions/v1/shipping-quote`, {
+        const payload = JSON.stringify({ from_zip: store?.origin_zip || "75385002", to_zip: toZip, items: itemsArr });
+        let res = await fetch(`${supabaseUrl}/functions/v1/shipping-quote`, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "apikey": supabaseAnonKey },
-          body: JSON.stringify({ from_zip: store?.origin_zip || "75385002", to_zip: toZip, items: itemsArr })
-        });
+          headers: { "Content-Type": "application/json", "apikey": supabaseAnonKey, "Authorization": `Bearer ${supabaseAnonKey}` },
+          body: payload
+        }).catch(() => null);
+        if (!res || res.status === 404) {
+          res = await fetch("/api/shipping-quote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload
+          });
+        }
         const data = await res.json();
         if (!res.ok || !Array.isArray(data.options) || !data.options.length) {
           shippingList = [];
