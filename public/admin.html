@@ -26,6 +26,11 @@
 .subtab.active{background:#ede9fe;color:#5b21b6;border-color:#ddd6fe;font-weight:700}
 .subpanel{display:none}
 .subpanel.active{display:block}
+
+  .pass-wrap{position:relative;display:flex;align-items:center}
+  .pass-wrap input{padding-right:44px}
+  .eye-btn{position:absolute;right:8px;width:auto !important;padding:4px 8px !important;background:transparent !important;border:0 !important;color:#c084fc !important;font-size:15px !important;cursor:pointer}
+  .auth-link{background:none !important;border:0 !important;color:#c084fc !important;font-size:12px !important;padding:2px 0 !important;width:auto !important;text-align:left;text-decoration:underline;cursor:pointer}
 </style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -34,6 +39,7 @@
 <style>#cloudLogin{position:fixed;inset:0;z-index:30;display:none;min-height:100vh;place-items:center;padding:22px;background:linear-gradient(135deg,#f4f3ff,#f7f8fb);font-family:'DM Sans',sans-serif;color:#202234}.cloudcard{width:min(430px,100%);background:white;border:1px solid #eaebf1;border-radius:18px;padding:30px;box-shadow:0 8px 28px #25264a0b}.cloudbrand{font:800 18px Manrope;color:#202234;margin-bottom:22px}.cloudbrand span{color:#6b5ce7}.cloudcard h1{font:800 23px Manrope;margin:0 0 7px}.cloudcard p{color:#85899d;font-size:13px;line-height:1.5;margin:0 0 18px}.cloudcard .field{display:grid;gap:6px;margin-bottom:13px}.cloudcard label{font-size:11px;font-weight:700;color:#656a7d}.cloudcard input{width:100%;border:1px solid #eaebf1;border-radius:8px;padding:11px;font:13px 'DM Sans'}.cloudbtn{width:100%;border:0;border-radius:8px;padding:11px;background:#6b5ce7;color:#fff;font-weight:700;cursor:pointer}.cloudlink{border:0;background:transparent;color:#6355d9;font-weight:600;font-size:12px;cursor:pointer;padding:8px 0}.cloudmsg{min-height:19px;color:#6355d9;font-size:12px;line-height:1.4}.cloudfoot{border-top:1px solid #eaebf1;margin-top:16px;padding-top:12px;color:#85899d;font-size:11px;line-height:1.5}.linkbtn{border:0;background:transparent;padding:0;color:var(--purple);font:inherit;font-weight:700;text-align:left;cursor:pointer}.linkbtn:hover{text-decoration:underline}.product-detail{display:grid;grid-template-columns:minmax(220px,.9fr) 1.1fr;gap:24px;align-items:start}.product-detail-photo{width:100%;aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:linear-gradient(145deg,#f5f3fa,#ece8f4);display:grid;place-items:center;overflow:hidden;position:sticky;top:0}.product-detail-info h2{font:800 22px Manrope;line-height:1.25;margin:13px 0 6px}.product-detail-info>p{color:var(--muted);margin:0 0 15px}.product-detail-notes{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.product-detail-notes p{color:var(--muted);white-space:pre-wrap;margin:7px 0}.modalfoot .btn[hidden],.modalfoot .btn.primary[hidden]{display:none}@media(max-width:640px){.product-detail{grid-template-columns:1fr}.product-detail-photo{position:static;max-height:300px;aspect-ratio:1.2/1}}</style></head>
 <body>
 <div id="gogposAuthOverlay">
+  <!-- 1. LOGIN -->
   <div class="gogpos-card" id="gogposLoginCard">
     <div class="gogpos-auth-head">
       <img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" />
@@ -41,11 +47,73 @@
     </div>
     <div class="gogpos-auth-stack">
       <input id="gpEmail" type="email" placeholder="Seu e-mail" autocomplete="email" />
-      <input id="gpPass" type="password" placeholder="Sua senha" autocomplete="current-password" />
+      <div class="pass-wrap">
+        <input id="gpPass" type="password" placeholder="Sua senha" autocomplete="current-password" />
+        <button type="button" class="eye-btn" onclick="togglePassVis('gpPass', this)" title="Ver ou ocultar senha">👁</button>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" class="auth-link" onclick="switchAuthCard('reset')">Esqueci minha senha</button>
+      </div>
       <button type="button" onclick="gpSignIn()">Entrar</button>
-      <button type="button" class="sec" onclick="gpSignUp()">Criar conta de lojista</button>
+      <button type="button" class="sec" onclick="switchAuthCard('signup')">Criar conta de lojista</button>
     </div>
   </div>
+
+  <!-- 2. CRIAR CONTA + DADOS DA LOJA -->
+  <div class="gogpos-card" id="gogposSignUpCard" style="display:none;max-width:460px;">
+    <div class="gogpos-auth-head" style="margin-bottom:16px;">
+      <img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" style="height:50px;" />
+      <span style="font-size:0.95rem;color:#c084fc;font-weight:600;">Criar Conta &amp; Cadastrar Loja</span>
+    </div>
+    <div class="gogpos-auth-stack" style="gap:10px;">
+      <input id="gpRegEmail" type="email" placeholder="Seu e-mail *" autocomplete="email" />
+      <div class="pass-wrap">
+        <input id="gpRegPass" type="password" placeholder="Crie uma senha (mín. 6 caracteres) *" autocomplete="new-password" />
+        <button type="button" class="eye-btn" onclick="togglePassVis('gpRegPass', this)" title="Ver ou ocultar senha">👁</button>
+      </div>
+      <input id="gpRegName" placeholder="Nome da loja * (ex: Goguen Colecionáveis)" oninput="autoFillRegSlug(this.value)" />
+      <input id="gpRegSlug" placeholder="Link curto * (ex: goguen-colecionaveis)" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="gpRegWa" placeholder="WhatsApp * (55629...)" />
+        <input id="gpRegZip" placeholder="CEP origem * (75385002)" />
+      </div>
+      <input id="gpRegCnpj" placeholder="CNPJ (opcional)" />
+      <button type="button" onclick="gpSignUp()">Criar conta e cadastrar loja</button>
+      <button type="button" class="sec" onclick="switchAuthCard('login')">← Voltar para o login</button>
+    </div>
+  </div>
+
+  <!-- 3. ESQUECI MINHA SENHA -->
+  <div class="gogpos-card" id="gogposResetCard" style="display:none;">
+    <div class="gogpos-auth-head">
+      <img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" />
+      <span style="font-size:0.95rem;color:#c084fc;font-weight:600;">Redefinir Senha</span>
+    </div>
+    <div class="gogpos-auth-stack">
+      <p style="margin:0;font-size:13px;color:#cbd5e1;text-align:center;">Digite seu e-mail cadastrado para receber o link de recuperação.</p>
+      <input id="gpResetEmail" type="email" placeholder="Seu e-mail" autocomplete="email" />
+      <button type="button" onclick="gpSendResetEmail()">Enviar link por e-mail</button>
+      <button type="button" class="sec" onclick="switchAuthCard('login')">← Voltar para o login</button>
+    </div>
+  </div>
+
+  <!-- 4. DEFINIR NOVA SENHA (APÓS CLICAR NO LINK DO E-MAIL) -->
+  <div class="gogpos-card" id="gogposNewPassCard" style="display:none;">
+    <div class="gogpos-auth-head">
+      <img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" />
+      <span style="font-size:0.95rem;color:#c084fc;font-weight:600;">Criar Nova Senha</span>
+    </div>
+    <div class="gogpos-auth-stack">
+      <div class="pass-wrap">
+        <input id="gpNewPass" type="password" placeholder="Nova senha (mín. 6 caracteres)" autocomplete="new-password" />
+        <button type="button" class="eye-btn" onclick="togglePassVis('gpNewPass', this)" title="Ver ou ocultar senha">👁</button>
+      </div>
+      <button type="button" onclick="gpSaveNewPassword()">Salvar nova senha</button>
+      <button type="button" class="sec" onclick="switchAuthCard('login')">← Voltar para o login</button>
+    </div>
+  </div>
+
+  <!-- 5. CONFIGURAR LOJA (FALLBACK SE LOGOU SEM LOJA) -->
   <div class="gogpos-card" id="gogposStoreSetupCard" style="display:none;">
     <div class="gogpos-auth-head">
       <img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" />
@@ -142,6 +210,32 @@
     <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar personalização da vitrine</button>
     <button class="btn" type="button" onclick="copyVitrineLink()">Copiar link da vitrine</button>
     <span id="cfgStoreUrlPreview" style="font-size:12px;color:#6b6878"></span>
+  </div>
+</div>
+
+<div class="card quick" style="margin-bottom:16px">
+  <h3>Rodapé &amp; Confiança da Vitrine</h3>
+  <p>Preencha apenas o que deseja exibir no rodapé da sua loja. Alterações de <b>CNPJ</b>, <b>Razão Social</b> ou <b>Slug</b> pedem confirmação de segurança.</p>
+  <div class="formgrid" style="margin-top:10px">
+    <div class="field"><label>CNPJ</label><input id="cfgCnpj" placeholder="00.000.000/0001-00"></div>
+    <div class="field"><label>Razão Social / Nome oficial</label><input id="cfgLegalName" placeholder="Ex: Goguen Colecionáveis LTDA"></div>
+    <div class="field"><label>E-mail de atendimento</label><input id="cfgContactEmail" placeholder="contato@sualoja.com.br"></div>
+    <div class="field"><label>Horário de atendimento</label><input id="cfgHours" placeholder="Seg a Sex, 09h às 18h"></div>
+    <div class="field"><label>Cidade / UF</label><input id="cfgCityUf" placeholder="Trindade / GO"></div>
+    <div class="field"><label>Instagram (@ ou link)</label><input id="cfgInstagram" placeholder="@goguencolecionaveis"></div>
+    <div class="field"><label>Outra rede social (TikTok / YouTube)</label><input id="cfgSocialExtra" placeholder="https://..."></div>
+    <div class="field"><label>Descrição curta no rodapé</label><input id="cfgFooterDesc" placeholder="Action figures e colecionáveis com envio para todo o Brasil."></div>
+    <div class="field full">
+      <label>Formas de pagamento exibidas no rodapé</label>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px;">
+        <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cfgPayPix" checked style="width:auto"> Pix</label>
+        <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cfgPayCard" checked style="width:auto"> Cartão de Crédito</label>
+        <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cfgPayBoleto" style="width:auto"> Boleto</label>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
+    <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar personalização e rodapé</button>
   </div>
 </div>
 <div class="notice">As taxas de marketplace mudam e podem variar por categoria, logística, programas e campanhas. Confira os valores atuais antes de formar seu preço.</div><div class="card tablecard" style="margin-bottom:16px"><div class="cardhead"><div><h3>Perfis de taxas por canal</h3><span>Edite os valores usados pela calculadora</span></div><div class="actions"><button class="btn" onclick="openModal('rate')">＋ Novo canal</button><button class="btn primary" onclick="saveMarketRates()">Salvar taxas</button></div></div><div class="tablewrap"><table><thead><tr><th>Canal</th><th>Comissão %</th><th>Taxa extra %</th><th>Tarifa fixa</th><th>Frete pago por você</th><th></th></tr></thead><tbody id="marketRateRows"></tbody></table></div></div><div class="card quick" style="margin-bottom:16px"><h3>Backup e restauração</h3><p>Baixe uma cópia de segurança dos seus dados em JSON ou restaure um arquivo anterior.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="backupBtn">⇩ &nbsp;Exportar backup (.json)</button><button class="btn" type="button" id="restoreBtn">⇧ &nbsp;Restaurar backup</button></div></div><div class="card quick"><h3>Começar do zero</h3><p>Apaga produtos, categorias, fornecedores, compras, vendas, pedidos, clientes, vendedores, contas e histórico de caixa deste arquivo de dados. Os perfis de taxa serão mantidos.</p><button class="btn danger" onclick="resetOperation()">Zerar dados da operação</button></div></section>
@@ -252,16 +346,65 @@ function populateVitrineBranding(){
   if(g('cfgStoreZip'))g('cfgStoreZip').value=s.origin_zip||'';
   if(g('cfgStoreColor')&&s.primary_color)g('cfgStoreColor').value=s.primary_color;
   if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/vitrine.html?loja=${s.slug}`;
+  const ft=db.storefrontFooter||(s.erp_data&&s.erp_data.storefrontFooter)||{};
+  if(g('cfgCnpj'))g('cfgCnpj').value=ft.cnpj||'';
+  if(g('cfgLegalName'))g('cfgLegalName').value=ft.legalName||'';
+  if(g('cfgContactEmail'))g('cfgContactEmail').value=ft.email||'';
+  if(g('cfgHours'))g('cfgHours').value=ft.hours||'';
+  if(g('cfgCityUf'))g('cfgCityUf').value=ft.cityUf||'';
+  if(g('cfgInstagram'))g('cfgInstagram').value=ft.instagram||'';
+  if(g('cfgSocialExtra'))g('cfgSocialExtra').value=ft.socialExtra||'';
+  if(g('cfgFooterDesc'))g('cfgFooterDesc').value=ft.desc||'';
+  if(g('cfgPayPix'))g('cfgPayPix').checked=ft.payPix!==false;
+  if(g('cfgPayCard'))g('cfgPayCard').checked=ft.payCard!==false;
+  if(g('cfgPayBoleto'))g('cfgPayBoleto').checked=Boolean(ft.payBoleto);
+}
+
+async function verifySensitiveChange(){
+  const userEmail=window._gpUser?.email||'';
+  const choice=prompt(`Segurança: você está alterando dados sensíveis da loja (Slug, CNPJ ou Razão Social).\n\nDigite sua SENHA ATUAL para confirmar agora\n(ou deixe vazio e clique OK para receber um código no e-mail ${userEmail}):`);
+  if(choice===null)return false;
+  if(choice.trim()){
+    const {error}=await window._gpSb.auth.signInWithPassword({email:userEmail,password:choice});
+    if(error){alert('Senha incorreta. Alteração cancelada.');return false;}
+    return true;
+  }
+  const {error:reErr}=await window._gpSb.auth.reauthenticate();
+  if(reErr){alert('Não foi possível enviar o código por e-mail: '+reErr.message);return false;}
+  const code=prompt(`Enviamos um código de verificação para ${userEmail}. Digite o código recebido:`);
+  if(!code||!code.trim())return false;
+  const {error:verErr}=await window._gpSb.auth.verifyOtp({email:userEmail,token:code.trim(),type:'email'});
+  if(verErr){alert('Código inválido ou expirado.');return false;}
+  return true;
 }
 
 async function saveVitrineBranding(){
   if(!window._gpStore||!window._gpSb)return;
   const s=window._gpStore;
+  const oldFt=db.storefrontFooter||(s.erp_data&&s.erp_data.storefrontFooter)||{};
   const name=document.getElementById('cfgStoreName').value.trim()||s.name;
   const slug=document.getElementById('cfgStoreSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-')||s.slug;
   const whatsapp=document.getElementById('cfgStoreWa').value.replace(/\D/g,'');
   const origin_zip=document.getElementById('cfgStoreZip').value.replace(/\D/g,'');
   const primary_color=document.getElementById('cfgStoreColor').value||'#7c3aed';
+  const newFt={
+    cnpj:(document.getElementById('cfgCnpj')?.value||'').trim(),
+    legalName:(document.getElementById('cfgLegalName')?.value||'').trim(),
+    email:(document.getElementById('cfgContactEmail')?.value||'').trim(),
+    hours:(document.getElementById('cfgHours')?.value||'').trim(),
+    cityUf:(document.getElementById('cfgCityUf')?.value||'').trim(),
+    instagram:(document.getElementById('cfgInstagram')?.value||'').trim(),
+    socialExtra:(document.getElementById('cfgSocialExtra')?.value||'').trim(),
+    desc:(document.getElementById('cfgFooterDesc')?.value||'').trim(),
+    payPix:Boolean(document.getElementById('cfgPayPix')?.checked),
+    payCard:Boolean(document.getElementById('cfgPayCard')?.checked),
+    payBoleto:Boolean(document.getElementById('cfgPayBoleto')?.checked)
+  };
+  const sensitiveChanged=(slug!==(s.slug||''))||(newFt.cnpj!==(oldFt.cnpj||''))||(newFt.legalName!==(oldFt.legalName||''));
+  if(sensitiveChanged){
+    const ok=await verifySensitiveChange();
+    if(!ok)return;
+  }
   let logo_url=s.logo_url||'';
   const file=document.getElementById('cfgStoreLogo')?.files?.[0];
   if(file){
@@ -270,14 +413,16 @@ async function saveVitrineBranding(){
     const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,file,{upsert:true});
     if(!upErr)logo_url=window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
   }
-  const {data,error}=await window._gpSb.from('stores').update({name,slug,whatsapp,origin_zip,primary_color,logo_url}).eq('id',s.id).select().single();
+  db.storefrontFooter=newFt;
+  db.catalogWhatsApp=whatsapp||db.catalogWhatsApp;
+  const {data,error}=await window._gpSb.from('stores').update({name,slug,whatsapp,origin_zip,primary_color,logo_url,erp_data:db}).eq('id',s.id).select().single();
   if(error)return toast(error.message);
-  window._gpStore=data;db.catalogWhatsApp=whatsapp||db.catalogWhatsApp;
-  db.catalogWhatsApp=data.whatsapp;
-  document.getElementById('erpStoreSub').textContent=data.name;
+  window._gpStore=data;
+  if(document.getElementById('erpStoreSub'))document.getElementById('erpStoreSub').textContent=data.name;
+  if(document.getElementById('crumbStore'))document.getElementById('crumbStore').textContent=data.name;
   populateVitrineBranding();
   save();
-  toast('Vitrine personalizada com sucesso!');
+  toast('Personalização e rodapé salvos!');
 }
 
 function copyVitrineLink(){
@@ -328,14 +473,67 @@ async function markOrderPaid(orderId){
 gpInitSession();
 }
 
+
+function togglePassVis(inputId, btn){
+  const el=document.getElementById(inputId);
+  if(!el)return;
+  el.type=el.type==='password'?'text':'password';
+  btn.textContent=el.type==='password'?'👁':'🙈';
+}
+function switchAuthCard(mode){
+  ['gogposLoginCard','gogposSignUpCard','gogposResetCard','gogposNewPassCard','gogposStoreSetupCard'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.style.display='none';
+  });
+  const map={login:'gogposLoginCard',signup:'gogposSignUpCard',reset:'gogposResetCard',newpass:'gogposNewPassCard',setup:'gogposStoreSetupCard'};
+  const target=document.getElementById(map[mode]||'gogposLoginCard');
+  if(target)target.style.display='block';
+}
+function autoFillRegSlug(val){
+  const slugEl=document.getElementById('gpRegSlug');
+  if(slugEl&&!slugEl.dataset.touched){
+    slugEl.value=val.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  }
+}
+async function gpSendResetEmail(){
+  if(!window._gpSb)return;
+  const email=document.getElementById('gpResetEmail').value.trim();
+  if(!email)return alert('Digite o seu e-mail cadastrado.');
+  const {error}=await window._gpSb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  if(error)return alert(error.message);
+  alert('Link de redefinição enviado! Verifique sua caixa de entrada (e spam).');
+  switchAuthCard('login');
+}
+async function gpSaveNewPassword(){
+  if(!window._gpSb)return;
+  const password=document.getElementById('gpNewPass').value;
+  if(!password||password.length<6)return alert('A nova senha deve ter pelo menos 6 caracteres.');
+  const {error}=await window._gpSb.auth.updateUser({password});
+  if(error)return alert(error.message);
+  alert('Senha atualizada com sucesso!');
+  await gpInitSession();
+}
+
 async function gpSignUp(){
   if(!window._gpSb)return alert('Configure supabaseUrl e supabaseAnonKey em config.js');
-  const email=document.getElementById('gpEmail').value.trim();
-  const password=document.getElementById('gpPass').value;
-  if(!email||!password)return alert('Preencha seu e-mail e sua senha para criar a conta.');
-  const {error}=await window._gpSb.auth.signUp({email,password});
+  const email=document.getElementById('gpRegEmail').value.trim();
+  const password=document.getElementById('gpRegPass').value;
+  const name=document.getElementById('gpRegName').value.trim();
+  const slug=document.getElementById('gpRegSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-');
+  const whatsapp=document.getElementById('gpRegWa').value.replace(/\D/g,'');
+  const origin_zip=document.getElementById('gpRegZip').value.replace(/\D/g,'');
+  const cnpj=document.getElementById('gpRegCnpj').value.trim();
+  if(!email||!password||password.length<6)return alert('Informe um e-mail válido e senha com pelo menos 6 caracteres.');
+  if(!name||!slug||!whatsapp||!origin_zip)return alert('Preencha nome da loja, link curto, WhatsApp e CEP de origem.');
+  localStorage.setItem('gpPendingStoreSetup',JSON.stringify({name,slug,whatsapp,origin_zip,cnpj}));
+  const {data,error}=await window._gpSb.auth.signUp({email,password});
   if(error)return alert(error.message);
-  alert('Conta criada! Verifique seu e-mail se solicitado ou clique em Entrar.');
+  if(data?.session){
+    await gpInitSession();
+  }else{
+    alert('Conta criada! Confirme seu e-mail e depois faça login — sua loja será criada automaticamente.');
+    switchAuthCard('login');
+  }
 }
 
 async function gogposLogout(){
@@ -473,15 +671,35 @@ async function gpLoadErp(){
   loadVitrineOrders();
 }
 
+if(window._gpSb){
+  window._gpSb.auth.onAuthStateChange((ev)=>{
+    if(ev==='PASSWORD_RECOVERY'){
+      document.getElementById('gogposAuthOverlay').style.display='grid';
+      document.getElementById('appShell').style.display='none';
+      switchAuthCard('newpass');
+    }
+  });
+}
 async function gpInitSession(){
   if(!window._gpSb)return alert('Configure supabaseUrl e supabaseAnonKey em config.js');
+  if(location.hash&&location.hash.includes('type=recovery')){switchAuthCard('newpass');return;}
   const {data}=await window._gpSb.auth.getUser();
   if(!data.user)return;
   window._gpUser=data.user;
-  const {data:store}=await window._gpSb.from('stores').select('*').eq('owner_id',data.user.id).maybeSingle();
+  let {data:store}=await window._gpSb.from('stores').select('*').eq('owner_id',data.user.id).maybeSingle();
   if(!store){
-    document.getElementById('gogposLoginCard').style.display='none';
-    document.getElementById('gogposStoreSetupCard').style.display='block';
+    const pendingRaw=localStorage.getItem('gpPendingStoreSetup');
+    if(pendingRaw){
+      try{
+        const p=JSON.parse(pendingRaw);
+        const initErp=p.cnpj?{storefrontFooter:{cnpj:p.cnpj}}:{};
+        const resIns=await window._gpSb.from('stores').insert({owner_id:data.user.id,name:p.name,slug:p.slug,whatsapp:p.whatsapp,origin_zip:p.origin_zip,erp_data:initErp}).select().single();
+        if(!resIns.error&&resIns.data){store=resIns.data;localStorage.removeItem('gpPendingStoreSetup');}
+      }catch{}
+    }
+  }
+  if(!store){
+    switchAuthCard('setup');
     return;
   }
   window._gpStore=store;

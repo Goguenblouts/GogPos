@@ -166,6 +166,23 @@
   
     .total-label small { display: block; margin-top: 2px; }
     .qty-controls button.remove { width: auto; height: auto; border: 0; background: transparent; padding: 0 4px; }
+  
+    .modal-img { position: relative; overflow: hidden; cursor: zoom-in; }
+    .modal-img img { transition: transform .12s ease-out; transform-origin: center center; }
+    .modal-img.zoomed { cursor: zoom-out; }
+    .zoom-tip { position: absolute; bottom: 10px; right: 10px; background: rgba(19,3,41,0.78); color: #fff; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; pointer-events: none; }
+    .site-footer { background: #130529; color: #e2ddf0; padding: 36px 24px 20px; margin-top: 32px; text-align: left; }
+    .site-footer-inner { max-width: 1440px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .site-footer h4 { margin: 0 0 10px; font-size: 13px; color: #fff; text-transform: uppercase; letter-spacing: .06em; }
+    .site-footer p, .site-footer li { margin: 0 0 6px; font-size: 12px; color: #c4bdd6; line-height: 1.5; list-style: none; }
+    .site-footer ul { margin: 0; padding: 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pay-pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; color: #f3e8ff; }
+    .social-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .social-btn { background: #2b1354; border: 1px solid #4c2889; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+    .social-btn:hover { background: #3b1a73; }
+    .footer-bottom { padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11px; color: #9c93b5; align-items: center; }
   </style>
 </head>
 <body>
@@ -232,7 +249,7 @@
 
   <div class="modal-back" id="productModalBack" onclick="if(event.target===this)closeProductModal()">
     <div class="modal">
-      <div class="modal-img"><img id="mImg" src="" alt="" /></div>
+      <div class="modal-img" id="mZoomBox" onmousemove="moveProductZoom(event)" onmouseleave="resetProductZoom()" onclick="toggleProductZoom()"><img id="mImg" src="" alt="" /><span class="zoom-tip" id="mZoomTip">🔍 Passe o mouse ou toque para zoom</span></div>
       <div class="modal-info">
         <button class="modal-close" type="button" onclick="closeProductModal()">Fechar ✕</button>
         <span class="category" id="mCat"></span>
@@ -279,8 +296,38 @@
     </div>
   </aside>
 
-  <footer>
-    <span id="footerStore">GOGUEN COLECIONÁVEIS</span> · Loja verificada · Powered by <strong>GogPos</strong> · <a href="./admin.html" style="color:#6b6878;text-decoration:none;">Acesso do lojista</a>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footerStore">GOGUEN COLECIONÁVEIS</h4>
+          <p id="footerDesc">Produtos selecionados com envio seguro para todo o Brasil.</p>
+          <p id="footerLegal" style="display:none;"></p>
+          <p id="footerCity" style="display:none;"></p>
+        </div>
+        <div>
+          <h4>Atendimento &amp; Redes</h4>
+          <ul id="footerContactList"></ul>
+          <div class="social-row" id="footerSocials"></div>
+        </div>
+        <div>
+          <h4>Formas de Pagamento</h4>
+          <div class="pill-row" id="footerPayments">
+            <span class="pay-pill">⚡ Pix</span>
+            <span class="pay-pill">💳 Cartão de Crédito</span>
+          </div>
+          <h4 style="margin-top:16px;">Envio &amp; Segurança</h4>
+          <div class="pill-row">
+            <span class="pay-pill">📦 Melhor Envio / Correios</span>
+            <span class="pay-pill">🔒 Site Seguro HTTPS</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopy">© 2026 — Todos os direitos reservados.</span>
+        <span>Tecnologia <strong>GogPos</strong> · <a href="./admin.html" style="color:#c4b5fd;text-decoration:none;">Acesso do lojista</a></span>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -292,9 +339,94 @@
     let store = null, products = [], allCategories = [], cart = new Map();
     let selectedCat = "", selectedSub = "";
 
+    
+    let mobileProdZoom = false;
+    function moveProductZoom(e) {
+      const box = document.getElementById("mZoomBox");
+      const img = document.getElementById("mImg");
+      if (!box || !img) return;
+      const rect = box.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = "scale(2.2)";
+      box.classList.add("zoomed");
+      const tip = document.getElementById("mZoomTip");
+      if (tip) tip.textContent = "🔍 Zoom 2.2x ativo";
+    }
+    function resetProductZoom() {
+      if (mobileProdZoom) return;
+      const box = document.getElementById("mZoomBox");
+      const img = document.getElementById("mImg");
+      if (img) img.style.transform = "scale(1)";
+      if (box) box.classList.remove("zoomed");
+      const tip = document.getElementById("mZoomTip");
+      if (tip) tip.textContent = "🔍 Passe o mouse ou toque para zoom";
+    }
+    function toggleProductZoom() {
+      mobileProdZoom = !mobileProdZoom;
+      const box = document.getElementById("mZoomBox");
+      const img = document.getElementById("mImg");
+      const tip = document.getElementById("mZoomTip");
+      if (mobileProdZoom) {
+        if (img) img.style.transform = "scale(2.2)";
+        if (box) box.classList.add("zoomed");
+        if (tip) tip.textContent = "🔍 Toque para sair do zoom";
+      } else {
+        resetProductZoom();
+      }
+    }
+
+    function renderStoreFooter(s) {
+      const ft = s.footer || {};
+      const descEl = document.getElementById("footerDesc");
+      if (descEl && ft.desc) descEl.textContent = ft.desc;
+      const legalEl = document.getElementById("footerLegal");
+      if (legalEl && (ft.legalName || ft.cnpj)) {
+        legalEl.style.display = "block";
+        legalEl.innerHTML = [ft.legalName ? `<strong>${ft.legalName}</strong>` : "", ft.cnpj ? `<strong>CNPJ:</strong> ${ft.cnpj}` : ""].filter(Boolean).join("<br>");
+      }
+      const cityEl = document.getElementById("footerCity");
+      if (cityEl && ft.cityUf) {
+        cityEl.style.display = "block";
+        cityEl.innerHTML = `<strong>Origem:</strong> ${ft.cityUf}`;
+      }
+      const cl = document.getElementById("footerContactList");
+      if (cl) {
+        const items = [];
+        if (s.whatsapp) items.push(`<li>💬 WhatsApp: ${s.whatsapp}</li>`);
+        if (ft.email) items.push(`<li>✉️ ${ft.email}</li>`);
+        if (ft.hours) items.push(`<li>🕒 ${ft.hours}</li>`);
+        cl.innerHTML = items.join("") || "<li>💬 Atendimento direto pelo WhatsApp</li>";
+      }
+      const sc = document.getElementById("footerSocials");
+      if (sc) {
+        const links = [];
+        if (ft.instagram) {
+          const igUrl = ft.instagram.startsWith("http") ? ft.instagram : `https://instagram.com/${ft.instagram.replace(/^@/, "")}`;
+          links.push(`<a class="social-btn" href="${igUrl}" target="_blank" rel="noopener">📸 Instagram</a>`);
+        }
+        if (ft.socialExtra) {
+          const exUrl = ft.socialExtra.startsWith("http") ? ft.socialExtra : `https://${ft.socialExtra}`;
+          links.push(`<a class="social-btn" href="${exUrl}" target="_blank" rel="noopener">🌐 Rede Social</a>`);
+        }
+        sc.innerHTML = links.join("");
+      }
+      const py = document.getElementById("footerPayments");
+      if (py) {
+        const pills = [];
+        if (ft.payPix !== false) pills.push('<span class="pay-pill">⚡ Pix</span>');
+        if (ft.payCard !== false) pills.push('<span class="pay-pill">💳 Cartão de Crédito</span>');
+        if (ft.payBoleto) pills.push('<span class="pay-pill">📄 Boleto</span>');
+        py.innerHTML = pills.join("") || '<span class="pay-pill">⚡ Pix</span>';
+      }
+      const cp = document.getElementById("footerCopy");
+      if (cp) cp.textContent = `© ${new Date().getFullYear()} ${ft.legalName || s.name} — Todos os direitos reservados.`;
+    }
+
     async function init() {
       if (!sb) return;
-      const { data: s } = await sb.from("stores").select("id,slug,name,whatsapp,primary_color,logo_url").eq("slug", slug).maybeSingle();
+      const { data: s } = await sb.from("stores").select("id,slug,name,whatsapp,origin_zip,primary_color,logo_url,footer:erp_data->storefrontFooter").eq("slug", slug).maybeSingle();
       if (!s) {
         document.getElementById("storeName").textContent = "Loja não encontrada";
         document.getElementById("productCount").textContent = "Verifique o link da loja.";
@@ -304,6 +436,7 @@
       document.title = `${s.name} | Loja Oficial`;
       document.getElementById("storeName").textContent = s.name.toUpperCase();
       document.getElementById("footerStore").textContent = s.name.toUpperCase();
+      renderStoreFooter(s);
       if (s.logo_url) document.getElementById("storeLogoImg").src = s.logo_url;
       if (s.primary_color && s.primary_color !== "#2563eb") {
         document.documentElement.style.setProperty("--accent", s.primary_color);
@@ -620,7 +753,8 @@
       document.getElementById("productModalBack").classList.add("open");
     }
 
-    function closeProductModal() { document.getElementById("productModalBack").classList.remove("open"); }
+    function closeProductModal() {
+      mobileProdZoom = false; resetProductZoom(); document.getElementById("productModalBack").classList.remove("open"); }
 
     function openStoreWhatsApp(msg) {
       if (!store?.whatsapp) return;
