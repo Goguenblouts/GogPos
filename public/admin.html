@@ -520,15 +520,16 @@ async function saveVitrineBranding(){
     const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,file,{upsert:true});
     if(!upErr)logo_url=window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
   }
+  toast('Salvando alterações...');
   const curBn=window._gpBanners||{};
   const upBanner=async(inputId,key,curUrl)=>{
     const f=document.getElementById(inputId)?.files?.[0];
     if(!f)return curUrl||'';
     const ext=(f.name.split('.').pop()||'png').toLowerCase();
-    const path=`${s.id}/banner-${key}.${ext}`;
-    const {error:upE}=await window._gpSb.storage.from('product-images').upload(path,f,{upsert:true});
-    if(!upE)return window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
-    return curUrl||'';
+    const path=`${s.id}/banner-${key}-${Date.now()}.${ext}`;
+    const {error:upE}=await window._gpSb.storage.from('product-images').upload(path,f,{contentType:f.type||'image/png',upsert:true});
+    if(upE){alert('Erro ao enviar banner ('+key+'): '+upE.message);return curUrl||'';}
+    return window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
   };
   newFt.banners={
     topUrl:await upBanner('cfgTopBannerFile','top',curBn.topUrl),
