@@ -427,176 +427,7 @@ async function gpSignIn(){
   const {error}=await window._gpSb.auth.signInWithPassword({email,password});
   if(error)return alert(error.message);
   
-function populateVitrineBranding(){
-  const s=window._gpStore;
-  if(!s)return;
-  const g=id=>document.getElementById(id);
-  if(g('cfgStoreName'))g('cfgStoreName').value=s.name||'';
-  if(g('cfgStoreSlug'))g('cfgStoreSlug').value=s.slug||'';
-  if(g('cfgStoreWa'))g('cfgStoreWa').value=s.whatsapp||db.catalogWhatsApp||'';
-  if(g('cfgStoreZip'))g('cfgStoreZip').value=s.origin_zip||'';
-  if(g('cfgStoreColor')&&s.primary_color)g('cfgStoreColor').value=s.primary_color;
-  if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/vitrine.html?loja=${s.slug}`;
-  const ft=db.storefrontFooter||(s.erp_data&&s.erp_data.storefrontFooter)||{};
-  if(g('cfgCnpj'))g('cfgCnpj').value=ft.cnpj||'';
-  if(g('cfgLegalName'))g('cfgLegalName').value=ft.legalName||'';
-  if(g('cfgContactEmail'))g('cfgContactEmail').value=ft.email||'';
-  if(g('cfgHours'))g('cfgHours').value=ft.hours||'';
-  if(g('cfgCityUf'))g('cfgCityUf').value=ft.cityUf||'';
-  if(g('cfgInstagram'))g('cfgInstagram').value=ft.instagram||'';
-  if(g('cfgSocialExtra'))g('cfgSocialExtra').value=ft.socialExtra||'';
-  if(g('cfgFooterDesc'))g('cfgFooterDesc').value=ft.desc||'';
-  if(g('cfgPayPix'))g('cfgPayPix').checked=ft.payPix!==false;
-  if(g('cfgPayCard'))g('cfgPayCard').checked=ft.payCard!==false;
-  if(g('cfgPayBoleto'))g('cfgPayBoleto').checked=Boolean(ft.payBoleto);
-  const bn=ft.banners||{};
-  window._gpBanners={topUrl:bn.topUrl||'',side1Url:bn.side1Url||'',side2Url:bn.side2Url||''};
-  if(g('cfgTopBannerLink'))g('cfgTopBannerLink').value=bn.topLink||'';
-  if(g('cfgSideBanner1Link'))g('cfgSideBanner1Link').value=bn.side1Link||'';
-  if(g('cfgSideBanner2Link'))g('cfgSideBanner2Link').value=bn.side2Link||'';
-  if(g('cfgTopBannerStatus'))g('cfgTopBannerStatus').textContent=bn.topUrl?'Banner ativo na vitrine':'Nenhum banner enviado';
-  if(g('cfgSideBanner1Status'))g('cfgSideBanner1Status').textContent=bn.side1Url?'Banner ativo na vitrine':'Nenhum banner enviado';
-  if(g('cfgSideBanner2Status'))g('cfgSideBanner2Status').textContent=bn.side2Url?'Banner ativo na vitrine':'Nenhum banner enviado';
-}
-async function clearBanner(which){
-  if(!window._gpBanners)window._gpBanners={};
-  if(which==='top'){window._gpBanners.topUrl='';const el=document.getElementById('cfgTopBannerFile');if(el)el.value='';const lk=document.getElementById('cfgTopBannerLink');if(lk)lk.value='';}
-  if(which==='side1'){window._gpBanners.side1Url='';const el=document.getElementById('cfgSideBanner1File');if(el)el.value='';const lk=document.getElementById('cfgSideBanner1Link');if(lk)lk.value='';}
-  if(which==='side2'){window._gpBanners.side2Url='';const el=document.getElementById('cfgSideBanner2File');if(el)el.value='';const lk=document.getElementById('cfgSideBanner2Link');if(lk)lk.value='';}
-  await saveVitrineBranding();
-}
-
-async function verifySensitiveChange(){
-  const userEmail=window._gpUser?.email||'';
-  const choice=prompt(`Segurança: você está alterando dados sensíveis da loja (Slug, CNPJ ou Razão Social).\n\nDigite sua SENHA ATUAL para confirmar agora\n(ou deixe vazio e clique OK para receber um código no e-mail ${userEmail}):`);
-  if(choice===null)return false;
-  if(choice.trim()){
-    const {error}=await window._gpSb.auth.signInWithPassword({email:userEmail,password:choice});
-    if(error){alert('Senha incorreta. Alteração cancelada.');return false;}
-    return true;
-  }
-  const {error:reErr}=await window._gpSb.auth.reauthenticate();
-  if(reErr){alert('Não foi possível enviar o código por e-mail: '+reErr.message);return false;}
-  const code=prompt(`Enviamos um código de verificação para ${userEmail}. Digite o código recebido:`);
-  if(!code||!code.trim())return false;
-  const {error:verErr}=await window._gpSb.auth.verifyOtp({email:userEmail,token:code.trim(),type:'email'});
-  if(verErr){alert('Código inválido ou expirado.');return false;}
-  return true;
-}
-
-async function saveVitrineBranding(){
-  if(!window._gpStore||!window._gpSb)return;
-  const s=window._gpStore;
-  const oldFt=db.storefrontFooter||(s.erp_data&&s.erp_data.storefrontFooter)||{};
-  const name=document.getElementById('cfgStoreName').value.trim()||s.name;
-  const slug=document.getElementById('cfgStoreSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-')||s.slug;
-  const whatsapp=document.getElementById('cfgStoreWa').value.replace(/\D/g,'');
-  const origin_zip=document.getElementById('cfgStoreZip').value.replace(/\D/g,'');
-  const primary_color=document.getElementById('cfgStoreColor').value||'#7c3aed';
-  const newFt={
-    cnpj:(document.getElementById('cfgCnpj')?.value||'').trim(),
-    legalName:(document.getElementById('cfgLegalName')?.value||'').trim(),
-    email:(document.getElementById('cfgContactEmail')?.value||'').trim(),
-    hours:(document.getElementById('cfgHours')?.value||'').trim(),
-    cityUf:(document.getElementById('cfgCityUf')?.value||'').trim(),
-    instagram:(document.getElementById('cfgInstagram')?.value||'').trim(),
-    socialExtra:(document.getElementById('cfgSocialExtra')?.value||'').trim(),
-    desc:(document.getElementById('cfgFooterDesc')?.value||'').trim(),
-    payPix:Boolean(document.getElementById('cfgPayPix')?.checked),
-    payCard:Boolean(document.getElementById('cfgPayCard')?.checked),
-    payBoleto:Boolean(document.getElementById('cfgPayBoleto')?.checked),
-    banners:oldFt.banners||{}
-  };
-  const sensitiveChanged=(slug!==(s.slug||''))||(newFt.cnpj!==(oldFt.cnpj||''))||(newFt.legalName!==(oldFt.legalName||''));
-  if(sensitiveChanged){
-    const ok=await verifySensitiveChange();
-    if(!ok)return;
-  }
-  let logo_url=s.logo_url||'';
-  const file=document.getElementById('cfgStoreLogo')?.files?.[0];
-  if(file){
-    const ext=(file.name.split('.').pop()||'png').toLowerCase();
-    const path=`${s.id}/logo.${ext}`;
-    const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,file,{upsert:true});
-    if(!upErr)logo_url=window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
-  }
-  toast('Salvando alterações...');
-  const curBn=window._gpBanners||{};
-  const upBanner=async(inputId,key,curUrl)=>{
-    const f=document.getElementById(inputId)?.files?.[0];
-    if(!f)return curUrl||'';
-    const ext=(f.name.split('.').pop()||'png').toLowerCase();
-    const path=`${s.id}/banner-${key}-${Date.now()}.${ext}`;
-    const {error:upE}=await window._gpSb.storage.from('product-images').upload(path,f,{contentType:f.type||'image/png',upsert:true});
-    if(upE){alert('Erro ao enviar banner ('+key+'): '+upE.message);return curUrl||'';}
-    return window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-  };
-  newFt.banners={
-    topUrl:await upBanner('cfgTopBannerFile','top',curBn.topUrl),
-    topLink:(document.getElementById('cfgTopBannerLink')?.value||'').trim(),
-    side1Url:await upBanner('cfgSideBanner1File','side1',curBn.side1Url),
-    side1Link:(document.getElementById('cfgSideBanner1Link')?.value||'').trim(),
-    side2Url:await upBanner('cfgSideBanner2File','side2',curBn.side2Url),
-    side2Link:(document.getElementById('cfgSideBanner2Link')?.value||'').trim()
-  };
-  db.storefrontFooter=newFt;
-  db.catalogWhatsApp=whatsapp||db.catalogWhatsApp;
-  const {data,error}=await window._gpSb.from('stores').update({name,slug,whatsapp,origin_zip,primary_color,logo_url,erp_data:db}).eq('id',s.id).select().single();
-  if(error)return toast(error.message);
-  window._gpStore=data;
-  if(document.getElementById('erpStoreSub'))document.getElementById('erpStoreSub').textContent=data.name;
-  if(document.getElementById('crumbStore'))document.getElementById('crumbStore').textContent=data.name;
-  populateVitrineBranding();
-  save();
-  toast('Personalização e rodapé salvos!');
-}
-
-function copyVitrineLink(){
-  if(!window._gpStore)return;
-  const url=`${location.origin}/vitrine.html?loja=${window._gpStore.slug}`;
-  navigator.clipboard?.writeText(url).then(()=>toast('Link da vitrine copiado!')).catch(()=>prompt('Copie o link:',url));
-}
-
-async function loadVitrineOrders(){
-  const tbody=document.getElementById('vitrineOrderRows');
-  if(!tbody||!window._gpStore||!window._gpSb)return;
-  const {data,error}=await window._gpSb.from('orders').select('*').eq('store_id',window._gpStore.id).order('created_at',{ascending:false}).limit(40);
-  if(error){tbody.innerHTML=`<tr><td colspan="8">${esc(error.message)}</td></tr>`;return;}
-  if(!data||!data.length){tbody.innerHTML='<tr><td colspan="8">Nenhum pedido recebido pela vitrine ainda.</td></tr>';return;}
-  tbody.innerHTML=data.map(o=>{
-    const statusLabel=o.payment_status==='paid'?'Pago':o.payment_status==='cancelled'?'Cancelado':'Pendente';
-    const pillClass=o.payment_status==='paid'?'ok':o.payment_status==='cancelled'?'out':'low';
-    return `<tr>
-      <td><b>#${esc(o.order_code)}</b></td>
-      <td>${fmt(String(o.created_at||'').slice(0,10))}</td>
-      <td>${esc(o.customer_name)}<br><small style="color:var(--muted)">${esc(o.customer_whatsapp)}</small></td>
-      <td>${o.checkout_channel==='whatsapp'?'WhatsApp':'Site (Pix)'}</td>
-      <td><b>${money(o.total)}</b></td>
-      <td><span class="pill ${pillClass}">${statusLabel}</span></td>
-      <td><input id="trk-${o.id}" value="${esc(o.tracking_code||'')}" placeholder="Código rastreio" style="width:130px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"></td>
-      <td style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn" type="button" onclick="saveOrderTracking('${o.id}')">Salvar rastreio</button>
-        ${o.payment_status!=='paid'?`<button class="btn primary" type="button" onclick="markOrderPaid('${o.id}')">Marcar Pago</button>`:''}
-      </td>
-    </tr>`;
-  }).join('');
-}
-
-async function saveOrderTracking(orderId){
-  const code=(document.getElementById('trk-'+orderId)?.value||'').trim();
-  const {error}=await window._gpSb.from('orders').update({tracking_code:code}).eq('id',orderId);
-  if(error)return toast(error.message);
-  toast('Código de rastreio salvo!');
-}
-
-async function markOrderPaid(orderId){
-  const {error}=await window._gpSb.from('orders').update({payment_status:'paid'}).eq('id',orderId);
-  if(error)return toast(error.message);
-  toast('Pedido marcado como Pago!');
-  loadVitrineOrders();
-}
-
-gpInitSession();
+await gpInitSession();
 }
 
 
@@ -842,16 +673,81 @@ function populateVitrineBranding(){
   if(g('cfgStoreZip'))g('cfgStoreZip').value=s.origin_zip||'';
   if(g('cfgStoreColor')&&s.primary_color)g('cfgStoreColor').value=s.primary_color;
   if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/vitrine.html?loja=${s.slug}`;
+  const ft=db.storefrontFooter||(s.erp_data&&s.erp_data.storefrontFooter)||{};
+  if(g('cfgCnpj'))g('cfgCnpj').value=ft.cnpj||'';
+  if(g('cfgLegalName'))g('cfgLegalName').value=ft.legalName||'';
+  if(g('cfgContactEmail'))g('cfgContactEmail').value=ft.email||'';
+  if(g('cfgHours'))g('cfgHours').value=ft.hours||'';
+  if(g('cfgCityUf'))g('cfgCityUf').value=ft.cityUf||'';
+  if(g('cfgInstagram'))g('cfgInstagram').value=ft.instagram||'';
+  if(g('cfgSocialExtra'))g('cfgSocialExtra').value=ft.socialExtra||'';
+  if(g('cfgFooterDesc'))g('cfgFooterDesc').value=ft.desc||'';
+  if(g('cfgPayPix'))g('cfgPayPix').checked=ft.payPix!==false;
+  if(g('cfgPayCard'))g('cfgPayCard').checked=ft.payCard!==false;
+  if(g('cfgPayBoleto'))g('cfgPayBoleto').checked=Boolean(ft.payBoleto);
+  const bn=ft.banners||{};
+  window._gpBanners={topUrl:bn.topUrl||'',side1Url:bn.side1Url||'',side2Url:bn.side2Url||''};
+  if(g('cfgTopBannerLink'))g('cfgTopBannerLink').value=bn.topLink||'';
+  if(g('cfgSideBanner1Link'))g('cfgSideBanner1Link').value=bn.side1Link||'';
+  if(g('cfgSideBanner2Link'))g('cfgSideBanner2Link').value=bn.side2Link||'';
+  if(g('cfgTopBannerStatus'))g('cfgTopBannerStatus').textContent=bn.topUrl?'Banner ativo na vitrine':'Nenhum banner enviado';
+  if(g('cfgSideBanner1Status'))g('cfgSideBanner1Status').textContent=bn.side1Url?'Banner ativo na vitrine':'Nenhum banner enviado';
+  if(g('cfgSideBanner2Status'))g('cfgSideBanner2Status').textContent=bn.side2Url?'Banner ativo na vitrine':'Nenhum banner enviado';
+}
+async function clearBanner(which){
+  if(!window._gpBanners)window._gpBanners={};
+  if(which==='top'){window._gpBanners.topUrl='';const el=document.getElementById('cfgTopBannerFile');if(el)el.value='';const lk=document.getElementById('cfgTopBannerLink');if(lk)lk.value='';}
+  if(which==='side1'){window._gpBanners.side1Url='';const el=document.getElementById('cfgSideBanner1File');if(el)el.value='';const lk=document.getElementById('cfgSideBanner1Link');if(lk)lk.value='';}
+  if(which==='side2'){window._gpBanners.side2Url='';const el=document.getElementById('cfgSideBanner2File');if(el)el.value='';const lk=document.getElementById('cfgSideBanner2Link');if(lk)lk.value='';}
+  await saveVitrineBranding();
+}
+
+async function verifySensitiveChange(){
+  const userEmail=window._gpUser?.email||'';
+  const choice=prompt(`Segurança: você está alterando dados sensíveis da loja (Slug, CNPJ ou Razão Social).\n\nDigite sua SENHA ATUAL para confirmar agora\n(ou deixe vazio e clique OK para receber um código no e-mail ${userEmail}):`);
+  if(choice===null)return false;
+  if(choice.trim()){
+    const {error}=await window._gpSb.auth.signInWithPassword({email:userEmail,password:choice});
+    if(error){alert('Senha incorreta. Alteração cancelada.');return false;}
+    return true;
+  }
+  const {error:reErr}=await window._gpSb.auth.reauthenticate();
+  if(reErr){alert('Não foi possível enviar o código por e-mail: '+reErr.message);return false;}
+  const code=prompt(`Enviamos um código de verificação para ${userEmail}. Digite o código recebido:`);
+  if(!code||!code.trim())return false;
+  const {error:verErr}=await window._gpSb.auth.verifyOtp({email:userEmail,token:code.trim(),type:'email'});
+  if(verErr){alert('Código inválido ou expirado.');return false;}
+  return true;
 }
 
 async function saveVitrineBranding(){
   if(!window._gpStore||!window._gpSb)return;
   const s=window._gpStore;
+  const oldFt=db.storefrontFooter||(s.erp_data&&s.erp_data.storefrontFooter)||{};
   const name=document.getElementById('cfgStoreName').value.trim()||s.name;
   const slug=document.getElementById('cfgStoreSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-')||s.slug;
   const whatsapp=document.getElementById('cfgStoreWa').value.replace(/\D/g,'');
   const origin_zip=document.getElementById('cfgStoreZip').value.replace(/\D/g,'');
   const primary_color=document.getElementById('cfgStoreColor').value||'#7c3aed';
+  const newFt={
+    cnpj:(document.getElementById('cfgCnpj')?.value||'').trim(),
+    legalName:(document.getElementById('cfgLegalName')?.value||'').trim(),
+    email:(document.getElementById('cfgContactEmail')?.value||'').trim(),
+    hours:(document.getElementById('cfgHours')?.value||'').trim(),
+    cityUf:(document.getElementById('cfgCityUf')?.value||'').trim(),
+    instagram:(document.getElementById('cfgInstagram')?.value||'').trim(),
+    socialExtra:(document.getElementById('cfgSocialExtra')?.value||'').trim(),
+    desc:(document.getElementById('cfgFooterDesc')?.value||'').trim(),
+    payPix:Boolean(document.getElementById('cfgPayPix')?.checked),
+    payCard:Boolean(document.getElementById('cfgPayCard')?.checked),
+    payBoleto:Boolean(document.getElementById('cfgPayBoleto')?.checked),
+    banners:oldFt.banners||{}
+  };
+  const sensitiveChanged=(slug!==(s.slug||''))||(newFt.cnpj!==(oldFt.cnpj||''))||(newFt.legalName!==(oldFt.legalName||''));
+  if(sensitiveChanged){
+    const ok=await verifySensitiveChange();
+    if(!ok)return;
+  }
   let logo_url=s.logo_url||'';
   const file=document.getElementById('cfgStoreLogo')?.files?.[0];
   if(file){
@@ -860,14 +756,35 @@ async function saveVitrineBranding(){
     const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,file,{upsert:true});
     if(!upErr)logo_url=window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
   }
-  const {data,error}=await window._gpSb.from('stores').update({name,slug,whatsapp,origin_zip,primary_color,logo_url}).eq('id',s.id).select().single();
+  toast('Salvando alterações...');
+  const curBn=window._gpBanners||{};
+  const upBanner=async(inputId,key,curUrl)=>{
+    const f=document.getElementById(inputId)?.files?.[0];
+    if(!f)return curUrl||'';
+    const ext=(f.name.split('.').pop()||'png').toLowerCase();
+    const path=`${s.id}/banner-${key}-${Date.now()}.${ext}`;
+    const {error:upE}=await window._gpSb.storage.from('product-images').upload(path,f,{contentType:f.type||'image/png',upsert:true});
+    if(upE){alert('Erro ao enviar banner ('+key+'): '+upE.message);return curUrl||'';}
+    return window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+  };
+  newFt.banners={
+    topUrl:await upBanner('cfgTopBannerFile','top',curBn.topUrl),
+    topLink:(document.getElementById('cfgTopBannerLink')?.value||'').trim(),
+    side1Url:await upBanner('cfgSideBanner1File','side1',curBn.side1Url),
+    side1Link:(document.getElementById('cfgSideBanner1Link')?.value||'').trim(),
+    side2Url:await upBanner('cfgSideBanner2File','side2',curBn.side2Url),
+    side2Link:(document.getElementById('cfgSideBanner2Link')?.value||'').trim()
+  };
+  db.storefrontFooter=newFt;
+  db.catalogWhatsApp=whatsapp||db.catalogWhatsApp;
+  const {data,error}=await window._gpSb.from('stores').update({name,slug,whatsapp,origin_zip,primary_color,logo_url,erp_data:db}).eq('id',s.id).select().single();
   if(error)return toast(error.message);
   window._gpStore=data;
-  db.catalogWhatsApp=data.whatsapp;
-  document.getElementById('erpStoreSub').textContent=data.name;
+  if(document.getElementById('erpStoreSub'))document.getElementById('erpStoreSub').textContent=data.name;
+  if(document.getElementById('crumbStore'))document.getElementById('crumbStore').textContent=data.name;
   populateVitrineBranding();
   save();
-  toast('Vitrine personalizada com sucesso!');
+  toast('Personalização e rodapé salvos!');
 }
 
 function copyVitrineLink(){
