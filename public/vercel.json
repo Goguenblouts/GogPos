@@ -1,9 +1,0 @@
-{
-  "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/:slug((?!api|assets|admin|vitrine|index|config\\.js|favicon\\.ico|robots\\.txt|sitemap\\.xml)[^/.]+)",
-      "destination": "/vitrine.html?loja=:slug"
-    }
-  ]
-}
