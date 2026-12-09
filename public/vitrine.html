@@ -171,7 +171,7 @@
 <body>
   <header class="hero">
     <div class="head-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
         <span class="mark"><img id="storeLogoImg" src="./assets/goguen-icone.png" alt="Logo da loja" /></span>
         <span>
           <span class="brand-name" id="storeName">GOGUEN COLECIONÁVEIS</span>
@@ -286,7 +286,8 @@
   <script>
     const { supabaseUrl, supabaseAnonKey } = window.APP_CONFIG;
     const sb = supabaseUrl ? window.supabase.createClient(supabaseUrl, supabaseAnonKey) : null;
-    const slug = new URLSearchParams(location.search).get("loja") || "goguen-colecionaveis";
+    const pathSlug = location.pathname.replace(/^\/+|\/+$/g, "");
+    const slug = new URLSearchParams(location.search).get("loja") || (pathSlug && !["vitrine","vitrine.html","index","index.html"].includes(pathSlug) ? pathSlug : "goguen-colecionaveis");
     const money = (n) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
     let store = null, products = [], allCategories = [], cart = new Map();
