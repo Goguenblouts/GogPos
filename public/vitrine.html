@@ -286,8 +286,7 @@
   <script>
     const { supabaseUrl, supabaseAnonKey } = window.APP_CONFIG;
     const sb = supabaseUrl ? window.supabase.createClient(supabaseUrl, supabaseAnonKey) : null;
-    const pathSlug = location.pathname.replace(/^\/+|\/+$/g, "");
-    const slug = new URLSearchParams(location.search).get("loja") || (pathSlug && !["vitrine","vitrine.html","index","index.html"].includes(pathSlug) ? pathSlug : "goguen-colecionaveis");
+    const slug = new URLSearchParams(location.search).get("loja") || "goguen-colecionaveis";
     const money = (n) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
     let store = null, products = [], allCategories = [], cart = new Map();

@@ -251,7 +251,7 @@ function populateVitrineBranding(){
   if(g('cfgStoreWa'))g('cfgStoreWa').value=s.whatsapp||db.catalogWhatsApp||'';
   if(g('cfgStoreZip'))g('cfgStoreZip').value=s.origin_zip||'';
   if(g('cfgStoreColor')&&s.primary_color)g('cfgStoreColor').value=s.primary_color;
-  if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/${s.slug}`;
+  if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/vitrine.html?loja=${s.slug}`;
 }
 
 async function saveVitrineBranding(){
@@ -282,7 +282,7 @@ async function saveVitrineBranding(){
 
 function copyVitrineLink(){
   if(!window._gpStore)return;
-  const url=`${location.origin}/${window._gpStore.slug}`;
+  const url=`${location.origin}/vitrine.html?loja=${window._gpStore.slug}`;
   navigator.clipboard?.writeText(url).then(()=>toast('Link da vitrine copiado!')).catch(()=>prompt('Copie o link:',url));
 }
 
@@ -345,7 +345,7 @@ async function gogposLogout(){
 
 function openMyVitrine(){
   if(!window._gpStore)return;
-  window.open('./'+encodeURIComponent(window._gpStore.slug),'_blank');
+  window.open('./vitrine.html?loja='+encodeURIComponent(window._gpStore.slug),'_blank');
 }
 
 function openStoreSetupModal(){
@@ -497,7 +497,7 @@ function populateVitrineBranding(){
   if(g('cfgStoreWa'))g('cfgStoreWa').value=s.whatsapp||db.catalogWhatsApp||'';
   if(g('cfgStoreZip'))g('cfgStoreZip').value=s.origin_zip||'';
   if(g('cfgStoreColor')&&s.primary_color)g('cfgStoreColor').value=s.primary_color;
-  if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/${s.slug}`;
+  if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/vitrine.html?loja=${s.slug}`;
 }
 
 async function saveVitrineBranding(){
@@ -528,7 +528,7 @@ async function saveVitrineBranding(){
 
 function copyVitrineLink(){
   if(!window._gpStore)return;
-  const url=`${location.origin}/${window._gpStore.slug}`;
+  const url=`${location.origin}/vitrine.html?loja=${window._gpStore.slug}`;
   navigator.clipboard?.writeText(url).then(()=>toast('Link da vitrine copiado!')).catch(()=>prompt('Copie o link:',url));
 }
 
