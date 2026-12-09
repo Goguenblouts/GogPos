@@ -8,35 +8,49 @@
   <script src="./config.js"></script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #090512; color: #f8fafc; padding: 24px; }
-    .box { max-width: 960px; margin: 0 auto; background: #130d24; border: 1px solid #2e1d52; padding: 24px; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,.45); }
+    body { margin: 0; background: #090512; color: #f8fafc; padding: 24px; min-height: 100vh; }
+    .box { max-width: 960px; margin: 0 auto; background: #130d24; border: 1px solid #2e1d52; padding: 28px; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,.5); transition: max-width .2s ease; }
+    .box.auth-mode { max-width: 420px; margin-top: 48px; }
+    .auth-header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 24px; }
+    .auth-header img { height: 64px; max-width: 100%; border-radius: 10px; object-fit: contain; }
+    .auth-stack { display: flex; flex-direction: column; gap: 12px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #2e1d52; }
+    .panel-header img { height: 48px; border-radius: 8px; object-fit: contain; }
     .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #3b2667; background: #1c1333; color: #f8fafc; width: 100%; }
-    button { background: #9333ea; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    input, button { padding: 12px 14px; border-radius: 8px; border: 1px solid #3b2667; background: #1c1333; color: #f8fafc; width: 100%; font-size: 0.95rem; }
+    input:focus { outline: none; border-color: #a855f7; }
+    button { background: #9333ea; color: #fff; border: none; font-weight: 600; cursor: pointer; transition: background .15s ease; }
+    button:hover { background: #7e22ce; }
+    button.btn-secondary { background: #1c1333; border: 1px solid #4c2f85; color: #e9d5ff; }
+    button.btn-secondary:hover { background: #261945; }
+    a { color: #c084fc; }
     table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
     th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2e1d52; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #2e1d52;"><img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" style="height:54px;border-radius:8px;object-fit:contain;" /><span id="appTitle" style="font-size:0.95rem;color:#c084fc;font-weight:600;">GogPos — Painel do Lojista</span></div>
-
+  <div class="box auth-mode" id="mainBox">
     <div id="authSection">
-      <div class="row">
-        <input id="email" type="email" placeholder="Seu e-mail" />
-        <input id="password" type="password" placeholder="Sua senha" />
+      <div class="auth-header">
+        <img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" />
+        <span id="appTitle" style="font-size:0.95rem;color:#c084fc;font-weight:600;">GogPos — Painel do Lojista</span>
       </div>
-      <div class="row">
+      <div class="auth-stack">
+        <input id="email" type="email" placeholder="Seu e-mail" autocomplete="email" />
+        <input id="password" type="password" placeholder="Sua senha" autocomplete="current-password" />
         <button onclick="signIn()">Entrar</button>
-        <button style="background:#0f172a;" onclick="signUp()">Criar conta de lojista</button>
+        <button class="btn-secondary" onclick="signUp()">Criar conta de lojista</button>
       </div>
     </div>
 
     <div id="panelSection" class="hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <span id="storeLink"></span>
-        <button style="width:auto;background:#64748b;" onclick="sb.auth.signOut().then(() => location.reload())">Sair</button>
+      <div class="panel-header">
+        <img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" />
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span id="storeLink" style="font-size:0.9rem;"></span>
+          <button class="btn-secondary" style="width:auto;padding:8px 14px;" onclick="sb.auth.signOut().then(() => location.reload())">Sair</button>
+        </div>
       </div>
 
       <h3>Dados da sua Vitrine</h3>
@@ -48,10 +62,10 @@
       </div>
       <button onclick="saveStore()">Salvar / Cadastrar Vitrine</button>
 
-            <h3 style="margin-top:24px;">Importar dados do seu goguen.json (1 clique)</h3>
+      <h3 style="margin-top:24px;">Importar dados do seu goguen.json (1 clique)</h3>
       <div class="row">
         <input id="jsonImportFile" type="file" accept=".json,application/json" />
-        <button style="background:#0f172a;" onclick="importGoguenJson()">Importar Produtos e Fotos</button>
+        <button class="btn-secondary" onclick="importGoguenJson()">Importar Produtos e Fotos</button>
       </div>
       <div id="importStatus" style="font-size:0.9rem;color:#c084fc;margin-bottom:12px;"></div>
 
@@ -65,7 +79,7 @@
       </div>
       <button onclick="addProduct()">Adicionar Produto</button>
 
-      <h3 style="margin-top:24px;">Produtos & Pedidos Recentes</h3>
+      <h3 style="margin-top:24px;">Produtos &amp; Pedidos Recentes</h3>
       <table>
         <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estoque</th></tr></thead>
         <tbody id="prodList"></tbody>
@@ -88,6 +102,7 @@
       const { data } = await sb.auth.getUser();
       if (data.user) {
         user = data.user;
+        document.getElementById("mainBox").classList.remove("auth-mode");
         document.getElementById("authSection").classList.add("hidden");
         document.getElementById("panelSection").classList.remove("hidden");
         loadStore();
@@ -97,57 +112,7 @@
     async function signIn() {
       const { error } = await sb.auth.signInWithPassword({ email: email.value, password: password.value });
       if (error) return alert(error.message);
-      async function importGoguenJson() {
-      if (!store) return alert("Salve sua vitrine primeiro.");
-      const file = document.getElementById("jsonImportFile").files[0];
-      if (!file) return alert("Selecione o arquivo goguen.json.");
-      const statusEl = document.getElementById("importStatus");
-      statusEl.textContent = "Lendo arquivo...";
-      const raw = JSON.parse(await file.text());
-
-      for (const cat of raw.categories || []) {
-        await sb.from("categories").upsert({ store_id: store.id, name: cat }, { onConflict: "store_id,name" });
-      }
-      for (const ch of raw.pricingChannels || []) {
-        await sb.from("pricing_channels").insert({
-          store_id: store.id, name: ch.name, fee: ch.fee || 0, fixed: ch.fixed || 0,
-          shipping: ch.shipping || 0, extra: ch.extra || 0, note: ch.note || ""
-        });
-      }
-
-      let count = 0;
-      const legacyMap = {};
-      for (const p of raw.products || []) {
-        statusEl.textContent = `Importando produto ${++count} de ${(raw.products || []).length}...`;
-        let image_url = "";
-        if (p.image && p.image.startsWith("data:image/")) {
-          const res = await fetch(p.image);
-          const blob = await res.blob();
-          const ext = blob.type.split("/")[1] || "jpg";
-          const path = `${store.id}/${p.sku || p.id}.${ext}`;
-          const { error: upErr } = await sb.storage.from("product-images").upload(path, blob, { upsert: true });
-          if (!upErr) image_url = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
-        }
-        const { data: inserted } = await sb.from("products").insert({
-          store_id: store.id, category_name: p.category || "GERAL", subcategory: p.subcategory || "",
-          name: p.name, sku: p.sku || "", qty: p.qty || 0, min_qty: p.min || 1,
-          cost: p.cost || 0, inbound_freight: p.inboundFreight || 0, supplies: p.supplies || 0,
-          outbound_freight: p.outboundFreight || 0, sale_price: p.sale || 0, image_url, notes: p.notes || ""
-        }).select().single();
-        if (inserted) legacyMap[p.id] = inserted.id;
-      }
-
-      for (const m of raw.movements || []) {
-        await sb.from("movements").insert({
-          store_id: store.id, product_id: legacyMap[m.productId] || null,
-          date: m.date, type: m.type, qty: m.qty, note: m.note || ""
-        });
-      }
-      statusEl.textContent = `Concluído! ${count} produtos importados com sucesso.`;
-      loadProductsAndOrders();
-    }
-
-    checkSession();
+      checkSession();
     }
 
     async function signUp() {
