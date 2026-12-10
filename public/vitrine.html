@@ -201,6 +201,27 @@
     .mobile-side-head { display: none; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
     .filter-backdrop { display: none; position: fixed; inset: 0; z-index: 39; background: rgba(19, 3, 41, 0.55); }
     .filter-backdrop.open { display: block; }
+  
+    .modal-img-col { display: flex; flex-direction: column; gap: 8px; }
+    .modal-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .modal-thumb { width: 54px; height: 54px; border-radius: 8px; border: 2px solid var(--border); background: #fff; padding: 3px; cursor: pointer; overflow: hidden; transition: border-color .15s, transform .15s; }
+    .modal-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .modal-thumb.active { border-color: var(--primary); transform: translateY(-1px); }
+    .trust-badges { display: grid; gap: 6px; margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: #f8f6fc; border: 1px solid #e6e0f3; }
+    .trust-badge-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; color: #2b2142; line-height: 1.35; }
+    .trust-badge-row svg { width: 15px; height: 15px; flex: none; color: #16a34a; }
+    .pay-method-box { margin-top: 10px; }
+    .pay-method-label { display: block; font-size: 10px; font-weight: 700; color: #626473; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+    .pay-method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pay-opt { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1.5px solid #dfe0e7; border-radius: 8px; background: #fff; cursor: pointer; font-size: 12px; font-weight: 700; color: #2b2142; transition: border-color .15s, background .15s; text-align: left; }
+    .pay-opt svg { width: 16px; height: 16px; flex: none; }
+    .pay-opt.active { border-color: var(--primary); background: #f3e8ff; color: var(--primary-dark); }
+    .pay-opt small { display: block; font-size: 10px; font-weight: 500; color: var(--muted); }
+    .pay-pill, .social-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .pay-pill svg, .social-btn svg { width: 14px; height: 14px; flex: none; }
+    .footer-contact-item { display: flex; align-items: center; gap: 7px; }
+    .footer-contact-item svg { width: 14px; height: 14px; flex: none; color: #c4b5fd; }
+
   </style>
 </head>
 <body>
@@ -263,7 +284,10 @@
 
   <div class="modal-back" id="productModalBack" onclick="if(event.target===this)closeProductModal()">
     <div class="modal">
-      <div class="modal-img" id="mZoomBox" onmousemove="moveProductZoom(event)" onmouseleave="resetProductZoom()" onclick="toggleProductZoom()"><img id="mImg" src="" alt="" /><span class="zoom-tip" id="mZoomTip">🔍 Passe o mouse ou toque para zoom</span></div>
+      <div class="modal-img-col">
+        <div class="modal-img" id="mZoomBox" onmousemove="moveProductZoom(event)" onmouseleave="resetProductZoom()" onclick="toggleProductZoom()"><img id="mImg" src="" alt="" /><span class="zoom-tip" id="mZoomTip">Passe o mouse ou toque para zoom</span></div>
+        <div class="modal-thumbs" id="mThumbs" style="display:none;"></div>
+      </div>
       <div class="modal-info">
         <button class="modal-close" type="button" onclick="closeProductModal()">Fechar ✕</button>
         <span class="category" id="mCat"></span>
@@ -271,6 +295,11 @@
         <div style="font-size:22px;font-weight:850;color:var(--primary-dark);" id="mPrice"></div>
         <small id="mStock" style="color:var(--muted);"></small>
         <div class="modal-notes" id="mNotes" style="display:none;"></div>
+        <div class="trust-badges">
+          <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg><span>Pronta-Entrega em Estoque Físico</span></div>
+          <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Envio em Caixa Reforçada (Proteção para Colecionadores)</span></div>
+          <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>100% Original</span></div>
+        </div>
         <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap;">
           <button class="add" id="mAddBtn" type="button" style="height:40px;">Adicionar à sacola</button>
           <button class="help-button" id="mWaBtn" type="button" style="background:#16a34a;">Dúvida no WhatsApp</button>
@@ -301,9 +330,27 @@
           <label class="quote-field">Cidade / UF<input id="quoteCity" placeholder="Ex: Goiânia/GO"></label>
           <label class="quote-field quote-wide">Observação<input id="quoteNote" placeholder="Referência ou instrução de entrega"></label>
         </div>
+        <div class="trust-badges" style="margin-top:10px;">
+          <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg><span>Pronta-Entrega em Estoque Físico</span></div>
+          <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Envio em Caixa Reforçada (Proteção para Colecionadores)</span></div>
+          <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>100% Original</span></div>
+        </div>
+        <div class="pay-method-box">
+          <span class="pay-method-label">Forma de pagamento (Checkout Transparente)</span>
+          <div class="pay-method-grid">
+            <button type="button" class="pay-opt active" id="payOptPix" onclick="selectPayMethod('pix')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 2 7 7l5 5 5-5-5-5Zm0 10-5 5 5 5 5-5-5-5ZM2 12l5-5 5 5-5 5-5-5Zm10 0 5-5 5 5-5 5-5-5Z"/></svg>
+              <span>Pix<small>Aprovação imediata</small></span>
+            </button>
+            <button type="button" class="pay-opt" id="payOptCard" onclick="selectPayMethod('card')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>Cartão de Crédito<small>Parcelamento seguro</small></span>
+            </button>
+          </div>
+        </div>
         <div class="checkout-btns">
           <button class="checkout" id="checkoutWa" type="button" onclick="finishOrder('whatsapp')">Finalizar pedido pelo WhatsApp</button>
-          <button class="checkout-pix" id="checkoutSite" type="button" onclick="finishOrder('site')">Pagar no Site (Pix)</button>
+          <button class="checkout-pix" id="checkoutSite" type="button" onclick="finishOrder('site')">Pagar no Site (Pix / Cartão)</button>
         </div>
         <div id="pixBox" class="pix-box"></div>
       </form>
@@ -327,13 +374,13 @@
         <div>
           <h4>Formas de Pagamento</h4>
           <div class="pill-row" id="footerPayments">
-            <span class="pay-pill">⚡ Pix</span>
-            <span class="pay-pill">💳 Cartão de Crédito</span>
+            <span class="pay-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M12 2 7 7l5 5 5-5-5-5Zm0 10-5 5 5 5 5-5-5-5Z"/></svg> Pix</span>
+            <span class="pay-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Cartão de Crédito</span>
           </div>
           <h4 style="margin-top:16px;">Envio &amp; Segurança</h4>
           <div class="pill-row">
-            <span class="pay-pill">📦 Melhor Envio / Correios</span>
-            <span class="pay-pill">🔒 Site Seguro HTTPS</span>
+            <span class="pay-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M10 17h4V5H2v12h3m15 0h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg> Melhor Envio / Correios</span>
+            <span class="pay-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Site Seguro HTTPS</span>
           </div>
         </div>
       </div>
@@ -354,6 +401,26 @@
     let selectedCat = "", selectedSub = "";
 
     
+
+    const GP_SVGS = {
+      whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+      mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+      clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+      globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      pix: '<svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M12 2 7 7l5 5 5-5-5-5Zm0 10-5 5 5 5 5-5-5-5Z"/></svg>',
+      card: '<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+      boleto: '<svg viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2"><path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/></svg>'
+    };
+    let selectedPayMethod = "pix";
+    function selectPayMethod(method) {
+      selectedPayMethod = method === "card" ? "card" : "pix";
+      const pEl = document.getElementById("payOptPix");
+      const cEl = document.getElementById("payOptCard");
+      if (pEl) pEl.classList.toggle("active", selectedPayMethod === "pix");
+      if (cEl) cEl.classList.toggle("active", selectedPayMethod === "card");
+    }
+
     let mobileProdZoom = false;
     function moveProductZoom(e) {
       const box = document.getElementById("mZoomBox");
@@ -408,31 +475,31 @@
       const cl = document.getElementById("footerContactList");
       if (cl) {
         const items = [];
-        if (s.whatsapp) items.push(`<li>💬 WhatsApp: ${s.whatsapp}</li>`);
-        if (ft.email) items.push(`<li>✉️ ${ft.email}</li>`);
-        if (ft.hours) items.push(`<li>🕒 ${ft.hours}</li>`);
-        cl.innerHTML = items.join("") || "<li>💬 Atendimento direto pelo WhatsApp</li>";
+        if (s.whatsapp) items.push(`<li class="footer-contact-item">${GP_SVGS.whatsapp}<span>WhatsApp: ${s.whatsapp}</span></li>`);
+        if (ft.email) items.push(`<li class="footer-contact-item">${GP_SVGS.mail}<span>${ft.email}</span></li>`);
+        if (ft.hours) items.push(`<li class="footer-contact-item">${GP_SVGS.clock}<span>${ft.hours}</span></li>`);
+        cl.innerHTML = items.join("") || `<li class="footer-contact-item">${GP_SVGS.whatsapp}<span>Atendimento direto pelo WhatsApp</span></li>`;
       }
       const sc = document.getElementById("footerSocials");
       if (sc) {
         const links = [];
         if (ft.instagram) {
           const igUrl = ft.instagram.startsWith("http") ? ft.instagram : `https://instagram.com/${ft.instagram.replace(/^@/, "")}`;
-          links.push(`<a class="social-btn" href="${igUrl}" target="_blank" rel="noopener">📸 Instagram</a>`);
+          links.push(`<a class="social-btn" href="${igUrl}" target="_blank" rel="noopener">${GP_SVGS.instagram}<span>Instagram</span></a>`);
         }
         if (ft.socialExtra) {
           const exUrl = ft.socialExtra.startsWith("http") ? ft.socialExtra : `https://${ft.socialExtra}`;
-          links.push(`<a class="social-btn" href="${exUrl}" target="_blank" rel="noopener">🌐 Rede Social</a>`);
+          links.push(`<a class="social-btn" href="${exUrl}" target="_blank" rel="noopener">${GP_SVGS.globe}<span>Rede Social</span></a>`);
         }
         sc.innerHTML = links.join("");
       }
       const py = document.getElementById("footerPayments");
       if (py) {
         const pills = [];
-        if (ft.payPix !== false) pills.push('<span class="pay-pill">⚡ Pix</span>');
-        if (ft.payCard !== false) pills.push('<span class="pay-pill">💳 Cartão de Crédito</span>');
-        if (ft.payBoleto) pills.push('<span class="pay-pill">📄 Boleto</span>');
-        py.innerHTML = pills.join("") || '<span class="pay-pill">⚡ Pix</span>';
+        if (ft.payPix !== false) pills.push(`<span class="pay-pill">${GP_SVGS.pix} Pix</span>`);
+        if (ft.payCard !== false) pills.push(`<span class="pay-pill">${GP_SVGS.card} Cartão de Crédito</span>`);
+        if (ft.payBoleto) pills.push(`<span class="pay-pill">${GP_SVGS.boleto} Boleto</span>`);
+        py.innerHTML = pills.join("") || `<span class="pay-pill">${GP_SVGS.pix} Pix</span>`;
       }
       const cp = document.getElementById("footerCopy");
       if (cp) cp.textContent = `© ${new Date().getFullYear()} ${ft.legalName || s.name} — Todos os direitos reservados.`;
@@ -482,7 +549,13 @@
 
     async function init() {
       if (!sb) return;
-      const { data: s } = await sb.from("stores").select("id,slug,name,whatsapp,origin_zip,primary_color,logo_url,footer:erp_data->storefrontFooter").eq("slug", slug).maybeSingle();
+      let s = null;
+      const pubRes = await sb.from("public_vitrine_stores").select("*").eq("slug", slug).maybeSingle();
+      if (!pubRes.error && pubRes.data) { s = pubRes.data; }
+      else {
+        const fbRes = await sb.from("stores").select("id,slug,name,whatsapp,origin_zip,primary_color,logo_url,footer:erp_data->storefrontFooter").eq("slug", slug).maybeSingle();
+        s = fbRes.data;
+      }
       if (!s) {
         document.getElementById("storeName").textContent = "Loja não encontrada";
         document.getElementById("productCount").textContent = "Verifique o link da loja.";
@@ -785,11 +858,30 @@
       document.body.style.overflow = open ? "hidden" : "";
     }
 
+    function selectModalPhoto(btn, url) {
+      mobileProdZoom = false; resetProductZoom();
+      document.getElementById("mImg").src = url;
+      document.querySelectorAll("#mThumbs .modal-thumb").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
     function openProductModal(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
       const stock = Number(p.qty) || 0;
-      document.getElementById("mImg").src = p.image_url || "https://placehold.co/360x320?text=Sem+Foto";
+      const gallery = [p.image_url, ...(Array.isArray(p.gallery_urls) ? p.gallery_urls : [])].filter((u, idx, arr) => u && arr.indexOf(u) === idx);
+      const mainImg = gallery[0] || "https://placehold.co/360x320?text=Sem+Foto";
+      document.getElementById("mImg").src = mainImg;
+      const thumbsEl = document.getElementById("mThumbs");
+      if (thumbsEl) {
+        if (gallery.length > 1) {
+          thumbsEl.style.display = "flex";
+          thumbsEl.innerHTML = gallery.map((u, idx) => `<button type="button" class="modal-thumb ${idx === 0 ? "active" : ""}" onclick="selectModalPhoto(this, '${u.replace(/'/g, "\\'")}')"><img src="${u}" alt="Foto ${idx + 1} de ${p.name.replace(/"/g, "&quot;")}" /></button>`).join("");
+        } else {
+          thumbsEl.style.display = "none";
+          thumbsEl.innerHTML = "";
+        }
+      }
       document.getElementById("mCat").textContent = `${p.category_name || "GERAL"}${p.subcategory ? " · " + p.subcategory : ""}${p.sku ? " · Cód. " + p.sku : ""}`;
       document.getElementById("mTitle").textContent = p.name;
       document.getElementById("mPrice").textContent = money(p.sale_price);
@@ -843,8 +935,9 @@
       const shipLabel = selectedShipping ? `${selectedShipping.company} - ${selectedShipping.name} (${selectedShipping.delivery_days}d)` : "A combinar";
       const grandTotal = sum + shipCost;
 
+      const payLabel = selectedPayMethod === "card" ? "Cartão de Crédito" : "Pix";
       if (channel === "whatsapp") {
-        await sb.from("orders").insert({
+        const orderPayload = {
           store_id: store.id,
           order_code: orderCode,
           customer_name: customer.name,
@@ -852,13 +945,19 @@
           customer_zip: customer.zip,
           customer_address: customer.address,
           checkout_channel: "whatsapp",
+          payment_method: selectedPayMethod,
           payment_status: "pending",
           subtotal: sum,
           shipping_cost: shipCost,
           shipping_service: shipLabel,
           total: grandTotal,
           items: itemsArr
-        });
+        };
+        const ins = await sb.from("orders").insert(orderPayload);
+        if (ins.error && String(ins.error.message || "").includes("payment_method")) {
+          delete orderPayload.payment_method;
+          await sb.from("orders").insert(orderPayload);
+        }
         const lines = [
           `Olá! Pedido *#${orderCode}* na *${store.name}*:`,
           "",
@@ -867,6 +966,7 @@
           `Subtotal: ${money(sum)}`,
           `Frete (${shipLabel}): ${shipCost ? money(shipCost) : "A combinar"}`,
           `Total: ${money(grandTotal)}`,
+          `Pagamento: ${payLabel}`,
           `Cliente: ${customer.name}`,
           `WhatsApp: ${customer.whatsapp}`,
           `CEP: ${customer.zip}`,
@@ -881,7 +981,7 @@
         const res = await fetch(`${supabaseUrl}/functions/v1/checkout-pix`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "apikey": supabaseAnonKey },
-          body: JSON.stringify({ store_slug: store.slug, customer, items: itemsArr, shipping: selectedShipping, channel: "site" })
+          body: JSON.stringify({ store_slug: store.slug, customer, items: itemsArr, shipping: selectedShipping, channel: "site", payment_method: selectedPayMethod })
         });
         const data = await res.json();
         if (!res.ok) return alert(data.error || "Erro ao gerar Pix.");
