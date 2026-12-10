@@ -135,15 +135,21 @@
 
     @media(max-width:900px) {
       .wrap { grid-template-columns: 1fr; }
-      .sidebar { position: static; }
-      .side-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
-      .side-btn { width: auto; border: 1px solid var(--border); padding: 6px 10px; }
+      .mobile-filter-btn { display: inline-flex; }
+      .mobile-side-head { display: flex; }
+      .sidebar { position: fixed; inset: 0 auto 0 0; top: 0; width: min(300px, 85vw); height: 100dvh; z-index: 40; border-radius: 0; overflow-y: auto; transform: translateX(-105%); transition: transform .22s ease; box-shadow: 12px 0 36px rgba(19,3,41,0.25); }
+      .sidebar.open { transform: translateX(0); }
     }
     @media(max-width:760px) {
-      .head-inner { grid-template-columns: 1fr auto; gap: 10px; padding: 10px 14px; }
+      .head-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 10px 14px; }
+      .brand { gap: 9px; overflow: hidden; }
+      .mark { width: 38px; height: 38px; }
+      .brand-name { font-size: 12.5px; white-space: normal; line-height: 1.15; }
+      .brand-sub { font-size: 10px; }
+      .header-actions { gap: 6px; }
+      .contact-top, .cart-toggle { height: 36px; padding: 0 10px; font-size: 11px; }
       .header-search { grid-column: 1/-1; grid-row: 2; height: 38px; }
-      .trust-inner { padding: 10px 14px; font-size: 11px; gap: 8px; }
-      .bar { padding: 16px 14px 12px; flex-direction: column; align-items: flex-start; }
+      .bar { padding: 14px 14px 12px; flex-direction: column; align-items: flex-start; gap: 10px; }
       .filters { width: 100%; }
       .filter { flex: 1; min-width: 0; }
       .wrap { padding: 0 14px 30px; }
@@ -190,6 +196,11 @@
     .side-banners img { width: 100%; border-radius: 12px; display: block; object-fit: cover; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(19,3,41,0.08); transition: transform .15s; }
     .side-banners a:hover img, .top-banner-wrap a:hover img { transform: translateY(-2px); }
     @media (max-width: 900px) { .top-banner-wrap { padding: 0 14px; } }
+  
+    .mobile-filter-btn { display: none; align-items: center; gap: 6px; height: 39px; padding: 0 14px; border: 1px solid #d9d5e6; border-radius: 8px; background: #fff; color: var(--primary-dark); font: 700 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+    .mobile-side-head { display: none; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .filter-backdrop { display: none; position: fixed; inset: 0; z-index: 39; background: rgba(19, 3, 41, 0.55); }
+    .filter-backdrop.open { display: block; }
   </style>
 </head>
 <body>
@@ -210,15 +221,6 @@
     </div>
   </header>
 
-  <section class="trust-bar">
-    <div class="trust-inner">
-      <span class="trust-item"><span class="trust-dot">🔒</span> Compra segura com HTTPS</span>
-      <span class="trust-item"><span class="trust-dot">📦</span> Envio com rastreio para todo o Brasil</span>
-      <span class="trust-item"><span class="trust-dot">⚡</span> Pagamento via Pix, Cartão ou WhatsApp</span>
-      <span class="trust-item"><span class="trust-dot">💬</span> Atendimento direto com a loja</span>
-    </div>
-  </section>
-
   <div id="topBannerWrap" class="top-banner-wrap" style="display:none;"></div>
   <div class="bar" id="top">
     <div>
@@ -226,6 +228,7 @@
       <small id="productCount">Carregando produtos...</small>
     </div>
     <div class="filters">
+      <button type="button" class="mobile-filter-btn" id="openFilterBtn" onclick="toggleMobileFilters(true)">☰ Filtros</button>
       <select class="filter" id="sortProducts" aria-label="Ordenar produtos">
         <option value="default">Ordenar por</option>
         <option value="price-asc">Menor preço</option>
@@ -237,7 +240,9 @@
   </div>
 
   <div class="wrap">
-    <aside class="sidebar" aria-label="Menu de categorias">
+    <div class="filter-backdrop" id="filterBackdrop" onclick="toggleMobileFilters(false)"></div>
+    <aside class="sidebar" id="filterSidebar" aria-label="Menu de categorias">
+      <div class="mobile-side-head"><strong>Filtros &amp; Categorias</strong><button type="button" class="close" onclick="toggleMobileFilters(false)" aria-label="Fechar filtros">×</button></div>
       <p class="side-title">Categorias</p>
       <div class="side-list" id="sideCategories"></div>
       <p class="side-title" id="subTitle" style="display:none;">Linhas / Franquias</p>
@@ -467,6 +472,14 @@
       }
     }
 
+    
+    function toggleMobileFilters(open) {
+      const sbEl = document.getElementById("filterSidebar");
+      const bdEl = document.getElementById("filterBackdrop");
+      if (sbEl) sbEl.classList.toggle("open", Boolean(open));
+      if (bdEl) bdEl.classList.toggle("open", Boolean(open));
+    }
+
     async function init() {
       if (!sb) return;
       const { data: s } = await sb.from("stores").select("id,slug,name,whatsapp,origin_zip,primary_color,logo_url,footer:erp_data->storefrontFooter").eq("slug", slug).maybeSingle();
@@ -524,8 +537,8 @@
       }
     }
 
-    function pickCategory(cat) { selectedCat = cat; selectedSub = ""; renderSidebar(); renderProducts(); }
-    function pickSub(sub) { selectedSub = sub; renderSidebar(); renderProducts(); }
+    function pickCategory(cat) { selectedCat = cat; toggleMobileFilters(false); selectedSub = ""; renderSidebar(); renderProducts(); }
+    function pickSub(sub) { selectedSub = sub; toggleMobileFilters(false); renderSidebar(); renderProducts(); }
 
     function renderProducts() {
       const term = document.getElementById("searchProducts").value.trim().toLowerCase();
