@@ -175,7 +175,7 @@
   </div>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>Código</th><th>Data</th><th>Cliente</th><th>Canal</th><th>Total</th><th>Status</th><th>Rastreio</th><th>Ações</th></tr></thead>
+      <thead><tr><th>Código</th><th>Data</th><th>Cliente</th><th>Produtos &amp; Frete</th><th>Total</th><th>Status</th><th>Rastreio (Código + Link)</th><th>Ações</th></tr></thead>
       <tbody id="vitrineOrderRows"></tbody>
     </table>
   </div>
@@ -1173,36 +1173,185 @@ function copyVitrineLink(){
   navigator.clipboard?.writeText(url).then(()=>toast('Link da vitrine copiado!')).catch(()=>prompt('Copie o link:',url));
 }
 
+window._gpVitrineOrders = [];
+
+function syncCustomersFromOrders(orders) {
+  if (!Array.isArray(orders) || !orders.length) return;
+  db.customers = db.customers || [];
+  let added = 0;
+  orders.forEach(o => {
+    const phoneDigits = String(o.customer_whatsapp || '').replace(/\D/g, '');
+    const cpfDigits = String(o.customer_cpf || '').replace(/\D/g, '');
+    const nameLow = String(o.customer_name || '').trim().toLowerCase();
+    if (!nameLow && !phoneDigits) return;
+    let existing = db.customers.find(c =>
+      (phoneDigits && String(c.phone || '').replace(/\D/g, '') === phoneDigits) ||
+      (cpfDigits && String(c.cpf || '').replace(/\D/g, '') === cpfDigits) ||
+      (nameLow && String(c.name || '').trim().toLowerCase() === nameLow)
+    );
+    const addr = String(o.customer_address || '');
+    const parts = addr.split(' - ');
+    const streetNum = (parts[0] || '').split(',');
+    const street = (streetNum[0] || '').trim();
+    const number = (streetNum.slice(1).join(',') || '').trim();
+    const district = (parts[1] || '').trim();
+    const cityUf = (parts[2] || '').replace(/[()]/g, '').split('/');
+    const city = (cityUf[0] || '').trim();
+    const state = (cityUf[1] || '').trim();
+    if (!existing) {
+      db.customers.unshift({
+        id: id(),
+        name: o.customer_name || 'Cliente Vitrine',
+        phone: o.customer_whatsapp || '',
+        email: o.customer_email || '',
+        cpf: o.customer_cpf || '',
+        postalCode: o.customer_zip || '',
+        street, number, complement: '', district, city, state,
+        note: `Cadastrado automaticamente via Vitrine (#${o.order_code})`
+      });
+      added++;
+    } else {
+      let updated = false;
+      if (!existing.cpf && o.customer_cpf) { existing.cpf = o.customer_cpf; updated = true; }
+      if (!existing.email && o.customer_email) { existing.email = o.customer_email; updated = true; }
+      if (!existing.postalCode && o.customer_zip) { existing.postalCode = o.customer_zip; updated = true; }
+      if (!existing.street && street) { existing.street = street; existing.number = number; existing.district = district; existing.city = city; existing.state = state; updated = true; }
+      if (updated) added++;
+    }
+  });
+  if (added > 0) { save(); renderCustomers(); }
+}
+
 async function loadVitrineOrders(){
   const tbody=document.getElementById('vitrineOrderRows');
   if(!tbody||!window._gpStore||!window._gpSb)return;
   const {data,error}=await window._gpSb.from('orders').select('*').eq('store_id',window._gpStore.id).order('created_at',{ascending:false}).limit(40);
   if(error){tbody.innerHTML=`<tr><td colspan="8">${esc(error.message)}</td></tr>`;return;}
-  if(!data||!data.length){tbody.innerHTML='<tr><td colspan="8">Nenhum pedido recebido pela vitrine ainda.</td></tr>';return;}
+  if(!data||!data.length){window._gpVitrineOrders=[];tbody.innerHTML='<tr><td colspan="8">Nenhum pedido recebido pela vitrine ainda.</td></tr>';return;}
+  window._gpVitrineOrders = data;
+  syncCustomersFromOrders(data);
   tbody.innerHTML=data.map(o=>{
     const statusLabel=o.payment_status==='paid'?'Pago':o.payment_status==='cancelled'?'Cancelado':'Pendente';
     const pillClass=o.payment_status==='paid'?'ok':o.payment_status==='cancelled'?'out':'low';
+    const items = Array.isArray(o.items) ? o.items : [];
+    const itemsPreview = items.length
+      ? items.map(i => `<div><b>${i.qty}x</b> ${i.sku ? `<span class="pill gray" style="font-size:10px;padding:1px 5px">${esc(i.sku)}</span> ` : ''}${esc(i.name)}</div>`).join('')
+      : '<span style="color:var(--muted)">Sem itens detalhados</span>';
+    const payTag = o.payment_method === 'card' ? 'Cartão' : o.payment_method === 'pix' ? 'Pix' : (o.checkout_channel === 'whatsapp' ? 'WhatsApp' : 'Site');
     return `<tr>
-      <td><b>#${esc(o.order_code)}</b></td>
+      <td><b>#${esc(o.order_code)}</b><br><small style="color:var(--muted)">${esc(payTag)}</small></td>
       <td>${fmt(String(o.created_at||'').slice(0,10))}</td>
-      <td>${esc(o.customer_name)}<br><small style="color:var(--muted)">${esc(o.customer_whatsapp)}</small></td>
-      <td>${o.checkout_channel==='whatsapp'?'WhatsApp':'Site (Pix)'}</td>
+      <td><b>${esc(o.customer_name)}</b><br><small style="color:var(--muted)">${esc(o.customer_whatsapp)}</small>${o.customer_email ? `<br><small style="color:var(--muted)">${esc(o.customer_email)}</small>` : ''}</td>
+      <td style="font-size:12px;max-width:250px">${itemsPreview}<div style="color:var(--muted);margin-top:4px;font-size:11px">Frete: ${esc(o.shipping_service || 'A combinar')} (${money(o.shipping_cost || 0)})</div></td>
       <td><b>${money(o.total)}</b></td>
       <td><span class="pill ${pillClass}">${statusLabel}</span></td>
-      <td><input id="trk-${o.id}" value="${esc(o.tracking_code||'')}" placeholder="Código rastreio" style="width:130px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"></td>
-      <td style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn" type="button" onclick="saveOrderTracking('${o.id}')">Salvar rastreio</button>
-        ${o.payment_status!=='paid'?`<button class="btn primary" type="button" onclick="markOrderPaid('${o.id}')">Marcar Pago</button>`:''}
+      <td>
+        <div style="display:grid;gap:5px;min-width:170px">
+          <input id="trk-${o.id}" value="${esc(o.tracking_code||'')}" placeholder="Código de rastreio" style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:12px">
+          <input id="trk-url-${o.id}" value="${esc(o.tracking_url||'')}" placeholder="Link de rastreio (https://...)" style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:12px">
+        </div>
+      </td>
+      <td>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;max-width:220px">
+          <button class="btn" type="button" onclick="viewVitrineOrder('${o.id}')" title="Ver dados completos para etiqueta">👁 Detalhes</button>
+          <button class="btn" type="button" onclick="saveOrderTracking('${o.id}')">Salvar rastreio</button>
+          <button class="btn" type="button" onclick="sendTrackingWa('${o.id}')" title="Enviar rastreio pelo WhatsApp">📲 Zap</button>
+          <button class="btn" type="button" onclick="sendTrackingEmail('${o.id}')" title="Enviar rastreio por E-mail">✉️ E-mail</button>
+          ${o.payment_status!=='paid'?`<button class="btn primary" type="button" onclick="markOrderPaid('${o.id}')">Marcar Pago</button>`:''}
+        </div>
       </td>
     </tr>`;
   }).join('');
 }
 
+function viewVitrineOrder(orderId) {
+  const o = (window._gpVitrineOrders || []).find(x => x.id === orderId);
+  if (!o) return;
+  if (document.getElementById('modalback').classList.contains('show')) closeModal();
+  const items = Array.isArray(o.items) ? o.items : [];
+  const itemsHtml = items.map(i => `<tr><td>${esc(i.sku || '—')}</td><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.unit_price)}</td><td><b>${money(i.qty * i.unit_price)}</b></td></tr>`).join('');
+  document.getElementById('modalTitle').textContent = `Pedido #${o.order_code} — Dados para Etiqueta`;
+  document.querySelector('.modal').style.width = 'min(760px,100%)';
+  document.querySelector('.modalfoot .btn').textContent = 'Fechar';
+  document.getElementById('modalSave').hidden = true;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="display:grid;gap:12px">
+      <div class="card" style="padding:12px;background:#f8f7fc">
+        <strong style="display:block;margin-bottom:6px">Dados do Destinatário (para etiqueta manual)</strong>
+        <div style="font-size:13px;line-height:1.6">
+          <b>Nome:</b> ${esc(o.customer_name)}<br>
+          <b>CPF:</b> ${esc(o.customer_cpf || 'Não informado')}<br>
+          <b>WhatsApp:</b> ${esc(o.customer_whatsapp)} &nbsp;|&nbsp; <b>E-mail:</b> ${esc(o.customer_email || 'Não informado')}<br>
+          <b>CEP:</b> ${esc(o.customer_zip)}<br>
+          <b>Endereço:</b> ${esc(o.customer_address)}
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>SKU</th><th>Produto</th><th>Qtd</th><th>Unit.</th><th>Subtotal</th></tr></thead>
+          <tbody>${itemsHtml || emptyRow(5, 'Sem itens')}</tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 4px">
+        <span><b>Frete:</b> ${esc(o.shipping_service || 'A combinar')} (${money(o.shipping_cost || 0)})</span>
+        <span><b>Total do pedido:</b> ${money(o.total)}</span>
+      </div>
+    </div>`;
+  document.getElementById('modalback').classList.add('show');
+}
+
 async function saveOrderTracking(orderId){
   const code=(document.getElementById('trk-'+orderId)?.value||'').trim();
-  const {error}=await window._gpSb.from('orders').update({tracking_code:code}).eq('id',orderId);
-  if(error)return toast(error.message);
-  toast('Código de rastreio salvo!');
+  const url=(document.getElementById('trk-url-'+orderId)?.value||'').trim();
+  const payload = { tracking_code: code, tracking_url: url };
+  let res = await window._gpSb.from('orders').update(payload).eq('id',orderId);
+  if (res.error && String(res.error.message || '').includes('tracking_url')) {
+    res = await window._gpSb.from('orders').update({ tracking_code: code }).eq('id',orderId);
+  }
+  if(res.error)return toast(res.error.message);
+  const o = (window._gpVitrineOrders || []).find(x => x.id === orderId);
+  if (o) { o.tracking_code = code; o.tracking_url = url; }
+  toast('Rastreio salvo!');
+}
+
+function sendTrackingWa(orderId) {
+  const o = (window._gpVitrineOrders || []).find(x => x.id === orderId);
+  if (!o) return;
+  const code = (document.getElementById('trk-' + orderId)?.value || o.tracking_code || '').trim();
+  const url = (document.getElementById('trk-url-' + orderId)?.value || o.tracking_url || '').trim();
+  if (!code && !url) return toast('Preencha o código ou link de rastreio antes de enviar.');
+  const phone = String(o.customer_whatsapp || '').replace(/\D/g, '');
+  if (!phone) return toast('Cliente sem número de WhatsApp cadastrado.');
+  const fullPhone = phone.startsWith('55') ? phone : '55' + phone;
+  const lines = [
+    `Olá, *${o.customer_name}*! Seu pedido *#${o.order_code}* na *${window._gpStore?.name || 'nossa loja'}* foi enviado.`,
+    code ? `📦 *Código de rastreio:* ${code}` : '',
+    url ? `🔗 *Acompanhe aqui:* ${url}` : '',
+    'Qualquer dúvida, estamos à disposição!'
+  ].filter(Boolean);
+  window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+}
+
+function sendTrackingEmail(orderId) {
+  const o = (window._gpVitrineOrders || []).find(x => x.id === orderId);
+  if (!o) return;
+  const email = (o.customer_email || '').trim();
+  if (!email) return toast('Este pedido não possui e-mail cadastrado.');
+  const code = (document.getElementById('trk-' + orderId)?.value || o.tracking_code || '').trim();
+  const url = (document.getElementById('trk-url-' + orderId)?.value || o.tracking_url || '').trim();
+  if (!code && !url) return toast('Preencha o código ou link de rastreio antes de enviar.');
+  const subject = `Rastreio do seu pedido #${o.order_code} — ${window._gpStore?.name || 'Loja'}`;
+  const body = [
+    `Olá, ${o.customer_name}!`,
+    '',
+    `Seu pedido #${o.order_code} já está a caminho.`,
+    code ? `Código de rastreio: ${code}` : '',
+    url ? `Link de acompanhamento: ${url}` : '',
+    '',
+    `Obrigado pela preferência!`,
+    window._gpStore?.name || ''
+  ].filter(Boolean).join('\n');
+  window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 async function markOrderPaid(orderId){

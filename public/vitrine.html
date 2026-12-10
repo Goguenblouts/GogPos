@@ -323,11 +323,16 @@
       <form id="quoteForm" class="quote-form" onsubmit="return false;">
         <div class="quote-grid">
           <label class="quote-field quote-wide">Nome completo *<input id="quoteName" required></label>
-          <label class="quote-field">WhatsApp *<input id="quotePhone" type="tel" required placeholder="(62) 99999-9999"></label>
-          <label class="quote-field">CEP *<div class="cep-row"><input id="quotePostalCode" required placeholder="00000-000" maxlength="9" oninput="onCepInput(this.value)"><button class="cep-btn" type="button" onclick="calcShipping()">Calcular</button></div></label><div class="quote-wide shipping-box" id="shippingOptions"></div>
-          <label class="quote-field quote-wide">Endereço + número *<input id="quoteStreet" required></label>
-          <label class="quote-field">Bairro<input id="quoteDistrict"></label>
-          <label class="quote-field">Cidade / UF<input id="quoteCity" placeholder="Ex: Goiânia/GO"></label>
+          <label class="quote-field">CPF *<input id="quoteCpf" required placeholder="000.000.000-00" maxlength="14"></label>
+          <label class="quote-field">WhatsApp *<input id="quotePhone" type="tel" required placeholder="(11) 99999-9999"></label>
+          <label class="quote-field quote-wide">E-mail *<input id="quoteEmail" type="email" required placeholder="seu@email.com"></label>
+          <label class="quote-field quote-wide">CEP *<div class="cep-row"><input id="quotePostalCode" required placeholder="00000-000" maxlength="9" oninput="onCepInput(this.value)"><button class="cep-btn" type="button" onclick="calcShipping()">Calcular</button></div></label><div class="quote-wide shipping-box" id="shippingOptions"></div>
+          <label class="quote-field quote-wide">Rua / Avenida *<input id="quoteStreet" required></label>
+          <label class="quote-field">Número *<input id="quoteNumber" required placeholder="Ex: 120"></label>
+          <label class="quote-field">Complemento<input id="quoteComplement" placeholder="Apto, bloco..."></label>
+          <label class="quote-field">Bairro *<input id="quoteDistrict" required></label>
+          <label class="quote-field">Cidade *<input id="quoteCity" required placeholder="Ex: São Paulo"></label>
+          <label class="quote-field">UF *<input id="quoteState" required maxlength="2" placeholder="SP" style="text-transform:uppercase"></label>
           <label class="quote-field quote-wide">Observação<input id="quoteNote" placeholder="Referência ou instrução de entrega"></label>
         </div>
         <div class="trust-badges" style="margin-top:10px;">
@@ -769,9 +774,11 @@
           const st = document.getElementById("quoteStreet");
           const dt = document.getElementById("quoteDistrict");
           const ct = document.getElementById("quoteCity");
-          if (st && !st.value.trim() && addr.logradouro) st.value = addr.logradouro + ", ";
+          if (st && !st.value.trim() && addr.logradouro) st.value = addr.logradouro;
           if (dt && !dt.value.trim() && addr.bairro) dt.value = addr.bairro;
-          if (ct && addr.localidade) ct.value = `${addr.localidade}/${addr.uf}`;
+          if (ct && addr.localidade) ct.value = addr.localidade;
+          const ufEl = document.getElementById("quoteState");
+          if (ufEl && addr.uf) ufEl.value = addr.uf;
         }
       }).catch(() => {});
 
@@ -915,11 +922,20 @@
       const form = document.getElementById("quoteForm");
       if (!form.reportValidity()) return;
 
+      const street = document.getElementById("quoteStreet").value.trim();
+      const num = document.getElementById("quoteNumber").value.trim();
+      const comp = document.getElementById("quoteComplement").value.trim();
+      const dist = document.getElementById("quoteDistrict").value.trim();
+      const city = document.getElementById("quoteCity").value.trim();
+      const uf = document.getElementById("quoteState").value.trim().toUpperCase();
       const customer = {
         name: document.getElementById("quoteName").value.trim(),
+        cpf: document.getElementById("quoteCpf").value.trim(),
+        email: document.getElementById("quoteEmail").value.trim(),
         whatsapp: document.getElementById("quotePhone").value.trim(),
         zip: document.getElementById("quotePostalCode").value.trim(),
-        address: `${document.getElementById("quoteStreet").value.trim()} - ${document.getElementById("quoteDistrict").value.trim()} (${document.getElementById("quoteCity").value.trim()})`,
+        street, number: num, complement: comp, district: dist, city, state: uf,
+        address: `${street}, ${num}${comp ? " (" + comp + ")" : ""} - ${dist} - ${city}/${uf}`,
       };
       const itemsArr = [];
       let sum = 0;
@@ -927,7 +943,7 @@
         const p = products.find(x => x.id === id);
         if (!p) continue;
         sum += qty * Number(p.sale_price);
-        itemsArr.push({ product_id: p.id, name: p.name, qty, unit_price: Number(p.sale_price) });
+        itemsArr.push({ product_id: p.id, sku: p.sku || "", name: p.name, qty, unit_price: Number(p.sale_price) });
       }
       const orderCode = Math.random().toString(36).substring(2, 10).toUpperCase();
 
@@ -941,6 +957,8 @@
           store_id: store.id,
           order_code: orderCode,
           customer_name: customer.name,
+          customer_cpf: customer.cpf,
+          customer_email: customer.email,
           customer_whatsapp: customer.whatsapp,
           customer_zip: customer.zip,
           customer_address: customer.address,
@@ -954,8 +972,10 @@
           items: itemsArr
         };
         const ins = await sb.from("orders").insert(orderPayload);
-        if (ins.error && String(ins.error.message || "").includes("payment_method")) {
+        if (ins.error) {
           delete orderPayload.payment_method;
+          delete orderPayload.customer_cpf;
+          delete orderPayload.customer_email;
           await sb.from("orders").insert(orderPayload);
         }
         const lines = [
@@ -968,6 +988,8 @@
           `Total: ${money(grandTotal)}`,
           `Pagamento: ${payLabel}`,
           `Cliente: ${customer.name}`,
+          `CPF: ${customer.cpf}`,
+          `E-mail: ${customer.email}`,
           `WhatsApp: ${customer.whatsapp}`,
           `CEP: ${customer.zip}`,
           `Endereço: ${customer.address}`,
