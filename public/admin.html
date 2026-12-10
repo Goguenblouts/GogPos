@@ -1255,9 +1255,10 @@ async function loadVitrineOrders(){
         <div style="display:flex;gap:5px;flex-wrap:wrap;max-width:220px">
           <button class="btn" type="button" onclick="viewVitrineOrder('${o.id}')" title="Ver dados completos para etiqueta">👁 Detalhes</button>
           <button class="btn" type="button" onclick="saveOrderTracking('${o.id}')">Salvar rastreio</button>
-          <button class="btn" type="button" onclick="sendTrackingWa('${o.id}')" title="Enviar rastreio pelo WhatsApp">📲 Zap</button>
+          <button class="btn" type="button" onclick="sendTrackingWa('${o.id}')" title="Enviar rastreio pelo WhatsApp">📲 WhatsApp</button>
           <button class="btn" type="button" onclick="sendTrackingEmail('${o.id}')" title="Enviar rastreio por E-mail">✉️ E-mail</button>
           ${o.payment_status!=='paid'?`<button class="btn primary" type="button" onclick="markOrderPaid('${o.id}')">Marcar Pago</button>`:''}
+          <button class="btn danger" type="button" onclick="deleteVitrineOrder('${o.id}')" title="Excluir pedido">⌫ Excluir</button>
         </div>
       </td>
     </tr>`;
@@ -1352,6 +1353,16 @@ function sendTrackingEmail(orderId) {
     window._gpStore?.name || ''
   ].filter(Boolean).join('\n');
   window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+
+async function deleteVitrineOrder(orderId) {
+  const o = (window._gpVitrineOrders || []).find(x => x.id === orderId);
+  if (!confirm(`Excluir permanentemente o pedido #${o?.order_code || ''}?`)) return;
+  const { error } = await window._gpSb.from('orders').delete().eq('id', orderId);
+  if (error) return toast('Erro ao excluir: ' + error.message);
+  toast('Pedido excluído!');
+  loadVitrineOrders();
 }
 
 async function markOrderPaid(orderId){
