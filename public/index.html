@@ -4,138 +4,679 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090512" />
-  <title>GogPos — Sistema ERP &amp; Vitrine Online</title>
+  <meta name="description" content="GogPos — Sistema ERP completo na nuvem com Vitrine Online, PDV, Kardex de estoque, cálculo de frete pelo Melhor Envio e relatórios em PDF/CSV." />
+  <title>GogPos — Sistema ERP &amp; Vitrine Online para sua Loja</title>
   <script>
     // Se acessar com ?loja=slug na raiz, encaminha direto para a vitrine da loja
     if (new URLSearchParams(location.search).get("loja")) {
       location.replace("./vitrine.html" + location.search);
     }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090512;
-      --surface: #130d24;
-      --surface-2: #1c1333;
-      --border: #2e1d52;
+      --bg: #070310;
+      --surface: #120b24;
+      --surface-2: #1a1133;
+      --surface-3: #231746;
+      --border: #2e1d54;
+      --border-glow: #5b21b6;
       --purple: #9333ea;
+      --purple-vivid: #7c3aed;
       --purple-light: #c084fc;
+      --emerald: #10b981;
       --text: #f8fafc;
-      --muted: #a1a1aa;
+      --muted: #a8a2bc;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 50% -120px, rgba(124, 58, 237, 0.28), transparent 70%),
+        radial-gradient(600px 400px at 90% 25%, rgba(147, 51, 234, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
     a { color: inherit; text-decoration: none; }
 
-    header { position: sticky; top: 0; z-index: 20; background: rgba(9, 5, 18, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-    .nav-wrap { max-width: 1160px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .nav-logo img { height: 42px; border-radius: 8px; object-fit: contain; display: block; }
-    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 3, 16, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(46, 29, 84, 0.75);
+    }
+    .nav-wrap {
+      max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem; }
+    .nav-logo img { height: 40px; border-radius: 9px; object-fit: contain; display: block; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: #fff; }
     .nav-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { padding: 10px 18px; border-radius: 9px; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; justify-content: center; transition: opacity .15s; cursor: pointer; }
-    .btn:hover { opacity: 0.9; }
-    .btn-primary { background: var(--purple); color: #fff; }
+    .btn {
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .15s, background .15s, border-color .15s; cursor: pointer; border: 0;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #6d28d9, #7e22ce); }
     .btn-ghost { background: var(--surface-2); border: 1px solid var(--border); color: #e9d5ff; }
+    .btn-ghost:hover { border-color: var(--purple-light); background: var(--surface-3); }
 
-    .hero { max-width: 1160px; margin: 0 auto; padding: 72px 20px 56px; text-align: center; }
-    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--purple-light); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px; }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.15; margin: 0 auto 16px; max-width: 780px; }
-    .hero p { font-size: 1.08rem; color: var(--muted); max-width: 660px; margin: 0 auto 28px; }
+    /* Hero */
+    .hero { max-width: 1120px; margin: 0 auto; padding: 72px 20px 44px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.16); border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #e9d5ff; font-size: 0.82rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      line-height: 1.1; letter-spacing: -0.025em;
+      margin: 0 auto 18px; max-width: 860px;
+    }
+    .grad-text {
+      background: linear-gradient(90deg, #ffffff 10%, #d8b4fe 55%, #a855f7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { font-size: 1.08rem; color: var(--muted); max-width: 680px; margin: 0 auto 30px; }
     .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero-actions .btn { padding: 13px 24px; font-size: 1rem; }
+    .hero-actions .btn { padding: 14px 26px; font-size: 0.98rem; }
 
-    section { max-width: 1160px; margin: 0 auto; padding: 48px 20px; }
-    .sec-head { text-align: center; margin-bottom: 32px; }
-    .sec-head h2 { font-size: 1.8rem; margin: 0 0 8px; }
-    .sec-head p { color: var(--muted); margin: 0; }
+    .hero-trust {
+      display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+      margin-top: 30px; color: var(--muted); font-size: 0.85rem; font-weight: 500;
+    }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-trust svg { color: var(--purple-light); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: #fff; display: flex; align-items: center; gap: 8px; }
-    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-    .ico { color: var(--purple-light); font-size: 1.15rem; }
+    /* Section */
+    section { max-width: 1200px; margin: 0 auto; padding: 56px 20px; }
+    .sec-head { text-align: center; margin-bottom: 36px; }
+    .sec-eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--purple-light); margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 10px; letter-spacing: -0.02em;
+    }
+    .sec-head p { color: var(--muted); margin: 0 auto; max-width: 620px; }
 
-    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: stretch; }
-    .highlight { background: linear-gradient(145deg, var(--surface), #1b1038); border: 1px solid #4c2f85; }
-    .check-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; color: #e2e8f0; font-size: 0.94rem; }
-    .check-list li::before { content: "✓ "; color: var(--purple-light); font-weight: 800; }
+    /* Interactive Product Tour */
+    .tour-tabs {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .tour-tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 18px; border-radius: 11px; font: 600 0.88rem 'Inter', sans-serif;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: .15s;
+    }
+    .tour-tab:hover { color: #fff; border-color: #4c2f85; }
+    .tour-tab.active {
+      background: linear-gradient(135deg, rgba(124,58,237,0.32), rgba(147,51,234,0.22));
+      border-color: var(--purple-light); color: #fff;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.25);
+    }
 
-    footer { border-top: 1px solid var(--border); text-align: center; padding: 28px 20px; color: var(--muted); font-size: 0.88rem; margin-top: 32px; }
-    @media (max-width: 680px) { .nav-links { display: none; } }
+    .browser-frame {
+      background: #0d081a; border: 1px solid #382366; border-radius: 18px;
+      overflow: hidden; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(192,132,252,0.08);
+    }
+    .browser-bar {
+      background: #160e2c; border-bottom: 1px solid #2a1b4e;
+      padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .url-pill {
+      flex: 1; max-width: 440px; margin: 0 auto; background: #0b0617; border: 1px solid #2b1b4f;
+      border-radius: 999px; padding: 5px 14px; font-size: 0.76rem; color: #c4b5fd;
+      text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tour-panel { display: none; }
+    .tour-panel.active { display: block; animation: fadeIn .22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Mockup 1: ERP Dashboard */
+    .mock-erp { display: grid; grid-template-columns: 210px 1fr; min-height: 430px; background: #f5f4fb; color: #1b1626; }
+    .mock-side { background: #120b24; color: #e2ddf0; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .mock-side-logo { display: flex; align-items: center; gap: 8px; padding: 6px 8px 14px; border-bottom: 1px solid #271a47; margin-bottom: 8px; }
+    .mock-side-logo img { height: 28px; border-radius: 6px; }
+    .mock-nav-item { padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; color: #b8b0cc; display: flex; align-items: center; gap: 8px; }
+    .mock-nav-item.active { background: #2d1b59; color: #fff; border-left: 3px solid #a855f7; }
+    .mock-main { padding: 20px 22px; }
+    .mock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .mock-top h3 { margin: 0; font-size: 1.05rem; }
+    .mock-badge { background: #ede9fe; color: #5b21b6; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .mock-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .mock-kpi { background: #fff; border: 1px solid #e5e2ee; border-radius: 10px; padding: 12px; }
+    .mock-kpi small { display: block; color: #6b6878; font-size: 0.7rem; font-weight: 600; }
+    .mock-kpi strong { font-size: 1.15rem; color: #1b1626; }
+    .mock-table-card { background: #fff; border: 1px solid #e5e2ee; border-radius: 12px; padding: 14px; }
+    .mock-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 9px 6px; border-bottom: 1px solid #f0eef6; font-size: 0.78rem; align-items: center; }
+    .mock-row.head { font-weight: 700; color: #6b6878; font-size: 0.7rem; text-transform: uppercase; }
+    .pill-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; width: fit-content; }
+    .pill-low { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; width: fit-content; }
+
+    /* Mockup 2: Vitrine */
+    .mock-store { background: #f5f4f8; color: #1b1626; min-height: 430px; }
+    .mock-store-head { background: linear-gradient(90deg, #130329, #4c1d95); color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .mock-search { background: #fff; color: #6b6878; border-radius: 7px; padding: 7px 12px; font-size: 0.76rem; flex: 1; max-width: 340px; }
+    .mock-banner { margin: 14px 20px 0; height: 84px; border-radius: 12px; background: linear-gradient(120deg, #1e063b, #6d28d9, #9333ea); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .mock-store-body { display: grid; grid-template-columns: 185px 1fr; gap: 16px; padding: 16px 20px; }
+    .mock-catbox { background: #fff; border: 1px solid #e5e2ee; border-radius: 10px; padding: 12px; font-size: 0.76rem; }
+    .mock-cat { padding: 6px 8px; border-radius: 6px; margin-bottom: 3px; font-weight: 600; color: #4b465c; }
+    .mock-cat.active { background: #ede9fe; color: #5b21b6; }
+    .mock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .mock-prod { background: #fff; border: 1px solid #e5e2ee; border-radius: 10px; padding: 10px; }
+    .mock-img { height: 96px; border-radius: 8px; background: linear-gradient(145deg, #f3e8ff, #ede9fe); display: grid; place-items: center; color: #6d28d9; font-weight: 800; font-size: 0.75rem; margin-bottom: 8px; position: relative; }
+    .mock-zoom-tag { position: absolute; bottom: 5px; right: 5px; background: rgba(19,3,41,0.78); color: #fff; font-size: 0.62rem; padding: 2px 6px; border-radius: 999px; }
+
+    /* Mockup 3: Frete & Checkout */
+    .mock-checkout { background: #f5f4f8; color: #1b1626; padding: 22px; min-height: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .mock-box { background: #fff; border: 1px solid #e5e2ee; border-radius: 12px; padding: 18px; }
+    .ship-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border: 1px solid #e5e2ee; border-radius: 8px; margin-top: 8px; font-size: 0.8rem; }
+    .ship-item.sel { border-color: #7c3aed; background: #f5f3ff; }
+
+    /* Mockup 4: Kardex & Segurança */
+    .mock-kardex { background: #f5f4f8; color: #1b1626; padding: 22px; min-height: 430px; }
+
+    @media (max-width: 820px) {
+      .mock-erp, .mock-store-body, .mock-checkout { grid-template-columns: 1fr; }
+      .mock-side { display: none; }
+      .mock-kpis { grid-template-columns: repeat(2, 1fr); }
+      .mock-cards { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    /* Feature Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, var(--surface), #0e081d);
+      border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      transition: border-color .18s, transform .18s;
+    }
+    .card:hover { border-color: #6d28d9; transform: translateY(-2px); }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: rgba(124, 58, 237, 0.16); border: 1px solid rgba(168, 85, 247, 0.3);
+      display: grid; place-items: center; color: var(--purple-light); margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: #fff; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      position: relative;
+    }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--purple-vivid); color: #fff;
+      font-weight: 800; font-size: 0.9rem; display: grid; place-items: center; margin-bottom: 12px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+    }
+    .faq-item summary {
+      font-weight: 600; font-size: 0.96rem; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-item summary::after { content: "+"; color: var(--purple-light); font-size: 1.2rem; font-weight: 700; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* CTA Final */
+    .cta-box {
+      background: linear-gradient(135deg, #1b0f3b 0%, #3b1775 100%);
+      border: 1px solid #6d28d9; border-radius: 20px; padding: 46px 26px; text-align: center;
+      box-shadow: 0 20px 50px rgba(109, 40, 217, 0.25);
+    }
+    .cta-box h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 10px; }
+    .cta-box p { color: #ddd6fe; max-width: 560px; margin: 0 auto 24px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 20px; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+  
+    .real-shot { width: 100%; border-radius: 12px; display: block; border: 1px solid #35234e; margin-bottom: 12px; }
+    .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 34px; border: 1px solid #c9a6ff33; border-radius: 22px; background: linear-gradient(125deg, #1b1229, #100b19); }
+    .showcase h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 8px 0 12px; letter-spacing: -0.03em; }
+    .showcase p { color: var(--muted); font-size: 0.96rem; margin: 0 0 16px; }
+    .checks { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; font-size: 0.92rem; color: #e5ddf2; }
+    .checks li { display: flex; align-items: center; gap: 10px; }
+    .checks li svg { width: 16px; height: 16px; color: #c49dff; flex: none; }
+    .store-card-preview { background: #f5f3f8; color: #191326; border-radius: 16px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .store-card-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; padding-bottom: 10px; border-bottom: 1px solid #e4ddeb; }
+    .store-card-bar span { color: #7025cb; }
+    .store-card-hero { margin: 12px 0; padding: 18px 16px; border-radius: 11px; background: linear-gradient(120deg, #241238, #7731ba); color: #fff; }
+    .store-card-hero strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .store-card-hero small { opacity: 0.85; font-size: 0.78rem; }
+    .store-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .store-mini-prod { background: #fff; border: 1px solid #e6e0ef; border-radius: 8px; padding: 8px; font-size: 0.7rem; font-weight: 700; }
+    .store-mini-art { height: 58px; border-radius: 6px; margin-bottom: 6px; background: linear-gradient(135deg, #e9dafa, #c4a3e8); }
+    .store-mini-prod:nth-child(2) .store-mini-art { background: linear-gradient(135deg, #f3d8d1, #d69a8c); }
+    .store-mini-prod:nth-child(3) .store-mini-art { background: linear-gradient(135deg, #d9e8dc, #92b99c); }
+    @media (max-width: 900px) { .showcase { grid-template-columns: 1fr; padding: 24px 18px; } }
+
   </style>
 </head>
 <body>
+
   <header>
     <div class="nav-wrap">
-      <a class="nav-logo" href="#"><img src="./assets/gogpos-logo.jpg" alt="GogPos Sistema ERP" /></a>
+      <a class="nav-logo" href="#">
+        <img src="./assets/gogpos-logo.jpg" alt="GogPos ERP" />
+        <span>GogPos</span>
+      </a>
       <nav class="nav-links">
-        <a href="#modulos">Módulos</a>
-        <a href="#vitrine">Vitrine Online</a>
-        <a href="#planos">Acesso</a>
+        <a href="#tour">Por dentro do sistema</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#vitrine">Vitrine online</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-ghost" href="./vitrine.html?loja=goguen-colecionaveis">Ver Vitrine Exemplo</a>
-        <a class="btn btn-primary" href="./admin.html">Entrar no Painel</a>
+        <a class="btn btn-ghost" href="./admin.html">Entrar no painel</a>
+        <a class="btn btn-primary" href="./admin.html">Criar minha loja</a>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero">
-      <span class="pill">Gestão inteligente · Operação simplificada</span>
-      <h1>Seu ERP completo e sua vitrine online em um só lugar</h1>
-      <p>O <strong>GogPos</strong> centraliza vendas, PDV, estoque, financeiro e catálogo online na nuvem para você gerenciar sua loja de qualquer computador com segurança e HTTPS.</p>
+      <div class="pill"><span class="pill-dot"></span> 100% Gratuito para Lojistas · Controle Gerencial + Vitrine</div>
+      <h1>Gestão inteligente para sua loja. <span class="grad-text">Vitrine profissional no ar</span> em minutos.</h1>
+      <p>O GogPos reúne PDV, estoque físico com Kardex, formação de preço, fluxo de caixa e loja online integrada — <strong>100% gratuito, sem paywall</strong> e focado no controle interno (sem emissão fiscal NF-e/NFC-e).</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="./admin.html">Acessar Painel do Lojista</a>
-        <a class="btn btn-ghost" href="./vitrine.html?loja=goguen-colecionaveis">Abrir Loja Modelo (Goguen)</a>
+        <a class="btn btn-primary" href="./admin.html">Começar grátis no GogPos</a>
+        <a class="btn btn-ghost" href="./vitrine.html?loja=goguen-colecionaveis">Ver loja modelo (Goguen)</a>
+      </div>
+      <div class="hero-trust">
+        <span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Site seguro com HTTPS
+        </span>
+        <span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Pronto para PC e Celular
+        </span>
+        <span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Frete automático Melhor Envio
+        </span>
+        <span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          Dados e fotos salvos na nuvem
+        </span>
       </div>
     </section>
 
-    <section id="modulos">
+    <!-- INTERACTIVE TOUR -->
+    <section id="tour">
       <div class="sec-head">
-        <h2>Principais módulos do GogPos</h2>
-        <p>Tudo integrado para substituir planilhas soltas e sistemas locais limitados a um único PC.</p>
+        <span class="sec-eyebrow">Tour Interativo</span>
+        <h2>Veja o GogPos funcionando por dentro</h2>
+        <p>Clique nas abas abaixo para conhecer as telas do painel administrativo e da vitrine online dos seus clientes.</p>
+      </div>
+
+      <div class="tour-tabs">
+        <button type="button" class="tour-tab active" onclick="showTour(0, this)">1. Painel ERP &amp; Estoque</button>
+        <button type="button" class="tour-tab" onclick="showTour(1, this)">2. Vitrine Online &amp; Zoom</button>
+        <button type="button" class="tour-tab" onclick="showTour(2, this)">3. Frete Melhor Envio + CEP</button>
+        <button type="button" class="tour-tab" onclick="showTour(3, this)">4. Kardex, PDF &amp; Segurança</button>
+      </div>
+
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <div class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></div>
+          <div class="url-pill" id="tourUrl">https://gogpos.vercel.app/admin.html</div>
+          <span style="font-size:0.72rem;color:#94a3b8">HTTPS Ativo</span>
+        </div>
+
+        <!-- TAB 0: ERP -->
+        <div class="tour-panel active" id="tour0">
+          <img class="real-shot" src="./assets/print-painel.png" alt="Captura real do GogPos" onerror="this.style.display='none'">
+          <div class="mock-erp">
+            <div class="mock-side">
+              <div class="mock-side-logo">
+                <img src="./assets/gogpos-logo.jpg" alt="Logo" />
+                <strong style="font-size:0.85rem;color:#fff">GogPos</strong>
+              </div>
+              <div class="mock-nav-item active">Visão geral</div>
+              <div class="mock-nav-item">Produtos &amp; Categorias</div>
+              <div class="mock-nav-item">Ponto de venda (PDV)</div>
+              <div class="mock-nav-item">Pedidos &amp; Vendas</div>
+              <div class="mock-nav-item">Compras &amp; Fornecedores</div>
+              <div class="mock-nav-item">Clientes</div>
+              <div class="mock-nav-item">Financeiro &amp; Caixa</div>
+              <div class="mock-nav-item">Formar preço</div>
+              <div class="mock-nav-item">Minha Vitrine</div>
+              <div class="mock-nav-item">Configurações</div>
+            </div>
+            <div class="mock-main">
+              <div class="mock-top">
+                <div>
+                  <h3>Visão geral da operação</h3>
+                  <small style="color:#6b6878">Tudo sincronizado em tempo real na nuvem</small>
+                </div>
+                <span class="mock-badge">Minha Loja</span>
+              </div>
+              <div class="mock-kpis">
+                <div class="mock-kpi"><small>Itens em estoque</small><strong>148 un.</strong></div>
+                <div class="mock-kpi"><small>Valor em estoque</small><strong>R$ 8.420</strong></div>
+                <div class="mock-kpi"><small>Vendas do mês</small><strong>R$ 5.190</strong></div>
+                <div class="mock-kpi"><small>A receber</small><strong>R$ 640</strong></div>
+              </div>
+              <div class="mock-table-card">
+                <div class="mock-row head"><span>Produto</span><span>Estoque</span><span>Venda</span><span>Situação</span></div>
+                <div class="mock-row"><strong>Produto Modelo A — Edição Especial</strong><span>12 un.</span><span>R$ 129,90</span><span class="pill-ok">Disponível</span></div>
+                <div class="mock-row"><strong>Produto Modelo B — Coleção Premium</strong><span>1 un.</span><span>R$ 89,90</span><span class="pill-low">Estoque baixo</span></div>
+                <div class="mock-row" style="border:0"><strong>Produto Modelo C — Série Clássica</strong><span>6 un.</span><span>R$ 149,00</span><span class="pill-ok">Disponível</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: VITRINE -->
+        <div class="tour-panel" id="tour1">
+          <img class="real-shot" src="./assets/print-vitrine.png" alt="Captura real do GogPos" onerror="this.style.display='none'">
+          <div class="mock-store">
+            <div class="mock-store-head">
+              <strong style="font-size:0.9rem;letter-spacing:.04em">SUA LOJA OFICIAL</strong>
+              <div class="mock-search">Buscar produtos, linhas ou código...</div>
+              <span style="background:#fff;color:#1e063b;padding:5px 12px;border-radius:7px;font-weight:700;font-size:0.76rem">Sacola (2)</span>
+            </div>
+            <div class="mock-banner">
+              <div>
+                <strong style="font-size:1.05rem;display:block">Banner Promocional Configurável</strong>
+                <small style="color:#e9d5ff">Suba banners de topo e laterais direto pelo painel Minha Vitrine</small>
+              </div>
+              <span style="background:rgba(255,255,255,0.18);padding:6px 12px;border-radius:8px;font-size:0.75rem;font-weight:700">100% Personalizável</span>
+            </div>
+            <div class="mock-store-body">
+              <div class="mock-catbox">
+                <strong style="display:block;font-size:0.68rem;color:#6b6878;margin-bottom:8px">CATEGORIAS</strong>
+                <div class="mock-cat active">Todos os itens (24)</div>
+                <div class="mock-cat">Lançamentos (8)</div>
+                <div class="mock-cat">Colecionáveis (10)</div>
+                <div class="mock-cat">Acessórios (6)</div>
+                <div style="margin-top:12px;padding:18px 8px;border-radius:8px;background:linear-gradient(135deg,#2e1065,#6d28d9);color:#fff;text-align:center;font-weight:700;font-size:0.72rem">Banner Lateral</div>
+              </div>
+              <div class="mock-cards">
+                <div class="mock-prod">
+                  <div class="mock-img">FOTO HD<span class="mock-zoom-tag">Zoom 2.2x</span></div>
+                  <strong style="font-size:0.78rem;display:block">Produto Destaque 01</strong>
+                  <span style="color:#5b21b6;font-weight:800;font-size:0.88rem">R$ 119,90</span>
+                </div>
+                <div class="mock-prod">
+                  <div class="mock-img">FOTO HD<span class="mock-zoom-tag">Zoom 2.2x</span></div>
+                  <strong style="font-size:0.78rem;display:block">Produto Destaque 02</strong>
+                  <span style="color:#5b21b6;font-weight:800;font-size:0.88rem">R$ 74,50</span>
+                </div>
+                <div class="mock-prod">
+                  <div class="mock-img">FOTO HD<span class="mock-zoom-tag">Zoom 2.2x</span></div>
+                  <strong style="font-size:0.78rem;display:block">Produto Destaque 03</strong>
+                  <span style="color:#5b21b6;font-weight:800;font-size:0.88rem">R$ 159,00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: FRETE -->
+        <div class="tour-panel" id="tour2">
+          <img class="real-shot" src="./assets/print-frete.png" alt="Captura real do GogPos" onerror="this.style.display='none'">
+          <div class="mock-checkout">
+            <div class="mock-box">
+              <strong style="font-size:0.95rem">1. Cliente digita apenas o CEP</strong>
+              <p style="font-size:0.8rem;color:#6b6878;margin:4px 0 12px">O endereço, bairro e cidade são preenchidos automaticamente pelo ViaCEP, e o Melhor Envio calcula o frete em tempo real.</p>
+              <div style="display:grid;gap:8px;font-size:0.78rem">
+                <div style="padding:8px 10px;border:1px solid #d9d5e6;border-radius:7px">CEP: <strong>01001-000</strong></div>
+                <div style="padding:8px 10px;border:1px solid #d9d5e6;border-radius:7px;background:#faf9fc">Rua: Praça da Sé — Sé (São Paulo/SP)</div>
+              </div>
+            </div>
+            <div class="mock-box">
+              <strong style="font-size:0.95rem">2. Opções reais de entrega na sacola</strong>
+              <div class="ship-item sel">
+                <div><strong>Correios - PAC</strong><br><small style="color:#6b6878">Prazo: 6 dia(s) úteis</small></div>
+                <strong>R$ 21,40</strong>
+              </div>
+              <div class="ship-item">
+                <div><strong>Jadlog - .Package</strong><br><small style="color:#6b6878">Prazo: 4 dia(s) úteis</small></div>
+                <strong>R$ 24,80</strong>
+              </div>
+              <div class="ship-item">
+                <div><strong>Correios - SEDEX</strong><br><small style="color:#6b6878">Prazo: 2 dia(s) úteis</small></div>
+                <strong>R$ 36,90</strong>
+              </div>
+              <div style="margin-top:12px;background:#16a34a;color:#fff;text-align:center;padding:9px;border-radius:8px;font-weight:700;font-size:0.8rem">Finalizar pedido com frete somado</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: KARDEX & SEGURANCA -->
+        <div class="tour-panel" id="tour3">
+          <img class="real-shot" src="./assets/print-kardex.png" alt="Captura real do GogPos" onerror="this.style.display='none'">
+          <div class="mock-kardex">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+              <div>
+                <strong style="font-size:1rem">Kardex por Produto &amp; Exportação PDF / CSV</strong>
+                <div style="font-size:0.78rem;color:#6b6878">Histórico cronológico de entradas, saídas, saldo após cada movimento e custo médio.</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <span style="background:#fff;border:1px solid #d9d5e6;padding:6px 12px;border-radius:7px;font-size:0.76rem;font-weight:700">Imprimir / PDF</span>
+                <span style="background:#7c3aed;color:#fff;padding:6px 12px;border-radius:7px;font-size:0.76rem;font-weight:700">Exportar CSV</span>
+              </div>
+            </div>
+            <div class="mock-table-card">
+              <div class="mock-row head" style="grid-template-columns:1fr 2fr 1fr 1fr 1fr 1fr"><span>Data</span><span>Observação</span><span>Tipo</span><span>Entrada</span><span>Saída</span><span>Saldo</span></div>
+              <div class="mock-row" style="grid-template-columns:1fr 2fr 1fr 1fr 1fr 1fr"><span>05/12</span><span>Compra Fornecedor #12</span><span>Entrada</span><span>10</span><span>—</span><strong>10</strong></div>
+              <div class="mock-row" style="grid-template-columns:1fr 2fr 1fr 1fr 1fr 1fr"><span>07/12</span><span>Venda PDV #409</span><span>Saída</span><span>—</span><span>2</span><strong>8</strong></div>
+              <div class="mock-row" style="grid-template-columns:1fr 2fr 1fr 1fr 1fr 1fr;border:0"><span>09/12</span><span>Inventário físico (Protegido por senha)</span><span>Ajuste</span><span>—</span><span>1</span><strong>7</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="funcionalidades">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Tudo em um só lugar</span>
+        <h2>Funcionalidades pensadas para quem vende todo dia</h2>
+        <p>Sem menus confusos ou telas inúteis. Cada ferramenta foi feita para agilizar o dia a dia da loja.</p>
       </div>
       <div class="grid-3">
-        <div class="card"><h3><span class="ico">🛒</span> PDV &amp; Pedidos</h3><p>Registro rápido de vendas presenciais e pedidos recebidos diretamente pela vitrine online.</p></div>
-        <div class="card"><h3><span class="ico">📦</span> Produtos &amp; Fotos</h3><p>Cadastro completo com SKU, categorias, custos, fotos na nuvem e sincronização instantânea.</p></div>
-        <div class="card"><h3><span class="ico">📊</span> Estoque</h3><p>Controle de entradas, saídas, alertas de estoque mínimo e histórico de movimentações.</p></div>
-        <div class="card"><h3><span class="ico">💲</span> Financeiro &amp; Caixa</h3><p>Acompanhamento de receitas, despesas, contas a pagar/receber e abertura/fechamento de caixa.</p></div>
-        <div class="card"><h3><span class="ico">🏷️</span> Precificação</h3><p>Formação de preço com taxas por canal de venda (loja própria, marketplaces e frete).</p></div>
-        <div class="card"><h3><span class="ico">🏪</span> Multiempresa</h3><p>Arquitetura isolada onde cada lojista cria sua conta e gerencia sua própria vitrine com segurança.</p></div>
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <h3>Estoque, Categorias &amp; Kardex</h3>
+          <p>Controle saldo real, estoque mínimo, foto do produto na nuvem, movimentações automáticas e relatório Kardex completo por item.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+          <h3>PDV &amp; Pedidos Online</h3>
+          <p>Venda no balcão ou receba pedidos da vitrine com cadastro automático do cliente, detalhes do pedido e envio de rastreio por WhatsApp ou e-mail.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Vitrine Online com Zoom &amp; Banners</h3>
+          <p>Loja responsiva para celular e PC com sua logo, cores, banners de topo e laterais, zoom de 2,2x nas fotos e rodapé com CNPJ.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Frete Real com Melhor Envio</h3>
+          <p>O cliente digita o CEP na sacola, o endereço completa sozinho e as opções de PAC, SEDEX e transportadoras aparecem somadas ao total.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Formação de Preço &amp; Financeiro</h3>
+          <p>Simule preço de venda considerando taxas de marketplaces, frete e margem desejada, além de contas a pagar/receber e abertura de caixa.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Segurança &amp; Inventário Protegido</h3>
+          <p>Área de inventário protegida por senha, dados isolados por loja na nuvem e exportação completa em CSV/Excel (.xlsx) de catálogo, clientes e vendas.</p>
+        </div>
       </div>
     </section>
 
+        <!-- VITRINE SHOWCASE -->
     <section id="vitrine">
-      <div class="split">
-        <div class="card highlight">
-          <h3>Vitrine Online sincronizada</h3>
-          <p style="color:var(--muted);">Alterou um preço ou vendeu a última unidade no painel? A vitrine pública atualiza na hora sem precisar exportar arquivos.</p>
-          <ul class="check-list">
-            <li>Link exclusivo por loja (<code>?loja=sua-loja</code>)</li>
-            <li>Logo e cor principal personalizadas pelo painel</li>
-            <li>Checkout duplo: pagamento no site (Pix) ou pedido no WhatsApp</li>
-            <li>Modal de detalhes com foto ampliada e descrição</li>
+      <div class="showcase">
+        <div>
+          <span class="sec-eyebrow">Sua loja na internet</span>
+          <h2>Vitrine online sincronizada com o seu estoque</h2>
+          <p>Publique seus produtos em um endereço próprio e deixe seus clientes comprarem com segurança no celular ou computador.</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Selos de confiança (Pronta-Entrega, Caixa Reforçada, Original)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Galeria com fotos reais da caixa/peça e zoom de 2,2x</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Frete automático Melhor Envio + ViaCEP e opções Pix / Cartão</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Pedido cai no painel já cadastrando cliente e itens</span></li>
           </ul>
+          <a class="btn btn-primary" href="./vitrine.html?loja=goguen-colecionaveis">Explorar loja modelo →</a>
         </div>
-        <div class="card" id="planos">
-          <h3>Acesso antecipado ao sistema</h3>
-          <p style="color:var(--muted);">O GogPos está em evolução contínua para atender lojas físicas, colecionáveis, e-commerces e operações multi-lojas.</p>
-          <ul class="check-list">
-            <li>Acesso Web seguro com criptografia HTTPS</li>
-            <li>Backup e restauração rápida em JSON</li>
-            <li>Controle de rastreio de pedidos integrado</li>
-          </ul>
-          <div style="margin-top:22px;">
-            <a class="btn btn-primary" style="width:100%;" href="./admin.html">Entrar ou Cadastrar Vitrine</a>
+        <div class="store-card-preview">
+          <div class="store-card-bar"><strong>GOGUEN <span>COLECIONÁVEIS</span></strong><span>Loja Oficial</span></div>
+          <div class="store-card-hero">
+            <strong>Pronta-Entrega em Estoque Físico</strong>
+            <small>Envio em caixa reforçada com frete calculado na hora.</small>
           </div>
+          <div class="store-card-grid">
+            <div class="store-mini-prod"><div class="store-mini-art"></div>Action Figure · Pronta-entrega</div>
+            <div class="store-mini-prod"><div class="store-mini-art"></div>Fotos reais da caixa</div>
+            <div class="store-mini-prod"><div class="store-mini-art"></div>Pix / Cartão + Rastreio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="como-funciona">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Simples de começar</span>
+        <h2>Do cadastro à primeira venda em 3 passos</h2>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Crie sua conta e configure a loja</h3>
+          <p>Informe o nome da sua loja, link curto, WhatsApp e CEP de origem. O painel já abre pronto com seu endereço de vitrine exclusivo.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Cadastre produtos, fotos e banners</h3>
+          <p>Adicione seus itens com foto em alta resolução, organize por categorias e suba banners promocionais direto pela aba Minha Vitrine.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Compartilhe o link e controle tudo</h3>
+          <p>Divulgue o link da sua vitrine no Instagram e WhatsApp, receba pedidos com frete calculado e acompanhe vendas, caixa e relatórios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="duvidas">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Perguntas frequentes</span>
+        <h2>Tire suas dúvidas sobre o GogPos</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Preciso instalar algum programa no computador?</summary>
+          <p>Não. O GogPos roda 100% no navegador (computador, notebook ou celular) com dados e fotos salvos na nuvem com segurança.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso usar minha vitrine no celular e no computador?</summary>
+          <p>Sim! No computador os clientes veem o menu lateral fixo e zoom ao passar o mouse; no celular o catálogo se adapta com botão de filtros em gaveta e zoom por toque.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como funciona a privacidade e a separação entre lojas?</summary>
+          <p>Cada lojista acessa apenas os dados da própria loja com login protegido por senha, recuperação por e-mail e confirmação extra para alterar dados sensíveis.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O GogPos é realmente gratuito? Ele emite nota fiscal (NF-e/NFC-e)?</summary>
+          <p>Sim, o uso é 100% gratuito para lojistas, sem paywall ou mensalidade. O foco do GogPos é controle gerencial interno (PDV, estoque físico, caixa e vitrine online) e não possui módulo de emissão fiscal (NF-e/NFC-e).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Consigo exportar meus dados e relatórios em Excel ou CSV?</summary>
+          <p>Sim. Você pode exportar catálogo, clientes, vendas e relatórios (como Kardex e posição de estoque) em CSV, Excel (.xlsx) ou PDF/Impressão, garantindo portabilidade total dos seus dados.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section>
+      <div class="cta-box">
+        <h2>Pronto para organizar sua loja e vender mais?</h2>
+        <p>Acesse agora o painel do GogPos, crie a sua conta de lojista e coloque sua vitrine profissional no ar.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./admin.html">Acessar o GogPos agora</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <strong>GogPos — Sua gestão, em um só lugar.</strong>
+    <strong>GogPos</strong> — Sistema ERP &amp; Vitrine Online na Nuvem · Seguro com HTTPS
   </footer>
+
+  <script>
+    function showTour(idx, btn) {
+      document.querySelectorAll(".tour-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tour-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tour" + idx).classList.add("active");
+      const urls = [
+        "https://gogpos.vercel.app/admin.html",
+        "https://gogpos.vercel.app/vitrine.html?loja=sua-loja",
+        "https://gogpos.vercel.app/vitrine.html?loja=sua-loja#sacola",
+        "https://gogpos.vercel.app/admin.html#relatorios"
+      ];
+      document.getElementById("tourUrl").textContent = urls[idx] || urls[0];
+    }
+  </script>
 </body>
 </html>
