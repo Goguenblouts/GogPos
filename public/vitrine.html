@@ -709,8 +709,33 @@
       document.getElementById("checkoutWa").disabled = !count;
     }
 
+    const LOCAL_PICKUP_OPTION = { id: "pickup", company: "", name: "Retirar / Entrega em mãos (Sem frete)", delivery_days: 0, price: 0, logo: "" };
     let selectedShipping = null;
-    let shippingList = [];
+    let shippingList = [LOCAL_PICKUP_OPTION];
+
+    function renderShippingList(extraOptions = [], msg = "") {
+      const box = document.getElementById("shippingOptions");
+      if (!box) return;
+      shippingList = [...(Array.isArray(extraOptions) ? extraOptions : []), LOCAL_PICKUP_OPTION];
+      const hasCalculated = Array.isArray(extraOptions) && extraOptions.length > 0;
+      if (!selectedShipping || !shippingList.some(o => o.name === selectedShipping.name)) {
+        selectedShipping = hasCalculated ? shippingList[0] : null;
+      }
+      const selIdx = selectedShipping ? shippingList.findIndex(o => o.name === selectedShipping.name) : -1;
+      box.innerHTML = (msg ? `<div class="ship-msg" style="margin-bottom:6px">${msg}</div>` : "") + shippingList.map((opt, idx) => `
+        <div class="ship-opt ${idx === selIdx ? "selected" : ""}" onclick="selectShipping(${idx})">
+          <div class="ship-opt-left">
+            ${opt.logo ? `<img src="${opt.logo}" alt="${opt.company}">` : ""}
+            <div>
+              <strong>${opt.company ? opt.company + " - " : ""}${opt.name}</strong><br>
+              <small style="color:var(--muted)">${opt.id === "pickup" ? "Sem custo de envio · combinar local/horário" : `Prazo: ${opt.delivery_days} dia(s) úteis`}</small>
+            </div>
+          </div>
+          <strong>${Number(opt.price) === 0 ? "Grátis" : money(opt.price)}</strong>
+        </div>
+      `).join("");
+      updateCartTotals();
+    }
 
     function updateCartTotals() {
       const sub = Number(window._cartSubtotal || 0);
@@ -719,11 +744,16 @@
       const titleEl = document.getElementById("totalTitle");
       const sumEl = document.getElementById("shippingSummary");
       if (selectedShipping) {
-        if (titleEl) titleEl.textContent = "Total com frete";
-        if (sumEl) sumEl.textContent = `Produtos: ${money(sub)} + ${selectedShipping.company} ${selectedShipping.name} (${money(ship)})`;
+        if (selectedShipping.id === "pickup") {
+          if (titleEl) titleEl.textContent = "Total (Sem frete)";
+          if (sumEl) sumEl.textContent = `Produtos: ${money(sub)} · Retirar / Entrega em mãos (Grátis)`;
+        } else {
+          if (titleEl) titleEl.textContent = "Total com frete";
+          if (sumEl) sumEl.textContent = `Produtos: ${money(sub)} + ${selectedShipping.company} ${selectedShipping.name} (${money(ship)})`;
+        }
       } else {
         if (titleEl) titleEl.textContent = "Total dos produtos";
-        if (sumEl) sumEl.textContent = "Informe o CEP para calcular o frete";
+        if (sumEl) sumEl.textContent = "Informe o CEP ou escolha Sem frete";
       }
     }
 
@@ -789,46 +819,26 @@
           }).catch(() => null);
         }
         if (!res) {
-          shippingList = []; selectedShipping = null; updateCartTotals();
-          box.innerHTML = '<div class="ship-msg">Sem resposta do servidor de frete. Verifique CORS ou a publicação da função.</div>';
+          renderShippingList([], 'Sem resposta do servidor de frete. Você pode selecionar entrega em mãos abaixo.');
           return;
         }
         const rawText = await res.text();
         let data = {};
         try { data = JSON.parse(rawText); } catch {}
         if (!res.ok || !Array.isArray(data.options) || !data.options.length) {
-          shippingList = [];
-          selectedShipping = null;
-          updateCartTotals();
           let errMsg = data?.error || data?.message;
           if (!errMsg) {
             if (res.status === 404) errMsg = "Função shipping-quote não encontrada (404) no Supabase nem em /api/shipping-quote.";
             else if (res.status === 401) errMsg = "Erro 401 no Supabase: desative 'Enforce JWT Verification' na função shipping-quote ou confira o token.";
             else errMsg = `Erro ${res.status} (${source}) ao calcular frete.`;
           }
-          box.innerHTML = `<div class="ship-msg">${errMsg}</div>`;
+          renderShippingList([], errMsg);
           return;
         }
-        shippingList = data.options;
-        selectedShipping = shippingList[0];
-        box.innerHTML = shippingList.map((opt, idx) => `
-          <div class="ship-opt ${idx === 0 ? "selected" : ""}" onclick="selectShipping(${idx})">
-            <div class="ship-opt-left">
-              ${opt.logo ? `<img src="${opt.logo}" alt="${opt.company}">` : ""}
-              <div>
-                <strong>${opt.company ? opt.company + " - " : ""}${opt.name}</strong><br>
-                <small style="color:var(--muted)">Prazo: ${opt.delivery_days} dia(s) úteis</small>
-              </div>
-            </div>
-            <strong>${money(opt.price)}</strong>
-          </div>
-        `).join("");
-        updateCartTotals();
+        selectedShipping = data.options[0];
+        renderShippingList(data.options);
       } catch (e) {
-        shippingList = [];
-        selectedShipping = null;
-        updateCartTotals();
-        box.innerHTML = '<div class="ship-msg">Frete será confirmado no atendimento pelo WhatsApp.</div>';
+        renderShippingList([], 'Frete será confirmado no atendimento pelo WhatsApp.');
       }
     }
 
@@ -933,7 +943,7 @@
       const orderCode = Math.random().toString(36).substring(2, 10).toUpperCase();
 
       const shipCost = selectedShipping ? Number(selectedShipping.price || 0) : 0;
-      const shipLabel = selectedShipping ? `${selectedShipping.company} - ${selectedShipping.name} (${selectedShipping.delivery_days}d)` : "A combinar";
+      const shipLabel = selectedShipping ? (selectedShipping.id === "pickup" ? selectedShipping.name : `${selectedShipping.company ? selectedShipping.company + " - " : ""}${selectedShipping.name} (${selectedShipping.delivery_days}d)`) : "A combinar";
       const grandTotal = sum + shipCost;
 
       const waBtn = document.getElementById("checkoutWa");
@@ -991,6 +1001,7 @@
     document.getElementById("cartBackdrop").onclick = () => setCartOpen(false);
     document.addEventListener("keydown", e => { if (e.key === "Escape") { setCartOpen(false); closeProductModal(); } });
 
+    renderShippingList();
     init();
   </script>
 </body>

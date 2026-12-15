@@ -1077,49 +1077,73 @@ const GP_XLSX_HEADERS = [
   'Preço sugerido (R$)', 'Lucro estimado unitário (R$)', 'Lucro total estimado (R$)'
 ];
 
+function gpBuildCatalogSheet(items) {
+  const aoa = [GP_XLSX_HEADERS];
+  items.forEach((p, idx) => {
+    const r = idx + 2;
+    const cost = Number(p.cost || 0);
+    const tax = Number(p.tax || 0);
+    const inb = Number(p.inboundFreight || 0);
+    const sup = Number(p.supplies || 0);
+    const out = Number(p.outboundFreight || 0);
+    const totalCost = Number((cost + tax + inb + sup + out).toFixed(2));
+    const sale = Number(p.sale || 0);
+    const qty = Number(p.qty || 0);
+    const margin = totalCost > 0 ? Number(((sale - totalCost) / totalCost).toFixed(4)) : 0;
+    const unitProfit = Number((sale - totalCost).toFixed(2));
+    const totalProfit = Number((unitProfit * qty).toFixed(2));
+    aoa.push([
+      p.sku || '',
+      p.image_url || (p.image && p.image.startsWith('http') ? p.image : ''),
+      p.name || '',
+      qty,
+      { t: 'n', v: cost, z: '#,##0.00' },
+      { t: 'n', v: tax, z: '#,##0.00' },
+      { t: 'n', v: inb, z: '#,##0.00' },
+      { t: 'n', v: sup, z: '#,##0.00' },
+      { t: 'n', v: out, z: '#,##0.00' },
+      { t: 'n', v: totalCost, f: `SUM(E${r}:I${r})`, z: '#,##0.00' },
+      { t: 'n', v: margin, z: '0.0%' },
+      { t: 'n', v: sale, f: `J${r}*(1+K${r})`, z: '#,##0.00' },
+      { t: 'n', v: unitProfit, f: `L${r}-J${r}`, z: '#,##0.00' },
+      { t: 'n', v: totalProfit, f: `M${r}*D${r}`, z: '#,##0.00' }
+    ]);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [
+    { wch: 14 }, { wch: 28 }, { wch: 36 }, { wch: 8 },
+    { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 },
+    { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 20 }
+  ];
+  return ws;
+}
+
 function downloadCatalogTemplateXlsx() {
   if (typeof XLSX === 'undefined') return toast('Biblioteca Excel indisponível.');
   const wb = XLSX.utils.book_new();
-  const sample = [
-    GP_XLSX_HEADERS,
-    ['EX001', 'https://exemplo.com/foto.webp', 'Produto Exemplo 1', 5, 50.00, 0, 5.00, 2.00, 0, 57.00, 0.50, 85.50, 28.50, 142.50]
+  const sampleItems = [
+    { sku: 'EX001', image_url: 'https://exemplo.com/foto.webp', name: 'Produto Exemplo 1', qty: 5, cost: 50, tax: 0, inboundFreight: 5, supplies: 2, outboundFreight: 0, sale: 85.50 }
   ];
   const guide = [
     ['COMO USAR A PLANILHA', ''],
     ['1. Cadastre um produto por linha', 'Use uma linha para cada modelo/variação que tenha custo ou preço diferente.'],
     ['2. SKU', 'O SKU é a chave para atualizar estoque e preços sem apagar as fotos já salvas no painel.'],
     ['3. Foto / arquivo', 'Cole uma URL externa de imagem (recomendado para economizar Storage).'],
-    ['4. Custos', 'Preencha compra, imposto, frete rateado, embalagem e outros custos por unidade.'],
-    ['5. Margem desejada (%)', 'Informe como decimal (ex: 0.50 para 50%) ou percentual (50).']
+    ['4. Fórmulas automáticas', 'As colunas Custo total (J), Preço sugerido (L), Lucro unitário (M) e Lucro total (N) já vão com fórmulas de soma e porcentagem.'],
+    ['5. Margem desejada (%)', 'Altere a coluna K (ex: 50% ou 0,50) e o Preço sugerido e Lucro serão recalculados na hora.']
   ];
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sample), 'Catálogo e custos');
+  XLSX.utils.book_append_sheet(wb, gpBuildCatalogSheet(sampleItems), 'Catálogo e custos');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(guide), 'Como preencher');
   XLSX.writeFile(wb, 'modelo-catalogo-gogpos.xlsx');
-  toast('Modelo de planilha (.xlsx) baixado.');
+  toast('Modelo de planilha (.xlsx) com fórmulas baixado.');
 }
 
 function exportCatalogXlsx() {
   if (typeof XLSX === 'undefined') return toast('Biblioteca Excel indisponível.');
-  const rows = (db.products || []).map(p => {
-    const cost = Number(p.cost || 0);
-    const inb = Number(p.inboundFreight || 0);
-    const sup = Number(p.supplies || 0);
-    const out = Number(p.outboundFreight || 0);
-    const totalCost = cost + inb + sup + out;
-    const sale = Number(p.sale || 0);
-    const qty = Number(p.qty || 0);
-    const margin = totalCost > 0 ? Number(((sale - totalCost) / totalCost).toFixed(4)) : 0;
-    const unitProfit = Number((sale - totalCost).toFixed(2));
-    return [
-      p.sku || '', p.image_url || (p.image && p.image.startsWith('http') ? p.image : ''),
-      p.name || '', qty, cost, 0, inb, sup, out,
-      Number(totalCost.toFixed(2)), margin, sale, unitProfit, Number((unitProfit * qty).toFixed(2))
-    ];
-  });
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([GP_XLSX_HEADERS, ...rows]), 'Catálogo e custos');
+  XLSX.utils.book_append_sheet(wb, gpBuildCatalogSheet(db.products || []), 'Catálogo e custos');
   XLSX.writeFile(wb, `gogpos-catalogo-${dateBack(0)}.xlsx`);
-  toast('Catálogo exportado em Excel (.xlsx).');
+  toast('Catálogo exportado com fórmulas (.xlsx).');
 }
 
 function importCatalogXlsx(input) {
