@@ -960,7 +960,7 @@
         delete orderPayload.customer_cpf;
         delete orderPayload.customer_email;
         ins = await sb.from("orders").insert(orderPayload);
-        if (ins.error) console.error("Erro ao salvar pedido:", ins.error);
+        if (ins.error) { console.error("Erro ao salvar pedido:", ins.error); alert("Aviso: não foi possível registrar o pedido no painel (" + ins.error.message + "), mas você pode enviar pelo WhatsApp."); }
       }
       if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Finalizar pedido pelo WhatsApp"; }
       const lines = [
