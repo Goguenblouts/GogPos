@@ -71,6 +71,7 @@
     .photo img { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
     .stock-tag { position: absolute; left: 10px; top: 10px; border-radius: 5px; padding: 5px 8px; background: #ecfdf5; color: #166534; font-size: 10px; font-weight: 750; }
     .stock-tag.out-stock { background: #fef2f2; color: #991b1b; }
+    .stock-tag.order-stock { background: #fef3c7; color: #92400e; }
     .product-info { padding: 14px; display: flex; flex-direction: column; flex: 1; }
     .category { display: block; color: #6d28d9; font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
     .product h2 { font-size: 14px; line-height: 1.4; height: 40px; overflow: hidden; margin: 6px 0 3px; cursor: pointer; }
@@ -340,24 +341,9 @@
           <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Envio em Caixa Reforçada (Proteção para Colecionadores)</span></div>
           <div class="trust-badge-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>100% Original</span></div>
         </div>
-        <div class="pay-method-box">
-          <span class="pay-method-label">Forma de pagamento (Checkout Transparente)</span>
-          <div class="pay-method-grid">
-            <button type="button" class="pay-opt active" id="payOptPix" onclick="selectPayMethod('pix')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 2 7 7l5 5 5-5-5-5Zm0 10-5 5 5 5 5-5-5-5ZM2 12l5-5 5 5-5 5-5-5Zm10 0 5-5 5 5-5 5-5-5Z"/></svg>
-              <span>Pix<small>Aprovação imediata</small></span>
-            </button>
-            <button type="button" class="pay-opt" id="payOptCard" onclick="selectPayMethod('card')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-              <span>Cartão de Crédito<small>Parcelamento seguro</small></span>
-            </button>
-          </div>
-        </div>
         <div class="checkout-btns">
           <button class="checkout" id="checkoutWa" type="button" onclick="finishOrder('whatsapp')">Finalizar pedido pelo WhatsApp</button>
-          <button class="checkout-pix" id="checkoutSite" type="button" onclick="finishOrder('site')">Pagar no Site (Pix / Cartão)</button>
         </div>
-        <div id="pixBox" class="pix-box"></div>
       </form>
     </div>
   </aside>
@@ -417,14 +403,7 @@
       card: '<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
       boleto: '<svg viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2"><path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/></svg>'
     };
-    let selectedPayMethod = "pix";
-    function selectPayMethod(method) {
-      selectedPayMethod = method === "card" ? "card" : "pix";
-      const pEl = document.getElementById("payOptPix");
-      const cEl = document.getElementById("payOptCard");
-      if (pEl) pEl.classList.toggle("active", selectedPayMethod === "pix");
-      if (cEl) cEl.classList.toggle("active", selectedPayMethod === "card");
-    }
+
 
     let mobileProdZoom = false;
     function moveProductZoom(e) {
@@ -626,7 +605,7 @@
       let list = products.filter(p => {
         const matchCat = !selectedCat || p.category_name === selectedCat;
         const matchSub = !selectedSub || p.subcategory === selectedSub;
-        const matchStock = !inStockOnly || Number(p.qty) > 0;
+        const matchStock = !inStockOnly || Number(p.qty) > 0 || !!p.made_to_order;
         const text = `${p.name} ${p.sku || ""} ${p.category_name || ""} ${p.subcategory || ""}`.toLowerCase();
         return matchCat && matchSub && matchStock && (!term || text.includes(term));
       });
@@ -650,14 +629,19 @@
 
       grid.innerHTML = list.map(p => {
         const stock = Number(p.qty) || 0;
+        const isOrder = !!p.made_to_order;
         const inCart = cart.get(p.id) || 0;
-        const atLimit = stock <= 0 || inCart >= stock;
+        const maxQty = isOrder && stock <= 0 ? 99 : stock;
+        const atLimit = !isOrder && (stock <= 0 || inCart >= stock);
         const img = p.image_url || "https://placehold.co/300x225?text=Sem+Foto";
+        const tagClass = stock > 0 ? "" : (isOrder ? "order-stock" : "out-stock");
+        const tagText = stock > 0 ? stock + " disponível(is)" : (isOrder ? "Sob encomenda" : "Esgotado");
+        const btnText = (isOrder && stock <= 0) ? "Encomendar" : (stock <= 0 ? "Esgotado" : atLimit ? "Limite estoque" : "Adicionar");
         return `
           <article class="product">
             <div class="photo" onclick="openProductModal('${p.id}')">
               <img src="${img}" alt="Foto de ${p.name}" loading="lazy" />
-              <span class="stock-tag ${stock <= 0 ? "out-stock" : ""}">${stock > 0 ? stock + " disponível(is)" : "Esgotado"}</span>
+              <span class="stock-tag ${tagClass}">${tagText}</span>
             </div>
             <div class="product-info">
               <span class="category">${p.category_name || "GERAL"}${p.subcategory ? " · " + p.subcategory : ""}</span>
@@ -665,9 +649,9 @@
               ${p.sku ? `<span class="sku">Cód. ${p.sku}</span>` : ""}
               <div class="price">${money(p.sale_price)}</div>
               <div class="buy-row">
-                <label>Qtd.<input class="qty" id="qty-${p.id}" type="number" min="1" max="${Math.max(1, stock)}" value="1" /></label>
+                <label>Qtd.<input class="qty" id="qty-${p.id}" type="number" min="1" max="${Math.max(1, maxQty)}" value="1" /></label>
                 <button class="add" type="button" ${atLimit ? "disabled" : ""} onclick="addItem('${p.id}')">
-                  ${stock <= 0 ? "Esgotado" : atLimit ? "Limite estoque" : "Adicionar"}
+                  ${btnText}
                 </button>
               </div>
             </div>
@@ -678,11 +662,12 @@
 
     function addItem(id) {
       const p = products.find(x => x.id === id);
-      if (!p || Number(p.qty) <= 0) return;
+      if (!p || (!p.made_to_order && Number(p.qty) <= 0)) return;
       const input = document.getElementById(`qty-${id}`);
       const wanted = Math.max(1, Math.floor(Number(input?.value) || 1));
       const cur = cart.get(id) || 0;
-      const next = Math.min(Number(p.qty), cur + wanted);
+      const maxAllowed = p.made_to_order && Number(p.qty) <= 0 ? 99 : Number(p.qty);
+      const next = Math.min(maxAllowed, cur + wanted);
       cart.set(id, next);
       if (input) input.value = 1;
       renderCart();
@@ -709,7 +694,7 @@
               <div class="qty-controls">
                 <button type="button" onclick="adjustCart('${id}', -1)">−</button>
                 <span style="min-width:34px;text-align:center;font-size:11px;">${qty} un.</span>
-                <button type="button" ${qty >= Number(p.qty) ? "disabled" : ""} onclick="adjustCart('${id}', 1)">+</button>
+                <button type="button" ${(!p.made_to_order && qty >= Number(p.qty)) ? "disabled" : ""} onclick="adjustCart('${id}', 1)">+</button>
                 <button type="button" class="remove" onclick="removeCart('${id}')">Remover</button>
               </div>
             </div>
@@ -722,7 +707,6 @@
       window._cartSubtotal = sum;
       updateCartTotals();
       document.getElementById("checkoutWa").disabled = !count;
-      document.getElementById("checkoutSite").disabled = !count;
     }
 
     let selectedShipping = null;
@@ -852,7 +836,7 @@
       const p = products.find(x => x.id === id);
       const next = (cart.get(id) || 0) + delta;
       if (next <= 0) cart.delete(id);
-      else if (p && next <= Number(p.qty)) cart.set(id, next);
+      else if (p && (p.made_to_order || next <= Number(p.qty))) cart.set(id, next);
       renderCart();
       renderProducts();
     }
@@ -892,14 +876,15 @@
       document.getElementById("mCat").textContent = `${p.category_name || "GERAL"}${p.subcategory ? " · " + p.subcategory : ""}${p.sku ? " · Cód. " + p.sku : ""}`;
       document.getElementById("mTitle").textContent = p.name;
       document.getElementById("mPrice").textContent = money(p.sale_price);
-      document.getElementById("mStock").textContent = stock > 0 ? `${stock} disponível(is) em estoque` : "Produto esgotado";
+      const isOrder = !!p.made_to_order;
+      document.getElementById("mStock").textContent = stock > 0 ? `${stock} disponível(is) em estoque${isOrder ? " · Também sob encomenda" : ""}` : (isOrder ? "Disponível sob encomenda" : "Produto esgotado");
       const notes = document.getElementById("mNotes");
       if (p.notes && p.notes.trim()) { notes.textContent = p.notes; notes.style.display = "block"; }
       else { notes.style.display = "none"; }
 
       const addBtn = document.getElementById("mAddBtn");
-      addBtn.disabled = stock <= 0;
-      addBtn.textContent = stock <= 0 ? "Esgotado" : "Adicionar à sacola";
+      addBtn.disabled = !isOrder && stock <= 0;
+      addBtn.textContent = (isOrder && stock <= 0) ? "Encomendar" : (stock <= 0 ? "Esgotado" : "Adicionar à sacola");
       addBtn.onclick = () => { closeProductModal(); addItem(p.id); };
 
       const waBtn = document.getElementById("mWaBtn");
@@ -951,72 +936,50 @@
       const shipLabel = selectedShipping ? `${selectedShipping.company} - ${selectedShipping.name} (${selectedShipping.delivery_days}d)` : "A combinar";
       const grandTotal = sum + shipCost;
 
-      const payLabel = selectedPayMethod === "card" ? "Cartão de Crédito" : "Pix";
-      if (channel === "whatsapp") {
-        const orderPayload = {
-          store_id: store.id,
-          order_code: orderCode,
-          customer_name: customer.name,
-          customer_cpf: customer.cpf,
-          customer_email: customer.email,
-          customer_whatsapp: customer.whatsapp,
-          customer_zip: customer.zip,
-          customer_address: customer.address,
-          checkout_channel: "whatsapp",
-          payment_method: selectedPayMethod,
-          payment_status: "pending",
-          subtotal: sum,
-          shipping_cost: shipCost,
-          shipping_service: shipLabel,
-          total: grandTotal,
-          items: itemsArr
-        };
-        const ins = await sb.from("orders").insert(orderPayload);
-        if (ins.error) {
-          delete orderPayload.payment_method;
-          delete orderPayload.customer_cpf;
-          delete orderPayload.customer_email;
-          await sb.from("orders").insert(orderPayload);
-        }
-        const lines = [
-          `Olá! Pedido *#${orderCode}* na *${store.name}*:`,
-          "",
-          ...itemsArr.map(i => `• ${i.qty}x ${i.name} — ${money(i.qty * i.unit_price)}`),
-          "",
-          `Subtotal: ${money(sum)}`,
-          `Frete (${shipLabel}): ${shipCost ? money(shipCost) : "A combinar"}`,
-          `Total: ${money(grandTotal)}`,
-          `Pagamento: ${payLabel}`,
-          `Cliente: ${customer.name}`,
-          `CPF: ${customer.cpf}`,
-          `E-mail: ${customer.email}`,
-          `WhatsApp: ${customer.whatsapp}`,
-          `CEP: ${customer.zip}`,
-          `Endereço: ${customer.address}`,
-          document.getElementById("quoteNote").value.trim() ? `Obs.: ${document.getElementById("quoteNote").value.trim()}` : ""
-        ].filter(Boolean);
-        openStoreWhatsApp(lines.join("\n"));
-        return;
+      const waBtn = document.getElementById("checkoutWa");
+      if (waBtn) { waBtn.disabled = true; waBtn.textContent = "Registrando pedido..."; }
+      const orderPayload = {
+        store_id: store.id,
+        order_code: orderCode,
+        customer_name: customer.name,
+        customer_cpf: customer.cpf,
+        customer_email: customer.email,
+        customer_whatsapp: customer.whatsapp,
+        customer_zip: customer.zip,
+        customer_address: customer.address,
+        checkout_channel: "whatsapp",
+        payment_status: "pending",
+        subtotal: sum,
+        shipping_cost: shipCost,
+        shipping_service: shipLabel,
+        total: grandTotal,
+        items: itemsArr
+      };
+      let ins = await sb.from("orders").insert(orderPayload);
+      if (ins.error) {
+        delete orderPayload.customer_cpf;
+        delete orderPayload.customer_email;
+        ins = await sb.from("orders").insert(orderPayload);
+        if (ins.error) console.error("Erro ao salvar pedido:", ins.error);
       }
-
-      try {
-        const res = await fetch(`${supabaseUrl}/functions/v1/checkout-pix`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "apikey": supabaseAnonKey },
-          body: JSON.stringify({ store_slug: store.slug, customer, items: itemsArr, shipping: selectedShipping, channel: "site", payment_method: selectedPayMethod })
-        });
-        const data = await res.json();
-        if (!res.ok) return alert(data.error || "Erro ao gerar Pix.");
-        const box = document.getElementById("pixBox");
-        if (data.payment?.qr_code) {
-          box.innerHTML = `<strong>Pix Copia e Cola (Pedido #${data.order.order_code}):</strong><br><br><code>${data.payment.qr_code}</code>`;
-          box.classList.add("show");
-        } else {
-          alert(`Pedido #${data.order.order_code} salvo! Ative a Edge Function checkout-pix com o token do Mercado Pago para gerar o QR Code.`);
-        }
-      } catch {
-        alert("Pagamento direto no site ainda não foi ativado no servidor. Use o botão Finalizar pedido pelo WhatsApp.");
-      }
+      if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Finalizar pedido pelo WhatsApp"; }
+      const lines = [
+        `Olá! Pedido *#${orderCode}* na *${store.name}*:`,
+        "",
+        ...itemsArr.map(i => `• ${i.qty}x ${i.name} — ${money(i.qty * i.unit_price)}`),
+        "",
+        `Subtotal: ${money(sum)}`,
+        `Frete (${shipLabel}): ${shipCost ? money(shipCost) : "A combinar"}`,
+        `Total: ${money(grandTotal)}`,
+        `Cliente: ${customer.name}`,
+        `CPF: ${customer.cpf}`,
+        `E-mail: ${customer.email}`,
+        `WhatsApp: ${customer.whatsapp}`,
+        `CEP: ${customer.zip}`,
+        `Endereço: ${customer.address}`,
+        document.getElementById("quoteNote").value.trim() ? `Obs.: ${document.getElementById("quoteNote").value.trim()}` : ""
+      ].filter(Boolean);
+      openStoreWhatsApp(lines.join("\n"));
     }
 
     document.getElementById("searchProducts").addEventListener("input", renderProducts);
