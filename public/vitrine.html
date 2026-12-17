@@ -223,6 +223,13 @@
     .footer-contact-item { display: flex; align-items: center; gap: 7px; }
     .footer-contact-item svg { width: 14px; height: 14px; flex: none; color: #c4b5fd; }
 
+  
+    .modal-img { position: relative; }
+    .modal-nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--primary-dark); font-size: 22px; font-weight: 800; line-height: 1; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(27,22,38,.18); z-index: 4; transition: transform .12s, background .12s; }
+    .modal-nav-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.07); }
+    .modal-nav-arrow.prev { left: 10px; }
+    .modal-nav-arrow.next { right: 10px; }
+    .modal-img-counter { position: absolute; right: 10px; bottom: 10px; background: rgba(27,22,38,.72); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: none; z-index: 4; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -286,7 +293,7 @@
   <div class="modal-back" id="productModalBack" onclick="if(event.target===this)closeProductModal()">
     <div class="modal">
       <div class="modal-img-col">
-        <div class="modal-img" id="mZoomBox" onmousemove="moveProductZoom(event)" onmouseleave="resetProductZoom()" onclick="toggleProductZoom()"><img id="mImg" src="" alt="" /><span class="zoom-tip" id="mZoomTip">Passe o mouse ou toque para zoom</span></div>
+        <div class="modal-img" id="mZoomBox" onmousemove="moveProductZoom(event)" onmouseleave="resetProductZoom()" onclick="toggleProductZoom()"><button type="button" class="modal-nav-arrow prev" id="mPrevBtn" aria-label="Foto anterior" onclick="event.stopPropagation();stepModalPhoto(-1)">‹</button><img id="mImg" src="" alt="" /><button type="button" class="modal-nav-arrow next" id="mNextBtn" aria-label="Próxima foto" onclick="event.stopPropagation();stepModalPhoto(1)">›</button><span class="modal-img-counter" id="mImgCounter"></span><span class="zoom-tip" id="mZoomTip">Passe o mouse ou toque para zoom</span></div>
         <div class="modal-thumbs" id="mThumbs" style="display:none;"></div>
       </div>
       <div class="modal-info">
@@ -859,11 +866,35 @@
       document.body.style.overflow = open ? "hidden" : "";
     }
 
-    function selectModalPhoto(btn, url) {
+    let modalGallery = [];
+    let modalGalleryIdx = 0;
+
+    function showModalPhotoAt(idx) {
+      if (!modalGallery.length) return;
+      modalGalleryIdx = (idx + modalGallery.length) % modalGallery.length;
       mobileProdZoom = false; resetProductZoom();
-      document.getElementById("mImg").src = url;
-      document.querySelectorAll("#mThumbs .modal-thumb").forEach(el => el.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      document.getElementById("mImg").src = modalGallery[modalGalleryIdx];
+      document.querySelectorAll("#mThumbs .modal-thumb").forEach((el, i) => el.classList.toggle("active", i === modalGalleryIdx));
+      const cnt = document.getElementById("mImgCounter");
+      if (cnt) {
+        if (modalGallery.length > 1) { cnt.style.display = "inline-block"; cnt.textContent = `${modalGalleryIdx + 1} / ${modalGallery.length}`; }
+        else { cnt.style.display = "none"; }
+      }
+    }
+
+    function stepModalPhoto(delta) {
+      showModalPhotoAt(modalGalleryIdx + delta);
+    }
+
+    function selectModalPhoto(btn, url) {
+      const i = modalGallery.indexOf(url);
+      if (i >= 0) showModalPhotoAt(i);
+      else {
+        mobileProdZoom = false; resetProductZoom();
+        document.getElementById("mImg").src = url;
+        document.querySelectorAll("#mThumbs .modal-thumb").forEach(el => el.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+      }
     }
 
     function openProductModal(id) {
@@ -871,18 +902,24 @@
       if (!p) return;
       const stock = Number(p.qty) || 0;
       const gallery = [p.image_url, ...(Array.isArray(p.gallery_urls) ? p.gallery_urls : [])].filter((u, idx, arr) => u && arr.indexOf(u) === idx);
-      const mainImg = gallery[0] || "https://placehold.co/360x320?text=Sem+Foto";
-      document.getElementById("mImg").src = mainImg;
+      modalGallery = gallery.length ? gallery : ["https://placehold.co/360x320?text=Sem+Foto"];
+      modalGalleryIdx = 0;
+      const prevBtn = document.getElementById("mPrevBtn");
+      const nextBtn = document.getElementById("mNextBtn");
+      const showNav = gallery.length > 1;
+      if (prevBtn) prevBtn.style.display = showNav ? "flex" : "none";
+      if (nextBtn) nextBtn.style.display = showNav ? "flex" : "none";
       const thumbsEl = document.getElementById("mThumbs");
       if (thumbsEl) {
-        if (gallery.length > 1) {
+        if (showNav) {
           thumbsEl.style.display = "flex";
-          thumbsEl.innerHTML = gallery.map((u, idx) => `<button type="button" class="modal-thumb ${idx === 0 ? "active" : ""}" onclick="selectModalPhoto(this, '${u.replace(/'/g, "\\'")}')"><img src="${u}" alt="Foto ${idx + 1} de ${p.name.replace(/"/g, "&quot;")}" /></button>`).join("");
+          thumbsEl.innerHTML = gallery.map((u, idx) => `<button type="button" class="modal-thumb ${idx === 0 ? "active" : ""}" onclick="showModalPhotoAt(${idx})"><img src="${u}" alt="Foto ${idx + 1} de ${p.name.replace(/"/g, "&quot;")}" /></button>`).join("");
         } else {
           thumbsEl.style.display = "none";
           thumbsEl.innerHTML = "";
         }
       }
+      showModalPhotoAt(0);
       document.getElementById("mCat").textContent = `${p.category_name || "GERAL"}${p.subcategory ? " · " + p.subcategory : ""}${p.sku ? " · Cód. " + p.sku : ""}`;
       document.getElementById("mTitle").textContent = p.name;
       document.getElementById("mPrice").textContent = money(p.sale_price);
@@ -999,7 +1036,7 @@
     document.getElementById("openCart").onclick = () => setCartOpen(true);
     document.getElementById("closeCart").onclick = () => setCartOpen(false);
     document.getElementById("cartBackdrop").onclick = () => setCartOpen(false);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { setCartOpen(false); closeProductModal(); } });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { setCartOpen(false); closeProductModal(); } else if (document.getElementById("productModalBack")?.classList.contains("open") && modalGallery.length > 1) { if (e.key === "ArrowLeft") stepModalPhoto(-1); else if (e.key === "ArrowRight") stepModalPhoto(1); } });
 
     renderShippingList();
     init();
