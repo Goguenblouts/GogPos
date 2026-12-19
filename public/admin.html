@@ -108,6 +108,75 @@
 .gp-pitem-inputs input{padding:5px 7px;font-size:12px;border:1px solid #d7d2e8;border-radius:6px;background:#fff}
 .gp-ptotal-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:#ede9fe;color:#4c1d95;font-size:13px;font-weight:700;margin-top:10px}
 .gp-ptotal-bar strong{font:800 18px Manrope,sans-serif;color:#3b0764}
+
+/* ===== Topbar Account Menu ===== */
+.gp-acct-wrap{position:relative}
+.gp-acct-btn{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 5px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(32,34,52,.04);transition:.15s}
+.gp-acct-btn:hover{border-color:#c4b5fd;background:#faf8ff}
+.gp-acct-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.gp-acct-name{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp-acct-caret{color:var(--muted);font-size:11px;transition:.15s}
+.gp-acct-wrap.open .gp-acct-caret{transform:rotate(180deg)}
+.gp-acct-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);width:260px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(20,16,38,.14);padding:8px;z-index:1200}
+.gp-acct-wrap.open .gp-acct-menu{display:block}
+.gp-acct-head{padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.gp-acct-head b{display:block;font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-acct-head span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-acct-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:transparent;border-radius:9px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;transition:.12s}
+.gp-acct-item:hover{background:#f5f2ff;color:var(--purple)}
+.gp-acct-item .ico{width:20px;text-align:center;font-size:14px}
+.gp-acct-sep{height:1px;background:var(--line);margin:6px 0}
+.gp-acct-item.danger{color:#dc2626}
+.gp-acct-item.danger:hover{background:#fef2f2;color:#b91c1c}
+
+/* ===== Redesigned Formar Preço ===== */
+.pr-top-grid{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:14px;align-items:start}
+.pr-controls-row{display:grid;grid-template-columns:1fr 220px;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);align-items:end}
+.pr-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.pr-pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fafaff;color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;transition:.12s;font-family:inherit}
+.pr-pill:hover{border-color:#c4b5fd;background:#f5f2ff}
+.pr-pill.active{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 12px rgba(147,51,234,.22)}
+.pr-preset-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pr-preset{padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:700;color:#5b21b6;cursor:pointer;font-family:inherit}
+.pr-preset:hover{background:#f3e8ff;border-color:#c4b5fd}
+.pr-results-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-bottom:16px}
+.pr-hero{background:linear-gradient(135deg,#faf5ff,#f3e8ff);border:1px solid #e9d5ff;border-radius:14px;padding:18px;margin-bottom:12px}
+.pr-hero-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b21a8}
+.pr-hero-price{font:800 34px/1.15 Manrope,sans-serif;color:#581c87;margin:6px 0 10px}
+.pr-kpi-row{display:flex;gap:8px;flex-wrap:wrap}
+.pr-kpi{background:#fff;border:1px solid #e9d5ff;border-radius:10px;padding:7px 11px;font-size:11.5px;color:#4c1d95}
+.pr-kpi b{font-size:13px;color:#111827;display:block}
+.pr-kpi.green{background:#ecfdf5;border-color:#bbf7d0}
+.pr-kpi.green b{color:#15803d}
+.pr-all-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:12px}
+.pr-ch-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafaff;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:4px}
+.pr-ch-card:hover{border-color:#c4b5fd;background:#f5f2ff;transform:translateY(-1px)}
+.pr-ch-card.active{border-color:var(--purple);background:#f3e8ff;box-shadow:0 0 0 2px rgba(147,51,234,.15)}
+.pr-ch-card span{font-size:11.5px;font-weight:700;color:#4b5563}
+.pr-ch-card b{font:800 18px Manrope,sans-serif;color:var(--ink)}
+.pr-ch-card small{font-size:10.5px;color:var(--muted)}
+.pr-ch-card small.saved{color:#15803d;font-weight:700}
+
+/* ===== Polished Minha Vitrine ===== */
+.vt-url-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#faf5ff,#ffffff);border:1px solid #e9d5ff;border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.vt-url-info{min-width:0;flex:1}
+.vt-url-info span{display:block;font-size:11px;font-weight:700;color:#6b21a8;text-transform:uppercase;letter-spacing:.04em}
+.vt-url-info strong{display:block;font-size:13px;color:var(--ink);margin-top:2px;word-break:break-all}
+.vt-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.95fr);gap:16px;align-items:start}
+.vt-banner-slot{border:1px solid var(--line);background:#fafaff;border-radius:12px;padding:12px;margin-top:10px}
+.vt-banner-slot-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.vt-banner-slot-head b{font-size:12.5px;color:var(--ink)}
+.vt-pay-pills{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.vt-pay-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fafaff;font-size:12.5px;font-weight:600;cursor:pointer;transition:.12s}
+.vt-pay-pill:hover{border-color:#c4b5fd;background:#f5f2ff}
+.vt-pay-pill input{width:auto;margin:0}
+.vt-save-bar{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(20,16,38,.05)}
+
+@media(max-width:960px){
+  .pr-top-grid,.pr-controls-row,.pr-results-grid,.vt-grid{grid-template-columns:1fr}
+  .gp-acct-name{max-width:95px}
+}
+
 </style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -218,7 +287,7 @@
   <button data-page="vitrine" title="Personalizar vitrine, rodapé e banners"><span class="ico">🛍</span><span class="label">Minha Vitrine</span></button>
   <button data-page="settings" title="Configurações"><span class="ico">⚙</span><span class="label">Configurações</span></button>
   <button data-page="manuals" title="Manuais e passo a passo"><span class="ico">📘</span><span class="label">Manuais</span></button>
-</nav><input hidden type="file" id="restoreFile" accept=".json"><div class="sidefoot"><span id="sideStoreName">GogPos ERP</span><br><b style="color:#c084fc">Sincronizado na nuvem</b><button type="button" onclick="gogposLogout()" style="margin-top:10px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid #3b2667;background:#1c1333;color:#e9d5ff;font-weight:700;cursor:pointer;">⎋ Sair da conta</button></div></aside><main class="main"><div class="top"><div class="crumb"><span id="crumbStore">GogPos</span> <span style="color:#c3c4cf"> / </span> <span id="crumb">Visão geral</span></div><div class="topright"><span class="today" id="today"></span><span id="erpStoreSub" style="background:#f3e8ff;color:#6b21a8;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;">Minha Loja</span><div class="avatar" id="cloudAvatar" title="Conta logada">G</div><button class="btn" type="button" onclick="gogposLogout()" style="padding:7px 12px;font-size:12px">Sair</button></div></div>
+</nav><input hidden type="file" id="restoreFile" accept=".json"><div class="sidefoot"><span id="sideStoreName">GogPos ERP</span><br><b style="color:#c084fc">Sincronizado na nuvem</b></div></aside><main class="main"><div class="top"><div class="crumb"><span id="crumbStore">GogPos</span> <span style="color:#c3c4cf"> / </span> <span id="crumb">Visão geral</span></div><div class="topright"><span class="today" id="today"></span><div class="gp-acct-wrap" id="gpAcctWrap"><button type="button" class="gp-acct-btn" id="gpAcctBtn" onclick="toggleAccountMenu(event)"><span class="gp-acct-avatar" id="cloudAvatar">G</span><span class="gp-acct-name" id="erpStoreSub">Minha Loja</span><span class="gp-acct-caret">▾</span></button><div class="gp-acct-menu" id="gpAcctMenu"><div class="gp-acct-head"><b id="gpMenuStore">Minha Loja</b><span id="gpMenuEmail">Conta conectada</span></div><button type="button" class="gp-acct-item" onclick="closeAccountMenu();openAccountModal()"><span class="ico">👤</span>Minha conta &amp; Senha</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();navigate('vitrine')"><span class="ico">🛍</span>Minha Vitrine</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();navigate('settings')"><span class="ico">⚙</span>Configurações da loja</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();openMyVitrine()"><span class="ico">↗</span>Abrir vitrine online</button><div class="gp-acct-sep"></div><button type="button" class="gp-acct-item danger" onclick="closeAccountMenu();gogposLogout()"><span class="ico">⎋</span>Sair da conta</button></div></div></div></div>
 <section class="view active" id="view-dashboard"><div class="pagehead"><div><h1>Visão geral</h1><p>Um panorama rápido da sua operação.</p></div><div class="actions"><button class="btn" onclick="openModal('movement')">⇄ &nbsp;Registrar saída</button><button class="btn primary" onclick="openModal('purchase')">＋ &nbsp;Nova compra</button></div></div><div class="stats" id="stats"></div><div class="dashgrid"><div class="card"><div class="cardhead"><div><h3>Movimentação do estoque</h3><span>Entradas e saídas nos últimos 7 dias</span></div><span id="chartTotal"></span></div><div class="chart"><svg viewBox="0 0 620 170" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7566e9" stop-opacity=".22"/><stop offset="1" stop-color="#7566e9" stop-opacity="0"/></linearGradient></defs><g id="chartGrid"></g><path id="chartArea" class="area" d=""/><path id="chartLine" class="linechart" d=""/><g id="chartLabels"></g></svg></div><div class="legend"><span><i class="dot"></i>Itens movimentados</span></div></div><div class="card"><div class="cardhead"><div><h3>Estoque por categoria</h3><span>Distribuição dos itens cadastrados</span></div></div><div class="donutrow"><div class="donut" id="donut"><div class="donutlabel"><span id="donutTotal">0</span><small>unidades</small></div></div><div class="legendlist" id="categoryLegend"></div></div></div></div><div class="card tablecard"><div class="cardhead"><div><h3>Estoque para acompanhar</h3><span>Itens com baixo estoque ou sem unidades</span></div><span class="textpurple" onclick="navigate('products')">Ver produtos →</span></div><div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Situação</th><th>Preço de venda</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div></section>
 <section class="view" id="view-products">
   <div class="subtabs">
@@ -308,68 +377,200 @@
 </section>
 
 
-<section class="view" id="view-pricing"><div class="pagehead"><div><h1>Formar preço</h1><p>Calcule um preço de venda com custo, embalagem, taxas, frete e margem desejada.</p></div></div><div class="notice">As tarifas variam por categoria, plano, logística e campanha. Confira as taxas na sua conta e mantenha os perfis atualizados em Configurações. O cálculo é uma estimativa.</div><div class="card" style="padding:18px;margin-bottom:16px"><div class="formgrid"><div class="field"><label>Buscar por SKU exato</label><input id="priceSkuInput" placeholder="Digite o SKU (ex: TCG-003)" oninput="lookupPriceBySku(this.value)" autocomplete="off"><small id="priceSkuHint" style="color:var(--muted)">Ao digitar o SKU correto, o produto carrega automaticamente.</small></div><div class="field"><label>Selecionar produto (SKU · Descrição)</label><div class="gp-picker" id="gpPricePicker"><input type="hidden" id="priceProduct"><button type="button" class="gp-picker-btn" id="gpPricePickerBtn" onclick="togglePricePicker()"><span style="color:var(--muted)">Selecione um produto...</span></button><div class="gp-picker-list" id="gpPricePickerList"><input id="priceProductSearch" placeholder="Filtrar por SKU ou descrição..." oninput="filterPriceProducts()" autocomplete="off" style="margin-bottom:6px;padding:7px 9px;font-size:12px" onclick="event.stopPropagation()"><div id="gpPricePickerItems"></div></div></div><div id="priceProductPreview" style="display:none;align-items:center;gap:12px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fafaff;min-height:82px" aria-live="polite"></div></div><div class="field"><label>Canal de venda</label><select id="priceChannel" onchange="runPriceCalc()"></select></div><div class="field"><label>Impostos estimados (%)</label><input id="priceTax" type="number" min="0" max="99" step="0.1" value="0" oninput="runPriceCalc()"></div><div class="field"><label>Margem sobre o custo (%)</label><input id="priceMargin" type="number" min="0" step="0.1" value="25" oninput="runPriceCalc()"><small style="color:var(--muted)">A margem é calculada sobre o custo total (item + frete + embalagem).</small></div></div></div><div class="twostat"><div class="card quick"><h3>Custos considerados por unidade</h3><p>Os custos vêm do cadastro do produto e do perfil de canal.</p><div id="priceCostBreakdown"></div></div><div class="card quick"><h3>Resultado estimado</h3><div id="priceResult"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" onclick="saveSuggestedPrice()">Salvar preço neste canal</button><button class="btn" onclick="saveSuggestedPriceDirect()">Salvar também como Preço Direto</button></div></div></div></section>
-<section class="view" id="view-vitrine">
-  <div class="pagehead"><div><h1>Minha Vitrine</h1><p>Personalize a aparência, o link, o rodapé e os banners da sua loja online.</p></div><div class="actions"><button class="btn" type="button" onclick="openMyVitrine()">Abrir vitrine ↗</button></div></div>
-  <div class="card quick" style="margin-bottom:16px">
-  <h3>Minha Vitrine Online (GogPos)</h3>
-  <div class="formgrid" style="margin-top:10px">
-    <div class="field"><label>Nome da loja</label><input id="cfgStoreName" placeholder="Ex: Minha Loja"></div>
-    <div class="field"><label>Link curto (slug)</label><input id="cfgStoreSlug" placeholder="Ex: minha-loja"></div>
-    <div class="field"><label>WhatsApp da vitrine</label><input id="cfgStoreWa" placeholder="5511999999999"></div>
-    <div class="field"><label>CEP de origem</label><input id="cfgStoreZip" placeholder="00000000"></div>
-    <div class="field"><label>Cor principal da vitrine</label><input id="cfgStoreColor" type="color" value="#7c3aed" style="height:40px;padding:4px"></div>
-    <div class="field"><label>Logo da loja (PNG/JPG)</label><input id="cfgStoreLogo" type="file" accept="image/*"></div>
+<section class="view" id="view-pricing">
+  <div class="pagehead">
+    <div>
+      <h1>Formar preço</h1>
+      <p>Escolha o produto, clique no canal e veja na hora quanto cobrar e quanto sobra de lucro.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" onclick="navigate('settings')">⚙ Ajustar taxas</button>
+    </div>
   </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
-    <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar personalização da vitrine</button>
-    <button class="btn" type="button" onclick="copyVitrineLink()">Copiar link da vitrine</button>
-    <span id="cfgStoreUrlPreview" style="font-size:12px;color:#6b6878"></span>
-  </div>
-</div>
 
-<div class="card quick" style="margin-bottom:16px">
-  <h3>Rodapé &amp; Confiança da Vitrine</h3>
-  <p>Preencha apenas o que deseja exibir no rodapé da sua loja. Alterações de <b>CNPJ</b>, <b>Razão Social</b> ou <b>Slug</b> pedem confirmação de segurança.</p>
-  <div class="formgrid" style="margin-top:10px">
-    <div class="field"><label>CNPJ</label><input id="cfgCnpj" placeholder="00.000.000/0001-00"></div>
-    <div class="field"><label>Razão Social / Nome oficial</label><input id="cfgLegalName" placeholder="Ex: Minha Loja LTDA"></div>
-    <div class="field"><label>E-mail de atendimento</label><input id="cfgContactEmail" placeholder="contato@sualoja.com.br"></div>
-    <div class="field"><label>Horário de atendimento</label><input id="cfgHours" placeholder="Seg a Sex, 09h às 18h"></div>
-    <div class="field"><label>Cidade / UF</label><input id="cfgCityUf" placeholder="Ex: São Paulo / SP"></div>
-    <div class="field"><label>Instagram (@ ou link)</label><input id="cfgInstagram" placeholder="@sualoja"></div>
-    <div class="field"><label>Outra rede social (TikTok / YouTube)</label><input id="cfgSocialExtra" placeholder="https://..."></div>
-    <div class="field"><label>Descrição curta no rodapé</label><input id="cfgFooterDesc" placeholder="Produtos selecionados com envio para todo o Brasil."></div>
-    <div class="field full">
-      <label>Formas de pagamento exibidas no rodapé</label>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px;">
-        <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cfgPayPix" checked style="width:auto"> Pix</label>
-        <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cfgPayCard" checked style="width:auto"> Cartão de Crédito</label>
-        <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cfgPayBoleto" style="width:auto"> Boleto</label>
+  <div class="card" style="padding:18px;margin-bottom:16px">
+    <div class="pr-top-grid">
+      <div class="field">
+        <label>Buscar por SKU exato</label>
+        <input id="priceSkuInput" placeholder="Ex: TCG-003" oninput="lookupPriceBySku(this.value)" autocomplete="off">
+        <small id="priceSkuHint" style="color:var(--muted)">Digitou o SKU, já carrega o item.</small>
+      </div>
+      <div class="field">
+        <label>Ou selecione o produto</label>
+        <div class="gp-picker" id="gpPricePicker">
+          <input type="hidden" id="priceProduct">
+          <button type="button" class="gp-picker-btn" id="gpPricePickerBtn" onclick="togglePricePicker()"><span style="color:var(--muted)">Selecione um produto...</span></button>
+          <div class="gp-picker-list" id="gpPricePickerList">
+            <input id="priceProductSearch" placeholder="Filtrar por SKU ou descrição..." oninput="filterPriceProducts()" autocomplete="off" style="margin-bottom:6px;padding:7px 9px;font-size:12px" onclick="event.stopPropagation()">
+            <div id="gpPricePickerItems"></div>
+          </div>
+        </div>
+        <div id="priceProductPreview" style="display:none;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fafaff;min-height:74px" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <label style="display:block;font-size:12px;font-weight:700;color:var(--ink)">Canal de venda</label>
+      <select id="priceChannel" onchange="runPriceCalc()" style="display:none"></select>
+      <div class="pr-pills" id="priceChannelPills"></div>
+    </div>
+
+    <div class="pr-controls-row">
+      <div class="field">
+        <label>Margem de lucro desejada sobre o custo (%)</label>
+        <input id="priceMargin" type="number" min="0" step="0.1" value="25" oninput="runPriceCalc()" style="max-width:200px">
+        <div class="pr-preset-row">
+          <button type="button" class="pr-preset" onclick="setPriceMargin(20)">20%</button>
+          <button type="button" class="pr-preset" onclick="setPriceMargin(35)">35%</button>
+          <button type="button" class="pr-preset" onclick="setPriceMargin(50)">50%</button>
+          <button type="button" class="pr-preset" onclick="setPriceMargin(75)">75%</button>
+          <button type="button" class="pr-preset" onclick="setPriceMargin(100)">100%</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Imposto sobre a venda (%)</label>
+        <input id="priceTax" type="number" min="0" max="99" step="0.1" value="0" oninput="runPriceCalc()">
+        <small style="color:var(--muted)">Opcional (deixe 0 se não houver).</small>
       </div>
     </div>
   </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
-    <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar personalização e rodapé</button>
-  </div>
-</div>
 
-<div class="card quick" style="margin-bottom:16px">
-  <h3>Banners da Vitrine (Topo e Laterais)</h3>
-  <p>Envie imagens promocionais para destacar lançamentos, cupons ou frete grátis na sua loja.</p>
-  <div class="formgrid" style="margin-top:10px">
-    <div class="field"><label>Banner Principal (Topo — ex: 1400×320)</label><input id="cfgTopBannerFile" type="file" accept="image/*"><small id="cfgTopBannerStatus" style="color:var(--muted)"></small></div>
-    <div class="field"><label>Link do Banner Principal (opcional)</label><div style="display:flex;gap:6px"><input id="cfgTopBannerLink" placeholder="https://... ou #produtos"><button type="button" class="btn" onclick="clearBanner('top')">Limpar</button></div></div>
-    <div class="field"><label>Banner Lateral 1 (ex: 320×420)</label><input id="cfgSideBanner1File" type="file" accept="image/*"><small id="cfgSideBanner1Status" style="color:var(--muted)"></small></div>
-    <div class="field"><label>Link do Banner Lateral 1 (opcional)</label><div style="display:flex;gap:6px"><input id="cfgSideBanner1Link" placeholder="https://..."><button type="button" class="btn" onclick="clearBanner('side1')">Limpar</button></div></div>
-    <div class="field"><label>Banner Lateral 2 (ex: 320×420)</label><input id="cfgSideBanner2File" type="file" accept="image/*"><small id="cfgSideBanner2Status" style="color:var(--muted)"></small></div>
-    <div class="field"><label>Link do Banner Lateral 2 (opcional)</label><div style="display:flex;gap:6px"><input id="cfgSideBanner2Link" placeholder="https://..."><button type="button" class="btn" onclick="clearBanner('side2')">Limpar</button></div></div>
+  <div class="pr-results-grid">
+    <div class="card quick">
+      <h3>Composição do custo</h3>
+      <p style="margin-bottom:10px">O que entra no cálculo por unidade.</p>
+      <div id="priceCostBreakdown"></div>
+    </div>
+    <div class="card quick">
+      <h3>Preço recomendado</h3>
+      <div id="priceResult" style="margin-top:8px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn primary" type="button" onclick="saveSuggestedPrice()">Salvar preço neste canal</button>
+        <button class="btn" type="button" onclick="saveSuggestedPriceDirect()">Salvar também como Preço Direto</button>
+      </div>
+    </div>
   </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-    <button class="btn primary" type="button" onclick="saveVitrineBranding()">Salvar banners na vitrine</button>
-  </div>
-</div>
 
+  <div class="card quick">
+    <h3>Todos os canais deste produto</h3>
+    <p>Compare de relance quanto cobrar em cada lugar — clique em um card para editar.</p>
+    <div class="pr-all-grid" id="priceAllChannelsGrid"></div>
+  </div>
+</section>
+<section class="view" id="view-vitrine">
+  <div class="pagehead">
+    <div>
+      <h1>Minha Vitrine</h1>
+      <p>Personalize visual, link, rodapé e banners da sua loja online.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" onclick="copyVitrineLink()">Copiar link</button>
+      <button class="btn primary" type="button" onclick="openMyVitrine()">Abrir vitrine ↗</button>
+    </div>
+  </div>
+
+  <div class="vt-url-bar">
+    <div class="vt-url-info">
+      <span>Endereço da sua vitrine online</span>
+      <strong id="cfgStoreUrlPreview">Carregando link...</strong>
+    </div>
+    <button class="btn primary" type="button" onclick="saveVitrineBranding()">💾 Salvar tudo</button>
+  </div>
+
+  <div class="vt-grid">
+    <div>
+      <div class="card quick" style="margin-bottom:16px">
+        <h3>Identidade da loja</h3>
+        <p>Nome, link curto, contato e visual principal da vitrine.</p>
+        <div class="formgrid" style="margin-top:12px">
+          <div class="field"><label>Nome da loja</label><input id="cfgStoreName" placeholder="Ex: Minha Loja"></div>
+          <div class="field"><label>Link curto (slug)</label><input id="cfgStoreSlug" placeholder="Ex: minha-loja"></div>
+          <div class="field"><label>WhatsApp da vitrine</label><input id="cfgStoreWa" placeholder="5511999999999"></div>
+          <div class="field"><label>CEP de origem (frete)</label><input id="cfgStoreZip" placeholder="00000000"></div>
+          <div class="field"><label>Cor principal</label><input id="cfgStoreColor" type="color" value="#7c3aed" style="height:40px;padding:4px;cursor:pointer"></div>
+          <div class="field"><label>Logo da loja (PNG/JPG)</label><input id="cfgStoreLogo" type="file" accept="image/*"></div>
+        </div>
+      </div>
+
+      <div class="card quick">
+        <h3>Rodapé &amp; Confiança</h3>
+        <p>Preencha só o que quiser exibir no rodapé. Alterar <b>CNPJ</b>, <b>Razão Social</b> ou <b>Slug</b> pede confirmação de segurança.</p>
+        <div class="formgrid" style="margin-top:12px">
+          <div class="field"><label>CNPJ</label><input id="cfgCnpj" placeholder="00.000.000/0001-00"></div>
+          <div class="field"><label>Razão Social / Nome oficial</label><input id="cfgLegalName" placeholder="Ex: Minha Loja LTDA"></div>
+          <div class="field"><label>E-mail de atendimento</label><input id="cfgContactEmail" placeholder="contato@sualoja.com.br"></div>
+          <div class="field"><label>Horário de atendimento</label><input id="cfgHours" placeholder="Seg a Sex, 09h às 18h"></div>
+          <div class="field"><label>Cidade / UF</label><input id="cfgCityUf" placeholder="Ex: Goiânia / GO"></div>
+          <div class="field"><label>Instagram (@ ou link)</label><input id="cfgInstagram" placeholder="@sualoja"></div>
+          <div class="field full"><label>Outra rede social (TikTok / YouTube)</label><input id="cfgSocialExtra" placeholder="https://..."></div>
+          <div class="field full"><label>Descrição curta no rodapé</label><input id="cfgFooterDesc" placeholder="Produtos selecionados com envio para todo o Brasil."></div>
+          <div class="field full">
+            <label>Formas de pagamento exibidas no rodapé</label>
+            <div class="vt-pay-pills">
+              <label class="vt-pay-pill"><input type="checkbox" id="cfgPayPix" checked> Pix</label>
+              <label class="vt-pay-pill"><input type="checkbox" id="cfgPayCard" checked> Cartão de Crédito</label>
+              <label class="vt-pay-pill"><input type="checkbox" id="cfgPayBoleto"> Boleto</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card quick">
+      <h3>Banners promocionais</h3>
+      <p>Destaque lançamentos, novidades ou promoções direto na vitrine.</p>
+
+      <div class="vt-banner-slot">
+        <div class="vt-banner-slot-head">
+          <b>Banner principal (Topo · 1400×320)</b>
+          <button type="button" class="btn" style="padding:5px 10px;font-size:11.5px" onclick="clearBanner('top')">Limpar</button>
+        </div>
+        <div class="field" style="margin-bottom:8px">
+          <input id="cfgTopBannerFile" type="file" accept="image/*">
+          <small id="cfgTopBannerStatus" style="color:var(--muted)"></small>
+        </div>
+        <div class="field">
+          <label style="font-size:11.5px">Link ao clicar (opcional)</label>
+          <input id="cfgTopBannerLink" placeholder="https://... ou #produtos">
+        </div>
+      </div>
+
+      <div class="vt-banner-slot">
+        <div class="vt-banner-slot-head">
+          <b>Banner lateral 1 (320×420)</b>
+          <button type="button" class="btn" style="padding:5px 10px;font-size:11.5px" onclick="clearBanner('side1')">Limpar</button>
+        </div>
+        <div class="field" style="margin-bottom:8px">
+          <input id="cfgSideBanner1File" type="file" accept="image/*">
+          <small id="cfgSideBanner1Status" style="color:var(--muted)"></small>
+        </div>
+        <div class="field">
+          <label style="font-size:11.5px">Link ao clicar (opcional)</label>
+          <input id="cfgSideBanner1Link" placeholder="https://...">
+        </div>
+      </div>
+
+      <div class="vt-banner-slot">
+        <div class="vt-banner-slot-head">
+          <b>Banner lateral 2 (320×420)</b>
+          <button type="button" class="btn" style="padding:5px 10px;font-size:11.5px" onclick="clearBanner('side2')">Limpar</button>
+        </div>
+        <div class="field" style="margin-bottom:8px">
+          <input id="cfgSideBanner2File" type="file" accept="image/*">
+          <small id="cfgSideBanner2Status" style="color:var(--muted)"></small>
+        </div>
+        <div class="field">
+          <label style="font-size:11.5px">Link ao clicar (opcional)</label>
+          <input id="cfgSideBanner2Link" placeholder="https://...">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vt-save-bar">
+    <button class="btn" type="button" onclick="copyVitrineLink()">Copiar link</button>
+    <button class="btn primary" type="button" onclick="saveVitrineBranding()">💾 Salvar alterações da vitrine</button>
+  </div>
 </section>
 <section class="view" id="view-settings">
   <div class="pagehead"><div><h1>Configurações da Loja</h1><p>Taxas de marketplace, backup dos dados e ferramentas protegidas de inventário e correção.</p></div></div>
@@ -600,7 +801,7 @@ function gpSelectKitInProductModal(sel){
   }
   sel.value='';
 }
-function gpUnitBaseCost(p){return Number(p.cost||0)+Number(p.inboundFreight||0)+Number(p.supplies||0)+Number(p.outboundFreight||0);}
+function gpUnitBaseCost(p){return Number(p.cost||0)+Number(p.tax||0)+Number(p.inboundFreight||0)+Number(p.supplies||0)+Number(p.outboundFreight||0);}
 function gpCalcChannelPriceForProduct(p,ch){
   if(!p||!ch)return 0;
   if(p.marketPrices&&Number(p.marketPrices[ch.name])>0)return Number(p.marketPrices[ch.name]);
@@ -1155,6 +1356,36 @@ function lookupPriceBySku(val){
     if(hint)hint.textContent='Nenhum produto com esse SKU exato ainda...';
   }
 }
+function setPriceMargin(val){
+  const el=document.getElementById('priceMargin');
+  if(el){el.value=val;runPriceCalc();}
+}
+function selectPriceChannelIdx(idx){
+  const csel=document.getElementById('priceChannel');
+  if(!csel)return;
+  csel.value=String(idx);
+  renderPriceChannelPills();
+  runPriceCalc();
+}
+function renderPriceChannelPills(){
+  const box=document.getElementById('priceChannelPills');
+  const csel=document.getElementById('priceChannel');
+  if(!box||!csel)return;
+  const activeIdx=Number(csel.value)||0;
+  box.innerHTML=(db.pricingChannels||[]).map((c,i)=>`<button type="button" class="pr-pill ${i===activeIdx?'active':''}" onclick="selectPriceChannelIdx(${i})">${esc(gpShortChannelName(c.name))}</button>`).join('');
+}
+function renderPriceAllChannels(p){
+  const box=document.getElementById('priceAllChannelsGrid');
+  if(!box)return;
+  if(!p){box.innerHTML='<p style="color:var(--muted);margin:0">Selecione um produto para comparar todos os canais.</p>';return;}
+  const activeIdx=Number(document.getElementById('priceChannel')?.value)||0;
+  box.innerHTML=(db.pricingChannels||[]).map((ch,i)=>{
+    const isDirect=String(ch.name||'').toLowerCase()==='venda direta';
+    const saved=isDirect?Number(p.sale||0)>0:!!(p.marketPrices&&Number(p.marketPrices[ch.name])>0);
+    const price=isDirect?Number(p.sale||0):gpCalcChannelPriceForProduct(p,ch);
+    return `<div class="pr-ch-card ${i===activeIdx?'active':''}" onclick="selectPriceChannelIdx(${i})"><span>${esc(gpShortChannelName(ch.name))}</span><b>${price>0?money(price):'—'}</b><small class="${saved?'saved':''}">${saved?(isDirect?'Preço direto atual':'Salvo no canal'):'Estimado pelas taxas'}</small></div>`;
+  }).join('');
+}
 function renderPricing(){
   let hidden=document.getElementById('priceProduct'),csel=document.getElementById('priceChannel');
   if(!hidden||!csel)return;
@@ -1162,6 +1393,7 @@ function renderPricing(){
   if(hidden.value&&!db.products.some(p=>p.id===hidden.value))hidden.value='';
   csel.innerHTML=db.pricingChannels.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
   if(db.pricingChannels[cval])csel.value=cval;
+  renderPriceChannelPills();
   renderPricePickerItems();
   loadPriceProduct();
 }
@@ -1175,15 +1407,60 @@ function loadPriceProduct(){
       let tags=[
         p.sku?'<span class="gp-sku-badge">'+esc(p.sku)+'</span>':'',
         p.category?'<span style="padding:3px 7px;border-radius:20px;background:#efedf8;color:#69657a;font-size:10px">'+esc(p.category)+'</span>':'',
-        '<span style="padding:3px 7px;border-radius:20px;background:#ecfdf5;color:#166534;font-size:10px;font-weight:700">Venda atual: '+money(p.sale)+'</span>'
+        '<span style="padding:3px 7px;border-radius:20px;background:#ecfdf5;color:#166534;font-size:10px;font-weight:700">Direta atual: '+money(p.sale)+'</span>'
       ].filter(Boolean).join('');
-      preview.innerHTML='<div style="width:62px;height:62px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#f0edff;color:#8e88b3;font-size:27px">'+(p.image?'<img src="'+esc(p.image)+'" alt="" style="width:100%;height:100%;object-fit:contain;background:white">':esc(p.emoji||'📦'))+'</div><div style="min-width:0"><div style="font-weight:700;font-size:12px;line-height:1.35">'+esc(p.name)+'</div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center">'+tags+'</div></div>';
+      preview.innerHTML='<div style="width:56px;height:56px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#f0edff;color:#8e88b3;font-size:24px">'+(p.image?'<img src="'+esc(p.image)+'" alt="" style="width:100%;height:100%;object-fit:contain;background:white">':esc(p.emoji||'📦'))+'</div><div style="min-width:0"><div style="font-weight:700;font-size:12.5px;line-height:1.3">'+esc(p.name)+'</div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center">'+tags+'</div></div>';
     }
   }
   runPriceCalc();
 }
-function priceNumbers(){let p=product(document.getElementById('priceProduct')?.value),ch=db.pricingChannels[Number(document.getElementById('priceChannel')?.value)||0];if(!p||!ch)return null;let fee=Number(ch.fee||0),extra=Number(ch.extra||0),tax=Number(document.getElementById('priceTax')?.value||0),margin=Math.max(0,Number(document.getElementById('priceMargin')?.value||0)),fixed=Number(ch.fixed||0),shipping=Number(p.outboundFreight||0)+Number(ch.shipping||0),cost=Number(p.cost||0),inbound=Number(p.inboundFreight||0),supplies=Number(p.supplies||0),costBase=cost+inbound+supplies+shipping,rate=(fee+extra+tax)/100,denom=1-rate,targetProfit=costBase*margin/100;return {p,ch,fee,extra,tax,margin,fixed,shipping,cost,inbound,supplies,costBase,rate,denom,targetProfit}}
-function runPriceCalc(){let n=priceNumbers();if(!n){window.lastPriceResult=null;document.getElementById('priceCostBreakdown').innerHTML='';document.getElementById('priceResult').innerHTML='<p style="color:var(--muted)">Digite um SKU ou escolha um produto para formar o preço.</p>';return}document.getElementById('priceCostBreakdown').innerHTML=`<div class="quickrow"><span>Custo do produto para reposição</span><b>${money(n.cost)}</b></div><div class="quickrow"><span>Frete de compra</span><b>${money(n.inbound)}</b></div><div class="quickrow"><span>Insumos / kit de embalagem</span><b>${money(n.supplies)}</b></div><div class="quickrow"><span>Frete de venda pago por você</span><b>${money(n.shipping)}</b></div><div class="quickrow"><span><b>Custo total base</b></span><b>${money(n.costBase)}</b></div><div class="quickrow"><span>Taxa fixa do canal</span><b>${money(n.fixed)}</b></div><div class="quickrow"><span>Taxas percentuais + imposto</span><b>${(n.fee+n.extra+n.tax).toFixed(2)}%</b></div><div class="quickrow"><span>Lucro desejado sobre o custo</span><b>${n.margin.toFixed(2)}% (${money(n.targetProfit)})</b></div>`;if(n.denom<=0){window.lastPriceResult=null;document.getElementById('priceResult').innerHTML='<p class="pill out">As taxas e impostos somam 100% ou mais. Reduza as taxas para calcular um preço viável.</p>';return}let price=Math.ceil(((n.costBase+n.targetProfit+n.fixed)/n.denom)*100)/100,platform=price*(n.fee+n.extra)/100+n.fixed,tax=price*n.tax/100,profit=price-n.costBase-platform-tax;window.lastPriceResult={price,profit,p:n.p,ch:n.ch};document.getElementById('priceResult').innerHTML=`<div style="font:800 28px Manrope;color:var(--purple);margin:12px 0">${money(price)}</div><div class="quickrow"><span>Preço atual no cadastro</span><b>${money(n.p.sale)}</b></div><div class="quickrow"><span>Separar para repor o produto</span><b>${money(n.cost+n.inbound)}</b></div><div class="quickrow"><span>Embalagem + frete venda</span><b>${money(n.supplies+n.shipping)}</b></div><div class="quickrow"><span>Taxas do canal (${esc(n.ch.name)})</span><b>${money(platform)}</b></div><div class="quickrow"><span>Impostos estimados</span><b>${money(tax)}</b></div><div class="quickrow"><span>Lucro estimado</span><b>${money(profit)}</b></div><div class="quickrow"><span>Lucro sobre o custo</span><b>${n.costBase?((profit/n.costBase)*100).toFixed(1):'0,0'}%</b></div><small style="color:var(--muted)">${esc(n.ch.note||'')}${n.ch.name==='Shopee'&&n.fee===0?' Taxa ainda não configurada.':''}</small>`}
+function priceNumbers(){let p=product(document.getElementById('priceProduct')?.value),ch=db.pricingChannels[Number(document.getElementById('priceChannel')?.value)||0];if(!p||!ch)return null;let fee=Number(ch.fee||0),extra=Number(ch.extra||0),tax=Number(document.getElementById('priceTax')?.value||0),margin=Math.max(0,Number(document.getElementById('priceMargin')?.value||0)),fixed=Number(ch.fixed||0),shipping=Number(p.outboundFreight||0)+Number(ch.shipping||0),cost=Number(p.cost||0)+Number(p.tax||0),inbound=Number(p.inboundFreight||0),supplies=Number(p.supplies||0),costBase=cost+inbound+supplies+shipping,rate=(fee+extra+tax)/100,denom=1-rate,targetProfit=costBase*margin/100;return {p,ch,fee,extra,tax,margin,fixed,shipping,cost,inbound,supplies,costBase,rate,denom,targetProfit}}
+function runPriceCalc(){
+  renderPriceChannelPills();
+  let n=priceNumbers();
+  renderPriceAllChannels(n?n.p:product(document.getElementById('priceProduct')?.value));
+  if(!n){
+    window.lastPriceResult=null;
+    document.getElementById('priceCostBreakdown').innerHTML='<p style="color:var(--muted);margin:0">Escolha um produto acima para ver os custos.</p>';
+    document.getElementById('priceResult').innerHTML='<p style="color:var(--muted);margin:0">Digite um SKU ou selecione um produto para calcular o preço.</p>';
+    return;
+  }
+  document.getElementById('priceCostBreakdown').innerHTML=
+    `<div class="quickrow"><span>Item + importação</span><b>${money(n.cost)}</b></div>`+
+    `<div class="quickrow"><span>Frete de compra</span><b>${money(n.inbound)}</b></div>`+
+    `<div class="quickrow"><span>Embalagem / kit</span><b>${money(n.supplies)}</b></div>`+
+    `<div class="quickrow"><span>Frete de venda (seu)</span><b>${money(n.shipping)}</b></div>`+
+    `<div class="quickrow" style="background:#f5f2ff;border-radius:8px;padding:8px 10px;margin:6px 0"><span><b>Custo total base</b></span><b>${money(n.costBase)}</b></div>`+
+    `<div class="quickrow"><span>Taxas do canal</span><b>${(n.fee+n.extra).toFixed(1)}% + ${money(n.fixed)}</b></div>`+
+    (n.tax>0?`<div class="quickrow"><span>Imposto sobre venda</span><b>${n.tax.toFixed(1)}%</b></div>`:'')+
+    `<div class="quickrow"><span>Lucro desejado (${n.margin.toFixed(0)}%)</span><b>${money(n.targetProfit)}</b></div>`;
+  if(n.denom<=0){
+    window.lastPriceResult=null;
+    document.getElementById('priceResult').innerHTML='<p class="pill out">As taxas e impostos somam 100% ou mais. Reduza as taxas para calcular um preço viável.</p>';
+    return;
+  }
+  let price=Math.ceil(((n.costBase+n.targetProfit+n.fixed)/n.denom)*100)/100,
+      platform=price*(n.fee+n.extra)/100+n.fixed,
+      tax=price*n.tax/100,
+      profit=price-n.costBase-platform-tax,
+      pct=n.costBase?((profit/n.costBase)*100).toFixed(1):'0,0',
+      savedCh=n.p.marketPrices&&Number(n.p.marketPrices[n.ch.name])>0?Number(n.p.marketPrices[n.ch.name]):0;
+  window.lastPriceResult={price,profit,p:n.p,ch:n.ch};
+  document.getElementById('priceResult').innerHTML=
+    `<div class="pr-hero">`+
+      `<div class="pr-hero-label">${esc(gpShortChannelName(n.ch.name))}</div>`+
+      `<div class="pr-hero-price">${money(price)}</div>`+
+      `<div class="pr-kpi-row">`+
+        `<div class="pr-kpi green"><span>Lucro líquido</span><b>${money(profit)} (${pct}%)</b></div>`+
+        `<div class="pr-kpi"><span>Venda direta atual</span><b>${money(n.p.sale)}</b></div>`+
+        (savedCh>0?`<div class="pr-kpi"><span>Salvo neste canal</span><b>${money(savedCh)}</b></div>`:'')+
+      `</div>`+
+    `</div>`+
+    `<div class="quickrow"><span>Reposição (item + frete compra)</span><b>${money(n.cost+n.inbound)}</b></div>`+
+    `<div class="quickrow"><span>Taxas do canal (${esc(gpShortChannelName(n.ch.name))})</span><b>${money(platform)}</b></div>`+
+    (tax>0?`<div class="quickrow"><span>Imposto estimado</span><b>${money(tax)}</b></div>`:'')+
+    `<small style="color:var(--muted);display:block;margin-top:8px">${esc(n.ch.note||'')}${n.ch.name==='Shopee'&&n.fee===0?' Taxa ainda não configurada.':''}</small>`;
+}
 function saveSuggestedPrice(){
   if(!window.lastPriceResult?.p){toast('Selecione um produto e calcule o preço.');return}
   const {p,ch,price}=window.lastPriceResult;
@@ -1240,7 +1517,7 @@ function viewSupplierKardex(sid){
 function renderCategories(){document.getElementById('categoryCount').textContent=`${db.categories.length} categorias`;document.getElementById('categoryRows').innerHTML=db.categories.length?db.categories.map((c,i)=>`<tr><td><div class="itemname"><div class="thumb">${['🎴','🧸','📚','🪙','🎮'][i%5]}</div>${esc(c)}</div></td><td>${db.products.filter(p=>p.category===c).length}</td><td>${db.products.filter(p=>p.category===c).reduce((a,p)=>a+p.qty,0)}</td><td><button class="iconbtn" onclick="renameCategory('${esc(c)}')">✎</button><button class="iconbtn" onclick="deleteCategory('${esc(c)}')">⌫</button></td></tr>`).join(''):emptyRow(4,'Nenhuma categoria cadastrada.')}
 function fillSelects(){let sel=document.getElementById('productCategory'),val=sel.value;sel.innerHTML='<option value="">Todas as categorias</option>'+db.categories.map(c=>`<option>${esc(c)}</option>`).join('');sel.value=val;let sub=document.getElementById('productSubcategory'),subval=sub.value,subs=[...new Set(db.products.map(p=>p.subcategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));sub.innerHTML='<option value="">Todas as linhas / franquias</option>'+subs.map(x=>`<option>${esc(x)}</option>`).join('');sub.value=subs.includes(subval)?subval:''}
 function closeModal(){document.getElementById('modalback').classList.remove('show');document.querySelector('.modal').style.width='';let save=document.getElementById('modalSave');save.hidden=false;document.querySelector('.modalfoot .btn').textContent='Cancelar'}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function selectSaleProduct(input){let q=input.value.trim().toLowerCase(),p=db.products.find(x=>x.sku&&String(x.sku).toLowerCase()===q)||db.products.find(x=>`${x.name}${x.sku?' — SKU '+x.sku:''}`.toLowerCase()===q)||db.products.find(x=>x.name.toLowerCase()===q),form=input.closest('.modalbody');form.querySelector('[name="productId"]').value=p?.id||'';if(p)form.querySelector('[name="unitPrice"]').value=p.sale||0}function openModal(kind,data={}){if(document.getElementById('modalback').classList.contains('show'))closeModal();document.getElementById('modalSave').hidden=false;document.getElementById('modalSave').textContent='Salvar';document.querySelector('.modalfoot .btn').textContent='Cancelar';let title='',fields='',saveFn=()=>{};let cats=db.categories.map(c=>`<option ${data.category===c?'selected':''}>${esc(c)}</option>`).join('');let prods=db.products.map(p=>`<option value="${p.id}" ${data.productId===p.id?'selected':''}>${esc(gpProductLabel(p))} (${p.qty} em estoque)</option>`).join('');let supps=db.suppliers.map(s=>`<option value="${s.id}" ${data.supplierId===s.id?'selected':''}>${esc(s.name)}</option>`).join('');if(kind==='product'){title=data.id?'Editar produto':'Cadastrar produto';fields=`<div class="formgrid"><div class="field full"><label>Nome do produto *</label><input name="name" required value="${esc(data.name||'')}" placeholder="Ex.: Pikachu V — coleção especial"></div><div class="field"><label>SKU / código</label><input name="sku" value="${esc(data.sku||'')}" placeholder="Ex.: TCG-003"></div><div class="field"><label>Categoria *</label><select name="category" required>${cats||'<option value="">Crie uma categoria primeiro</option>'}</select></div><div class="field"><label>Linha / franquia (opcional)</label><input name="subcategory" value="${esc(data.subcategory||'')}" placeholder="Ex.: One Piece, Naruto, Marvel"></div><div class="field"><label>Quantidade atual</label><input name="qty" type="number" min="0" value="${data.qty??0}"><label style="display:flex;align-items:center;gap:6px;margin-top:7px;font-size:12px;font-weight:600;cursor:pointer;color:var(--brand)"><input type="checkbox" name="madeToOrder" style="width:auto;margin:0" ${data.madeToOrder?'checked':''}> Sob encomenda (exibir na vitrine)</label></div><div class="field"><label>Estoque mínimo</label><input name="min" type="number" min="0" value="${data.min??1}"></div><div class="field"><label>Custo unitário do item (R$)</label><input name="cost" type="number" min="0" step="0.01" value="${data.cost??0}"></div><div class="field"><label>Frete de compra por unidade (R$)</label><input name="inboundFreight" type="number" min="0" step="0.01" value="${data.inboundFreight??0}"></div><div class="field"><label>Insumos / embalagem por venda (R$)</label><div style="display:flex;gap:6px"><input id="prodSuppliesInput" name="supplies" type="number" min="0" step="0.01" value="${data.supplies??0}">${(db.packagingKits||[]).length?`<select onchange="gpSelectKitInProductModal(this)" style="max-width:165px" title="Preencher com Kit de Embalagem e somar ao preço de venda"><option value="">Usar kit...</option>${(db.packagingKits||[]).map(k=>`<option value="${Number(k.totalCost||0).toFixed(2)}">${esc(k.name)} (${money(k.totalCost)})</option>`).join('')}</select>`:''}</div></div><div class="field"><label>Preço de venda (R$)</label><input id="prodSaleInput" name="sale" type="number" min="0" step="0.01" value="${data.sale??0}"></div><div class="field full"><label>Foto principal (priorize URL externa para economizar Storage)</label><div style="display:flex;gap:13px;align-items:center"><div class="photo-preview" id="photoPreview">${data.image?`<img src="${data.image}" alt="Prévia da foto">`:esc(data.emoji||'📦')}</div><div style="flex:1;display:grid;gap:6px"><input name="image" id="photoData" value="${esc(data.image||data.image_url||'')}" placeholder="https://... (URL externa recomendada — 0 KB no Storage)" oninput="gpPreviewUrl(this.value)"><input id="photoFile" type="file" accept="image/*" multiple style="padding:6px"><label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#4c1d95;cursor:pointer"><input id="photoReplaceMode" type="checkbox" checked style="width:auto;margin:0"> Substituir fotos atuais ao escolher novas (remove as antigas)</label><small style="color:var(--muted);display:block"><b>Segure Ctrl (ou arraste) para selecionar várias fotos de uma vez!</b> A 1ª vira a capa e as demais entram na galeria em <b>WebP</b> compacto.</small></div></div></div><div class="field full"><label>Galeria de fotos reais da caixa / peça (URLs extras, uma por linha)</label><textarea id="galleryText" name="galleryText" rows="2" placeholder="https://.../caixa-frente.webp&#10;https://.../caixa-verso.webp" oninput="gpRenderGalleryPreview()">${esc((Array.isArray(data.gallery)?data.gallery:[]).join('\n'))}</textarea><div id="gpGalleryPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div><div style="margin-top:8px;padding:10px 12px;border:1px solid #ddd6fe;background:#f5f3ff;border-radius:10px;font-size:12px;line-height:1.45;color:#3b0764"><div style="font-weight:700;margin-bottom:4px">☁️ Banco de fotos gratuito na nuvem (não gasta o 1 GB do Supabase)</div><div style="color:#4c1d95;margin-bottom:8px">Crie sua conta grátis, separe as fotos em <b>pastas/álbuns por categoria</b>, clique em copiar o <b>link direto</b> (terminando em <code>.jpg</code>, <code>.png</code> ou <code>.webp</code>) e cole acima.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://cloudinary.com/users/register_free" target="_blank" rel="noopener" style="text-decoration:none;height:32px;font-size:11px;padding:0 10px;background:#fff;border-color:#c4b5fd;color:#5b21b6">📁 Abrir Cloudinary (Pastas por categoria) ↗</a><a class="btn" href="https://pt-br.imgbb.com/" target="_blank" rel="noopener" style="text-decoration:none;height:32px;font-size:11px;padding:0 10px;background:#fff;border-color:#c4b5fd;color:#5b21b6">🖼️ Abrir ImgBB (Álbuns rápidos) ↗</a></div></div></div><div class="field full"><label>Detalhes / estado de conservação</label><textarea name="notes" placeholder="Edição, idioma, condição...">${esc(data.notes||'')}</textarea></div>${data.id?`<div class="field full" style="border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:flex-end"><button type="button" class="btn danger" onclick="closeModal();deleteProduct('${data.id}')">⌫ Excluir este produto</button></div>`:''}</div>`;saveFn=f=>{if(!f.name.trim())throw Error('Informe o nome do produto.');if(!f.category)throw Error('Cadastre uma categoria antes do produto.');if(data.id){let p=product(data.id),delta=Number(f.qty)-p.qty;const gal=(f.galleryText||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);Object.assign(p,{name:f.name,sku:f.sku,category:f.category,subcategory:f.subcategory,qty:Number(f.qty),madeToOrder:!!f.madeToOrder,min:Number(f.min),cost:Number(f.cost),inboundFreight:Number(f.inboundFreight||0),supplies:Number(f.supplies||0),outboundFreight:0,sale:Number(f.sale),emoji:p.emoji||'📦',image:f.image,image_url:f.image&&f.image.startsWith('http')?f.image:(f.image&&f.image.startsWith('data:image/')?'':(p.image_url||'')),gallery:gal,notes:f.notes});if(delta)db.movements.unshift({id:id(),date:dateBack(0),type:delta>0?'Entrada':'Saída',productId:p.id,qty:Math.abs(delta),note:'Ajuste via edição do produto'})}else{const gal=(f.galleryText||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);let p={id:id(),...f,madeToOrder:!!f.madeToOrder,image_url:f.image&&f.image.startsWith('http')?f.image:'',gallery:gal,qty:Number(f.qty),min:Number(f.min),cost:Number(f.cost),inboundFreight:Number(f.inboundFreight||0),supplies:Number(f.supplies||0),outboundFreight:0,emoji:'📦',sale:Number(f.sale)};db.products.unshift(p);if(p.qty)db.movements.unshift({id:id(),date:dateBack(0),type:'Entrada',productId:p.id,qty:p.qty,note:'Estoque inicial'})}}}else if(kind==='purchase'){return openPurchaseNoteModal(data);}else if(kind==='__legacy_purchase'){title='Registrar compra';fields=`<div class="formgrid"><div class="field full"><label>Produto *</label><select name="productId" required>${prods}</select></div><div class="field"><label>Fornecedor</label><select name="supplierId"><option value="">Selecione (opcional)</option>${supps}</select></div><div class="field"><label>Data da compra</label><input name="date" type="date" value="${data.date||dateBack(0)}"></div><div class="field"><label>Quantidade *</label><input name="qty" type="number" min="1" value="${data.qty||1}" required></div><div class="field"><label>Custo por unidade (R$) *</label><input name="cost" type="number" min="0" step="0.01" value="${data.cost??''}" required></div><div class="field"><label>Frete de entrada por unidade (R$)</label><input name="freight" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Insumos / embalagem por unidade (R$)</label><input name="supplies" type="number" min="0" step="0.01" value="0"></div><div class="field full"><label>Observação</label><textarea name="note" placeholder="Número da nota, lote, condição..."></textarea></div></div>`;saveFn=f=>{let p=product(f.productId);if(!p)throw Error('Cadastre um produto primeiro.');if(!f.qty||Number(f.qty)<1)throw Error('Informe uma quantidade válida.');let oldQty=Number(p.qty),incoming=Number(f.qty),combined=oldQty+incoming;p.cost=combined?(p.cost*oldQty+Number(f.cost)*incoming)/combined:Number(f.cost);p.inboundFreight=combined?((Number(p.inboundFreight||0)*oldQty+Number(f.freight||0)*incoming)/combined):Number(f.freight||0);p.supplies=Number(f.supplies||p.supplies||0);p.qty=combined;db.purchases.unshift({id:id(),date:f.date||dateBack(0),productId:p.id,supplierId:f.supplierId,qty:incoming,cost:Number(f.cost),freight:Number(f.freight||0),supplies:Number(f.supplies||0),note:f.note});db.movements.unshift({id:id(),date:f.date||dateBack(0),type:'Entrada',productId:p.id,qty:Number(f.qty),note:`Compra${f.supplierId?' · '+(supplier(f.supplierId)?.name||''):''}${f.note?' · '+f.note:''}`})}}else if(kind==='sale'){title='Registrar venda';let initialProduct=product(data.productId||db.products[0]?.id),initialPrice=data.unitPrice??(initialProduct?.sale||0),productOptions=db.products.map(p=>`<option value="${esc(gpProductLabel(p))}" data-id="${p.id}"></option>`).join(''),lookup=initialProduct?gpProductLabel(initialProduct):'';fields=`<div class="formgrid"><div class="field full"><label>Produto (pesquise pelo nome ou digite o SKU) *</label><input name="productLookup" list="saleProductOptions" value="${esc(lookup)}" placeholder="Nome do produto ou SKU" autocomplete="off" required oninput="selectSaleProduct(this)"><datalist id="saleProductOptions">${productOptions}</datalist><input type="hidden" name="productId" value="${initialProduct?.id||''}"></div><div class="field"><label>Quantidade *</label><input name="qty" type="number" min="1" value="1" required></div><div class="field"><label>Preço unitário (R$) *</label><input name="unitPrice" type="number" min="0" step="0.01" value="${initialPrice}" required></div><div class="field"><label>Cliente</label><select name="customer"><option value="">Venda avulsa</option>${db.customers.map(c=>`<option value="${esc(c.name)}" ${data.customer===c.name?'selected':''}>${esc(c.name)}${c.phone?' — '+esc(c.phone):''}</option>`).join('')}</select></div><div class="field"><label>Data</label><input name="date" type="date" value="${dateBack(0)}"></div><div class="field"><label>Forma de pagamento</label><select name="payment"><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Transferência</option><option>Outro</option></select></div><div class="field"><label>Canal da venda</label><select name="channel"><option>Loja física</option><option>Instagram</option><option>WhatsApp</option><option>Marketplace</option><option>Outro</option></select></div><div class="field full"><label>Observação</label><textarea name="note" placeholder="Detalhes da venda..."></textarea></div></div>`;saveFn=f=>{let p=product(f.productId),n=Number(f.qty),price=Number(f.unitPrice);if(!p)throw Error('Pesquise e selecione um produto cadastrado pelo nome ou SKU.');if(!n||n<1)throw Error('Informe uma quantidade válida.');if(n>p.qty)throw Error(`Estoque insuficiente. Disponível: ${p.qty}.`);if(price<0)throw Error('Informe um preço válido.');p.qty-=n;let sale={id:id(),date:f.date||dateBack(0),productId:p.id,productName:p.name,qty:n,unitPrice:price,customer:f.customer,payment:f.payment,channel:f.channel,note:f.note,cashSessionId:db.cashSession?.id};db.sales=db.sales||[];db.sales.unshift(sale);db.movements.unshift({id:id(),date:sale.date,type:'Saída',productId:p.id,qty:n,note:`Venda${f.customer?' · '+f.customer:''}${f.note?' · '+f.note:''}`})}}else if(kind==='movement'){title='Nova movimentação';fields=`<div class="formgrid"><div class="field full"><label>Produto *</label><select name="productId" required>${prods}</select></div><div class="field"><label>Tipo</label><select name="type"><option>Saída</option><option>Entrada</option><option>Ajuste</option></select></div><div class="field"><label>Data</label><input name="date" type="date" value="${dateBack(0)}"></div><div class="field"><label>Quantidade *</label><input name="qty" type="number" min="1" value="1" required></div><div class="field"><label>Motivo</label><input name="note" placeholder="Venda, perda, correção..."></div></div>`;saveFn=f=>{let p=product(f.productId),n=Number(f.qty);if(!p)throw Error('Cadastre um produto primeiro.');if(!n||n<1)throw Error('Informe uma quantidade válida.');if(f.type==='Saída'&&n>p.qty)throw Error(`Estoque insuficiente. Disponível: ${p.qty}.`);if(f.type==='Saída')p.qty-=n;else if(f.type==='Entrada')p.qty+=n;else p.qty=n;db.movements.unshift({id:id(),date:f.date||dateBack(0),type:f.type,productId:p.id,qty:n,note:f.note||(f.type==='Ajuste'?'Estoque definido manualmente':'')})}}else if(kind==='cash'){if(data==='open'){title='Abrir caixa';fields=`<div class="field"><label>Fundo inicial (R$)</label><input name="opening" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Observação</label><input name="note" placeholder="Turno ou responsável"></div>`;saveFn=f=>{if(db.cashSession)throw Error('Já existe um caixa aberto.');db.cashSession={id:id(),opening:Number(f.opening),openedAt:dateBack(0),note:f.note}}}else{title='Movimento de caixa';fields=`<div class="formgrid"><div class="field"><label>Tipo</label><select name="type"><option>Suprimento</option><option>Retirada</option></select></div><div class="field"><label>Valor (R$) *</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div class="field full"><label>Motivo</label><input name="note" required placeholder="Troco, despesa, retirada..."></div></div>`;saveFn=f=>{if(!db.cashSession)throw Error('Abra o caixa primeiro.');if(Number(f.amount)<=0)throw Error('Informe um valor positivo.');db.cashMoves.unshift({id:id(),sessionId:db.cashSession.id,date:dateBack(0),type:f.type,amount:Number(f.amount),note:f.note})}}}else if(kind==='rate'){title='Novo perfil de canal';fields=`<div class="formgrid"><div class="field full"><label>Nome do canal *</label><input name="name" required placeholder="Ex.: Shopee Vídeo"></div><div class="field"><label>Comissão (%)</label><input name="fee" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>Taxa extra / afiliado (%)</label><input name="extra" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>Tarifa fixa por unidade (R$)</label><input name="fixed" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Frete pago por você (R$)</label><input name="shipping" type="number" min="0" step="0.01" value="0"></div><div class="field full"><label>Observação</label><input name="note" placeholder="Plano, categoria, validade..."></div></div>`;saveFn=f=>{if(!f.name.trim())throw Error('Informe o nome do canal.');db.pricingChannels.push({name:f.name,fee:Number(f.fee||0),extra:Number(f.extra||0),fixed:Number(f.fixed||0),shipping:Number(f.shipping||0),note:f.note})}}
+function selectSaleProduct(input){let q=input.value.trim().toLowerCase(),p=db.products.find(x=>x.sku&&String(x.sku).toLowerCase()===q)||db.products.find(x=>`${x.name}${x.sku?' — SKU '+x.sku:''}`.toLowerCase()===q)||db.products.find(x=>x.name.toLowerCase()===q),form=input.closest('.modalbody');form.querySelector('[name="productId"]').value=p?.id||'';if(p)form.querySelector('[name="unitPrice"]').value=p.sale||0}function openModal(kind,data={}){if(document.getElementById('modalback').classList.contains('show'))closeModal();document.getElementById('modalSave').hidden=false;document.getElementById('modalSave').textContent='Salvar';document.querySelector('.modalfoot .btn').textContent='Cancelar';let title='',fields='',saveFn=()=>{};let cats=db.categories.map(c=>`<option ${data.category===c?'selected':''}>${esc(c)}</option>`).join('');let prods=db.products.map(p=>`<option value="${p.id}" ${data.productId===p.id?'selected':''}>${esc(gpProductLabel(p))} (${p.qty} em estoque)</option>`).join('');let supps=db.suppliers.map(s=>`<option value="${s.id}" ${data.supplierId===s.id?'selected':''}>${esc(s.name)}</option>`).join('');if(kind==='product'){title=data.id?'Editar produto':'Cadastrar produto';fields=`<div class="formgrid"><div class="field full"><label>Nome do produto *</label><input name="name" required value="${esc(data.name||'')}" placeholder="Ex.: Pikachu V — coleção especial"></div><div class="field"><label>SKU / código</label><input name="sku" value="${esc(data.sku||'')}" placeholder="Ex.: TCG-003"></div><div class="field"><label>Categoria *</label><select name="category" required>${cats||'<option value="">Crie uma categoria primeiro</option>'}</select></div><div class="field"><label>Linha / franquia (opcional)</label><input name="subcategory" value="${esc(data.subcategory||'')}" placeholder="Ex.: One Piece, Naruto, Marvel"></div><div class="field"><label>Quantidade atual</label><input name="qty" type="number" min="0" value="${data.qty??0}"><label style="display:flex;align-items:center;gap:6px;margin-top:7px;font-size:12px;font-weight:600;cursor:pointer;color:var(--brand)"><input type="checkbox" name="madeToOrder" style="width:auto;margin:0" ${data.madeToOrder?'checked':''}> Sob encomenda (exibir na vitrine)</label></div><div class="field"><label>Estoque mínimo</label><input name="min" type="number" min="0" value="${data.min??1}"></div><div class="field"><label>Custo unitário do item (R$)</label><input name="cost" type="number" min="0" step="0.01" value="${data.cost??0}"></div><div class="field"><label>Frete de compra por unidade (R$)</label><input name="inboundFreight" type="number" min="0" step="0.01" value="${data.inboundFreight??0}"></div><div class="field"><label>Insumos / embalagem por venda (R$)</label><div style="display:flex;gap:6px"><input id="prodSuppliesInput" name="supplies" type="number" min="0" step="0.01" value="${data.supplies??0}">${(db.packagingKits||[]).length?`<select onchange="gpSelectKitInProductModal(this)" style="max-width:165px" title="Preencher com Kit de Embalagem e somar ao preço de venda"><option value="">Usar kit...</option>${(db.packagingKits||[]).map(k=>`<option value="${Number(k.totalCost||0).toFixed(2)}">${esc(k.name)} (${money(k.totalCost)})</option>`).join('')}</select>`:''}</div></div><div class="field"><label>Preço de venda (R$)</label><input id="prodSaleInput" name="sale" type="number" min="0" step="0.01" value="${data.sale??0}"></div><div class="field full"><label>Foto principal (priorize URL externa para economizar Storage)</label><div style="display:flex;gap:13px;align-items:center"><div class="photo-preview" id="photoPreview">${data.image?`<img src="${data.image}" alt="Prévia da foto">`:esc(data.emoji||'📦')}</div><div style="flex:1;display:grid;gap:6px"><input name="image" id="photoData" value="${esc(data.image||data.image_url||'')}" placeholder="https://... (URL externa recomendada — 0 KB no Storage)" oninput="gpPreviewUrl(this.value)"><input id="photoFile" type="file" accept="image/*" multiple style="padding:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#4c1d95;cursor:pointer"><input id="photoReplaceMode" type="checkbox" checked style="width:auto;margin:0"> Substituir fotos atuais ao escolher novas</label><button type="button" class="btn danger" style="height:26px;padding:0 8px;font-size:10px" onclick="gpClearAllProductPhotos()">Limpar todas as fotos</button></div><small style="color:var(--muted);display:block"><b>Segure Ctrl (ou arraste) para selecionar várias fotos de uma vez!</b> A 1ª vira a capa e as demais entram na galeria em <b>WebP</b> compacto.</small></div></div></div><div class="field full"><label>Galeria de fotos reais da caixa / peça (URLs extras, uma por linha)</label><textarea id="galleryText" name="galleryText" rows="2" placeholder="https://.../caixa-frente.webp&#10;https://.../caixa-verso.webp" oninput="gpRenderGalleryPreview()">${esc((Array.isArray(data.gallery)?data.gallery:[]).join('\n'))}</textarea><div id="gpGalleryPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div><div style="margin-top:8px;padding:10px 12px;border:1px solid #ddd6fe;background:#f5f3ff;border-radius:10px;font-size:12px;line-height:1.45;color:#3b0764"><div style="font-weight:700;margin-bottom:4px">☁️ Banco de fotos gratuito na nuvem (não gasta o 1 GB do Supabase)</div><div style="color:#4c1d95;margin-bottom:8px">Crie sua conta grátis, separe as fotos em <b>pastas/álbuns por categoria</b>, clique em copiar o <b>link direto</b> (terminando em <code>.jpg</code>, <code>.png</code> ou <code>.webp</code>) e cole acima.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://cloudinary.com/users/register_free" target="_blank" rel="noopener" style="text-decoration:none;height:32px;font-size:11px;padding:0 10px;background:#fff;border-color:#c4b5fd;color:#5b21b6">📁 Abrir Cloudinary (Pastas por categoria) ↗</a><a class="btn" href="https://pt-br.imgbb.com/" target="_blank" rel="noopener" style="text-decoration:none;height:32px;font-size:11px;padding:0 10px;background:#fff;border-color:#c4b5fd;color:#5b21b6">🖼️ Abrir ImgBB (Álbuns rápidos) ↗</a></div></div></div><div class="field full"><label>Detalhes / estado de conservação</label><textarea name="notes" placeholder="Edição, idioma, condição...">${esc(data.notes||'')}</textarea></div>${data.id?`<div class="field full" style="border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:flex-end"><button type="button" class="btn danger" onclick="closeModal();deleteProduct('${data.id}')">⌫ Excluir este produto</button></div>`:''}</div>`;saveFn=f=>{if(!f.name.trim())throw Error('Informe o nome do produto.');if(!f.category)throw Error('Cadastre uma categoria antes do produto.');if(data.id){let p=product(data.id),delta=Number(f.qty)-p.qty;const gal=(f.galleryText||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);Object.assign(p,{name:f.name,sku:f.sku,category:f.category,subcategory:f.subcategory,qty:Number(f.qty),madeToOrder:!!f.madeToOrder,min:Number(f.min),cost:Number(f.cost),inboundFreight:Number(f.inboundFreight||0),supplies:Number(f.supplies||0),outboundFreight:0,sale:Number(f.sale),emoji:p.emoji||'📦',image:f.image,image_url:f.image&&f.image.startsWith('http')?f.image:(f.image&&f.image.startsWith('data:image/')?'':(p.image_url||'')),gallery:gal,notes:f.notes});if(delta)db.movements.unshift({id:id(),date:dateBack(0),type:delta>0?'Entrada':'Saída',productId:p.id,qty:Math.abs(delta),note:'Ajuste via edição do produto'})}else{const gal=(f.galleryText||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);let p={id:id(),...f,madeToOrder:!!f.madeToOrder,image_url:f.image&&f.image.startsWith('http')?f.image:'',gallery:gal,qty:Number(f.qty),min:Number(f.min),cost:Number(f.cost),inboundFreight:Number(f.inboundFreight||0),supplies:Number(f.supplies||0),outboundFreight:0,emoji:'📦',sale:Number(f.sale)};db.products.unshift(p);if(p.qty)db.movements.unshift({id:id(),date:dateBack(0),type:'Entrada',productId:p.id,qty:p.qty,note:'Estoque inicial'})}}}else if(kind==='purchase'){return openPurchaseNoteModal(data);}else if(kind==='__legacy_purchase'){title='Registrar compra';fields=`<div class="formgrid"><div class="field full"><label>Produto *</label><select name="productId" required>${prods}</select></div><div class="field"><label>Fornecedor</label><select name="supplierId"><option value="">Selecione (opcional)</option>${supps}</select></div><div class="field"><label>Data da compra</label><input name="date" type="date" value="${data.date||dateBack(0)}"></div><div class="field"><label>Quantidade *</label><input name="qty" type="number" min="1" value="${data.qty||1}" required></div><div class="field"><label>Custo por unidade (R$) *</label><input name="cost" type="number" min="0" step="0.01" value="${data.cost??''}" required></div><div class="field"><label>Frete de entrada por unidade (R$)</label><input name="freight" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Insumos / embalagem por unidade (R$)</label><input name="supplies" type="number" min="0" step="0.01" value="0"></div><div class="field full"><label>Observação</label><textarea name="note" placeholder="Número da nota, lote, condição..."></textarea></div></div>`;saveFn=f=>{let p=product(f.productId);if(!p)throw Error('Cadastre um produto primeiro.');if(!f.qty||Number(f.qty)<1)throw Error('Informe uma quantidade válida.');let oldQty=Number(p.qty),incoming=Number(f.qty),combined=oldQty+incoming;p.cost=combined?(p.cost*oldQty+Number(f.cost)*incoming)/combined:Number(f.cost);p.inboundFreight=combined?((Number(p.inboundFreight||0)*oldQty+Number(f.freight||0)*incoming)/combined):Number(f.freight||0);p.supplies=Number(f.supplies||p.supplies||0);p.qty=combined;db.purchases.unshift({id:id(),date:f.date||dateBack(0),productId:p.id,supplierId:f.supplierId,qty:incoming,cost:Number(f.cost),freight:Number(f.freight||0),supplies:Number(f.supplies||0),note:f.note});db.movements.unshift({id:id(),date:f.date||dateBack(0),type:'Entrada',productId:p.id,qty:Number(f.qty),note:`Compra${f.supplierId?' · '+(supplier(f.supplierId)?.name||''):''}${f.note?' · '+f.note:''}`})}}else if(kind==='sale'){title='Registrar venda';let initialProduct=product(data.productId||db.products[0]?.id),initialPrice=data.unitPrice??(initialProduct?.sale||0),productOptions=db.products.map(p=>`<option value="${esc(gpProductLabel(p))}" data-id="${p.id}"></option>`).join(''),lookup=initialProduct?gpProductLabel(initialProduct):'';fields=`<div class="formgrid"><div class="field full"><label>Produto (pesquise pelo nome ou digite o SKU) *</label><input name="productLookup" list="saleProductOptions" value="${esc(lookup)}" placeholder="Nome do produto ou SKU" autocomplete="off" required oninput="selectSaleProduct(this)"><datalist id="saleProductOptions">${productOptions}</datalist><input type="hidden" name="productId" value="${initialProduct?.id||''}"></div><div class="field"><label>Quantidade *</label><input name="qty" type="number" min="1" value="1" required></div><div class="field"><label>Preço unitário (R$) *</label><input name="unitPrice" type="number" min="0" step="0.01" value="${initialPrice}" required></div><div class="field"><label>Cliente</label><select name="customer"><option value="">Venda avulsa</option>${db.customers.map(c=>`<option value="${esc(c.name)}" ${data.customer===c.name?'selected':''}>${esc(c.name)}${c.phone?' — '+esc(c.phone):''}</option>`).join('')}</select></div><div class="field"><label>Data</label><input name="date" type="date" value="${dateBack(0)}"></div><div class="field"><label>Forma de pagamento</label><select name="payment"><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Transferência</option><option>Outro</option></select></div><div class="field"><label>Canal da venda</label><select name="channel"><option>Loja física</option><option>Instagram</option><option>WhatsApp</option><option>Marketplace</option><option>Outro</option></select></div><div class="field full"><label>Observação</label><textarea name="note" placeholder="Detalhes da venda..."></textarea></div></div>`;saveFn=f=>{let p=product(f.productId),n=Number(f.qty),price=Number(f.unitPrice);if(!p)throw Error('Pesquise e selecione um produto cadastrado pelo nome ou SKU.');if(!n||n<1)throw Error('Informe uma quantidade válida.');if(n>p.qty)throw Error(`Estoque insuficiente. Disponível: ${p.qty}.`);if(price<0)throw Error('Informe um preço válido.');p.qty-=n;let sale={id:id(),date:f.date||dateBack(0),productId:p.id,productName:p.name,qty:n,unitPrice:price,customer:f.customer,payment:f.payment,channel:f.channel,note:f.note,cashSessionId:db.cashSession?.id};db.sales=db.sales||[];db.sales.unshift(sale);db.movements.unshift({id:id(),date:sale.date,type:'Saída',productId:p.id,qty:n,note:`Venda${f.customer?' · '+f.customer:''}${f.note?' · '+f.note:''}`})}}else if(kind==='movement'){title='Nova movimentação';fields=`<div class="formgrid"><div class="field full"><label>Produto *</label><select name="productId" required>${prods}</select></div><div class="field"><label>Tipo</label><select name="type"><option>Saída</option><option>Entrada</option><option>Ajuste</option></select></div><div class="field"><label>Data</label><input name="date" type="date" value="${dateBack(0)}"></div><div class="field"><label>Quantidade *</label><input name="qty" type="number" min="1" value="1" required></div><div class="field"><label>Motivo</label><input name="note" placeholder="Venda, perda, correção..."></div></div>`;saveFn=f=>{let p=product(f.productId),n=Number(f.qty);if(!p)throw Error('Cadastre um produto primeiro.');if(!n||n<1)throw Error('Informe uma quantidade válida.');if(f.type==='Saída'&&n>p.qty)throw Error(`Estoque insuficiente. Disponível: ${p.qty}.`);if(f.type==='Saída')p.qty-=n;else if(f.type==='Entrada')p.qty+=n;else p.qty=n;db.movements.unshift({id:id(),date:f.date||dateBack(0),type:f.type,productId:p.id,qty:n,note:f.note||(f.type==='Ajuste'?'Estoque definido manualmente':'')})}}else if(kind==='cash'){if(data==='open'){title='Abrir caixa';fields=`<div class="field"><label>Fundo inicial (R$)</label><input name="opening" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Observação</label><input name="note" placeholder="Turno ou responsável"></div>`;saveFn=f=>{if(db.cashSession)throw Error('Já existe um caixa aberto.');db.cashSession={id:id(),opening:Number(f.opening),openedAt:dateBack(0),note:f.note}}}else{title='Movimento de caixa';fields=`<div class="formgrid"><div class="field"><label>Tipo</label><select name="type"><option>Suprimento</option><option>Retirada</option></select></div><div class="field"><label>Valor (R$) *</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div class="field full"><label>Motivo</label><input name="note" required placeholder="Troco, despesa, retirada..."></div></div>`;saveFn=f=>{if(!db.cashSession)throw Error('Abra o caixa primeiro.');if(Number(f.amount)<=0)throw Error('Informe um valor positivo.');db.cashMoves.unshift({id:id(),sessionId:db.cashSession.id,date:dateBack(0),type:f.type,amount:Number(f.amount),note:f.note})}}}else if(kind==='rate'){title='Novo perfil de canal';fields=`<div class="formgrid"><div class="field full"><label>Nome do canal *</label><input name="name" required placeholder="Ex.: Shopee Vídeo"></div><div class="field"><label>Comissão (%)</label><input name="fee" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>Taxa extra / afiliado (%)</label><input name="extra" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>Tarifa fixa por unidade (R$)</label><input name="fixed" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Frete pago por você (R$)</label><input name="shipping" type="number" min="0" step="0.01" value="0"></div><div class="field full"><label>Observação</label><input name="note" placeholder="Plano, categoria, validade..."></div></div>`;saveFn=f=>{if(!f.name.trim())throw Error('Informe o nome do canal.');db.pricingChannels.push({name:f.name,fee:Number(f.fee||0),extra:Number(f.extra||0),fixed:Number(f.fixed||0),shipping:Number(f.shipping||0),note:f.note})}}
 else if(kind==='customer'){title=data.id?'Editar cliente':'Novo cliente';fields=`<div class="formgrid"><div class="field full"><label>Nome completo *</label><input name="name" required value="${esc(data.name||'')}"></div><div class="field"><label>Telefone / WhatsApp</label><input name="phone" value="${esc(data.phone||'')}"></div><div class="field"><label>E-mail</label><input name="email" type="email" value="${esc(data.email||'')}"></div><div class="field"><label>CPF (opcional)</label><input name="cpf" value="${esc(data.cpf||'')}"></div><div class="field"><label>CEP</label><input name="postalCode" value="${esc(data.postalCode||'')}" placeholder="00000-000"></div><div class="field"><label>Rua / avenida</label><input name="street" value="${esc(data.street||'')}"></div><div class="field"><label>Número</label><input name="number" value="${esc(data.number||'')}"></div><div class="field"><label>Complemento</label><input name="complement" value="${esc(data.complement||'')}"></div><div class="field"><label>Bairro</label><input name="district" value="${esc(data.district||'')}"></div><div class="field"><label>Cidade</label><input name="city" value="${esc(data.city||'')}"></div><div class="field"><label>UF</label><input name="state" maxlength="2" value="${esc(data.state||'')}" placeholder="SP"></div><div class="field full"><label>Observação</label><textarea name="note">${esc(data.note||'')}</textarea></div></div>`;saveFn=f=>{if(!f.name.trim())throw Error('Informe o nome do cliente.');let customer=data.id?db.customers.find(c=>c.id===data.id):null;if(customer)Object.assign(customer,f);else db.customers.unshift({id:id(),...f})}}else if(kind==='seller'){title='Novo vendedor';fields=`<div class="formgrid"><div class="field full"><label>Nome *</label><input name="name" required></div><div class="field"><label>Telefone</label><input name="phone"></div><div class="field"><label>Comissão (%)</label><input name="commission" type="number" min="0" step="0.1" value="0"></div></div>`;saveFn=f=>{if(!f.name.trim())throw Error('Informe o nome do vendedor.');db.sellers.unshift({id:id(),...f,commission:Number(f.commission)})}}
 else if(kind==='order'){title='Novo pedido';fields=`<div class="formgrid"><div class="field full"><label>Produto *</label><select name="productId" required>${prods}</select></div><div class="field"><label>Cliente</label><input name="customer" placeholder="Avulso"></div><div class="field"><label>Data</label><input name="date" type="date" value="${dateBack(0)}"></div><div class="field"><label>Quantidade *</label><input name="qty" type="number" min="1" value="1" required></div><div class="field"><label>Preço unitário (R$)</label><input name="unitPrice" type="number" min="0" step="0.01" value="${product(db.products[0]?.id)?.sale||0}"></div><div class="field full"><label>Observação</label><textarea name="note"></textarea></div></div>`;saveFn=f=>{if(!product(f.productId))throw Error('Cadastre um produto primeiro.');db.orders.unshift({id:id(),...f,qty:Number(f.qty),unitPrice:Number(f.unitPrice),status:'Em aberto'})}}
 else if(kind==='account'){let kindName=data==='payable'?'payable':'receivable';title=kindName==='payable'?'Nova conta a pagar':'Nova conta a receber';fields=`<div class="formgrid"><div class="field full"><label>Descrição *</label><input name="description" required placeholder="Ex.: Compra de lote"></div><div class="field"><label>Cliente / fornecedor</label><input name="party"></div><div class="field"><label>Valor (R$) *</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Vencimento</label><input name="dueDate" type="date" value="${dateBack(0)}"></div><div class="field"><label>Categoria</label><input name="category" placeholder="Compra, aluguel..."></div></div>`;saveFn=f=>{if(!f.description.trim()||Number(f.amount)<=0)throw Error('Informe descrição e valor.');let obj={id:id(),...f,amount:Number(f.amount),status:'Em aberto'};(kindName==='payable'?db.payables:db.receivables).unshift(obj)}}else if(kind==='supplier'){title='Novo fornecedor';fields=`<div class="formgrid"><div class="field full"><label>Nome da empresa *</label><input name="name" required placeholder="Nome do fornecedor"></div><div class="field"><label>Contato</label><input name="contact" placeholder="Pessoa de contato"></div><div class="field"><label>Telefone / WhatsApp</label><input name="phone" placeholder="(11) 99999-9999"></div><div class="field full"><label>E-mail</label><input name="email" type="email" placeholder="contato@empresa.com"></div></div>`;saveFn=f=>{if(!f.name.trim())throw Error('Informe o nome do fornecedor.');db.suppliers.unshift({id:id(),...f})}}else if(kind==='supply'){
@@ -1589,15 +1866,48 @@ function exportSales(fmtType) {
   toast('Vendas exportadas em CSV.');
 }
 
-const GP_XLSX_HEADERS = [
+const GP_XLSX_BASE_HEADERS = [
   'SKU', 'Foto / arquivo', 'Descrição', 'Qtd.', 'Preço de compra (R$)',
   'Imposto de importação (R$)', 'Frete rateado (R$)', 'Embalagem (R$)',
   'Outros custos (R$)', 'Custo total unitário (R$)', 'Margem desejada (%)',
-  'Preço sugerido (R$)', 'Lucro estimado unitário (R$)', 'Lucro total estimado (R$)'
+  'Preço Venda Direta (R$)', 'Lucro unitário Direta (R$)', 'Lucro total estimado (R$)'
 ];
 
-function gpBuildCatalogSheet(items) {
-  const aoa = [GP_XLSX_HEADERS];
+function gpXlsxMarketChannels() {
+  const list = (db.pricingChannels || []).filter(c => String(c.name || '').toLowerCase() !== 'venda direta');
+  if (list.length) return list;
+  return [
+    { name: 'Mercado Livre Clássico', fee: 12, extra: 0, fixed: 6, shipping: 0, note: 'Exemplo' },
+    { name: 'Mercado Livre Premium', fee: 17, extra: 0, fixed: 6, shipping: 0, note: 'Exemplo' },
+    { name: 'Shopee', fee: 14, extra: 0, fixed: 4, shipping: 0, note: 'Exemplo' }
+  ];
+}
+
+function gpBuildRatesSheet(channels) {
+  const aoa = [['Canal', 'Comissão (%)', 'Taxa extra (%)', 'Taxa fixa (R$)', 'Frete do canal (R$)', 'Observação']];
+  channels.forEach(ch => {
+    aoa.push([
+      ch.name || '',
+      { t: 'n', v: Number(ch.fee || 0) / 100, z: '0.0%' },
+      { t: 'n', v: Number(ch.extra || 0) / 100, z: '0.0%' },
+      { t: 'n', v: Number(ch.fixed || 0), z: '#,##0.00' },
+      { t: 'n', v: Number(ch.shipping || 0), z: '#,##0.00' },
+      ch.note || ''
+    ]);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [{ wch: 28 }, { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 18 }, { wch: 36 }];
+  return ws;
+}
+
+function gpBuildCatalogSheet(items, channels) {
+  const mkt = channels || gpXlsxMarketChannels();
+  const headers = [
+    ...GP_XLSX_BASE_HEADERS,
+    ...mkt.map(ch => `Preço ${ch.name} (R$)`),
+    'Categoria', 'Subcategoria', 'Sob encomenda'
+  ];
+  const aoa = [headers];
   items.forEach((p, idx) => {
     const r = idx + 2;
     const cost = Number(p.cost || 0);
@@ -1611,7 +1921,7 @@ function gpBuildCatalogSheet(items) {
     const margin = totalCost > 0 ? Number(((sale - totalCost) / totalCost).toFixed(4)) : 0;
     const unitProfit = Number((sale - totalCost).toFixed(2));
     const totalProfit = Number((unitProfit * qty).toFixed(2));
-    aoa.push([
+    const row = [
       p.sku || '',
       p.image_url || (p.image && p.image.startsWith('http') ? p.image : ''),
       p.name || '',
@@ -1626,13 +1936,43 @@ function gpBuildCatalogSheet(items) {
       { t: 'n', v: sale, f: `J${r}*(1+K${r})`, z: '#,##0.00' },
       { t: 'n', v: unitProfit, f: `L${r}-J${r}`, z: '#,##0.00' },
       { t: 'n', v: totalProfit, f: `M${r}*D${r}`, z: '#,##0.00' }
-    ]);
+    ];
+    mkt.forEach((ch, ci) => {
+      const cr = ci + 2;
+      const saved = p.marketPrices && Number(p.marketPrices[ch.name]) > 0 ? Number(p.marketPrices[ch.name]) : 0;
+      const calcVal = (typeof gpCalcChannelPriceForProduct === 'function')
+        ? Number(gpCalcChannelPriceForProduct(p, ch) || 0)
+        : 0;
+      if (saved > 0) {
+        row.push({ t: 'n', v: saved, z: '#,##0.00' });
+      } else {
+        const denom = 1 - ((Number(ch.fee || 0) + Number(ch.extra || 0)) / 100);
+        if (denom > 0) {
+          row.push({
+            t: 'n',
+            v: calcVal,
+            f: `ROUNDUP((L${r}+'Taxas dos canais'!$D$${cr}+'Taxas dos canais'!$E$${cr})/(1-('Taxas dos canais'!$B$${cr}+'Taxas dos canais'!$C$${cr})),2)`,
+            z: '#,##0.00'
+          });
+        } else {
+          row.push({ t: 'n', v: 0, z: '#,##0.00' });
+        }
+      }
+    });
+    row.push(
+      p.category || '',
+      p.subcategory || '',
+      p.made_to_order ? 'Sim' : 'Não'
+    );
+    aoa.push(row);
   });
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   ws['!cols'] = [
     { wch: 14 }, { wch: 28 }, { wch: 36 }, { wch: 8 },
     { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 },
-    { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 20 }
+    { wch: 20 }, { wch: 18 }, { wch: 20 }, { wch: 20 }, { wch: 20 },
+    ...mkt.map(() => ({ wch: 22 })),
+    { wch: 18 }, { wch: 18 }, { wch: 15 }
   ];
   return ws;
 }
@@ -1640,29 +1980,40 @@ function gpBuildCatalogSheet(items) {
 function downloadCatalogTemplateXlsx() {
   if (typeof XLSX === 'undefined') return toast('Biblioteca Excel indisponível.');
   const wb = XLSX.utils.book_new();
+  const mkt = gpXlsxMarketChannels();
   const sampleItems = [
-    { sku: 'EX001', image_url: 'https://exemplo.com/foto.webp', name: 'Produto Exemplo 1', qty: 5, cost: 50, tax: 0, inboundFreight: 5, supplies: 2, outboundFreight: 0, sale: 85.50 }
+    {
+      sku: 'EX001', image_url: 'https://exemplo.com/foto.webp', name: 'Produto Exemplo 1',
+      qty: 5, cost: 50, tax: 0, inboundFreight: 5, supplies: 2, outboundFreight: 0, sale: 85.50,
+      category: (db.categories && db.categories[0]) || 'GERAL', subcategory: '', made_to_order: false,
+      marketPrices: {}
+    }
   ];
   const guide = [
     ['COMO USAR A PLANILHA', ''],
     ['1. Cadastre um produto por linha', 'Use uma linha para cada modelo/variação que tenha custo ou preço diferente.'],
     ['2. SKU', 'O SKU é a chave para atualizar estoque e preços sem apagar as fotos já salvas no painel.'],
     ['3. Foto / arquivo', 'Cole uma URL externa de imagem (recomendado para economizar Storage).'],
-    ['4. Fórmulas automáticas', 'As colunas Custo total (J), Preço sugerido (L), Lucro unitário (M) e Lucro total (N) já vão com fórmulas de soma e porcentagem.'],
-    ['5. Margem desejada (%)', 'Altere a coluna K (ex: 50% ou 0,50) e o Preço sugerido e Lucro serão recalculados na hora.']
+    ['4. Fórmulas automáticas', 'Custo total (J), Preço Venda Direta (L), Lucro unitário (M), Lucro total (N) e os preços de marketplace não travados já vêm com fórmulas.'],
+    ['5. Margem desejada (%)', 'Altere a coluna K (ex: 50% ou 0,50) e o Preço Venda Direta, Lucro e Marketplaces serão recalculados automaticamente.'],
+    ['6. Preços nos Marketplaces', 'Edite qualquer coluna "Preço <Canal> (R$)" para salvar um valor fixo no painel, ou ajuste as taxas na aba "Taxas dos canais".'],
+    ['7. Sob encomenda', 'Preencha "Sim" ou "Não" na coluna Sob encomenda para controlar se o item aparece na vitrine mesmo com estoque zerado.']
   ];
-  XLSX.utils.book_append_sheet(wb, gpBuildCatalogSheet(sampleItems), 'Catálogo e custos');
+  XLSX.utils.book_append_sheet(wb, gpBuildCatalogSheet(sampleItems, mkt), 'Catálogo e custos');
+  XLSX.utils.book_append_sheet(wb, gpBuildRatesSheet(mkt), 'Taxas dos canais');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(guide), 'Como preencher');
   XLSX.writeFile(wb, 'modelo-catalogo-gogpos.xlsx');
-  toast('Modelo de planilha (.xlsx) com fórmulas baixado.');
+  toast('Modelo de planilha (.xlsx) com fórmulas e marketplaces baixado.');
 }
 
 function exportCatalogXlsx() {
   if (typeof XLSX === 'undefined') return toast('Biblioteca Excel indisponível.');
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, gpBuildCatalogSheet(db.products || []), 'Catálogo e custos');
+  const mkt = gpXlsxMarketChannels();
+  XLSX.utils.book_append_sheet(wb, gpBuildCatalogSheet(db.products || [], mkt), 'Catálogo e custos');
+  XLSX.utils.book_append_sheet(wb, gpBuildRatesSheet(mkt), 'Taxas dos canais');
   XLSX.writeFile(wb, `gogpos-catalogo-${dateBack(0)}.xlsx`);
-  toast('Catálogo exportado com fórmulas (.xlsx).');
+  toast('Catálogo exportado com fórmulas, marketplaces e taxas (.xlsx).');
 }
 
 function importCatalogXlsx(input) {
@@ -1683,7 +2034,21 @@ function importCatalogXlsx(input) {
         const n = Number(s);
         return Number.isFinite(n) ? n : 0;
       };
+      const parseBool = (v) => ['sim', 's', 'true', '1', 'x', 'yes'].includes(String(v ?? '').trim().toLowerCase());
+      const normKey = (s) => String(s || '').trim().toLowerCase();
       if (!db.categories.length) db.categories.push('GERAL');
+
+      const knownChannels = (db.pricingChannels || []).filter(c => normKey(c.name) !== 'venda direta');
+      const resolveChannelName = (header) => {
+        const m = String(header || '').trim().match(/^Pre[çc]o\s+(.+?)\s*\(R\$\)$/i);
+        if (!m) return '';
+        const rawName = m[1].trim();
+        const low = normKey(rawName);
+        if (['de compra', 'sugerido', 'de venda', 'venda direta', 'de venda direta'].includes(low)) return '';
+        const match = knownChannels.find(c => normKey(c.name) === low);
+        return match ? match.name : rawName;
+      };
+
       rows.forEach(r => {
         const sku = String(r['SKU'] ?? r['sku'] ?? '').trim();
         const name = String(r['Descrição'] ?? r['Descricao'] ?? r['Nome'] ?? r['name'] ?? '').trim();
@@ -1694,28 +2059,51 @@ function importCatalogXlsx(input) {
         const fre = num(r['Frete rateado (R$)'] ?? 0);
         const emb = num(r['Embalagem (R$)'] ?? 0);
         const oth = num(r['Outros custos (R$)'] ?? 0);
-        const unitCost = Number((buy + tax).toFixed(2));
-        const sale = Number(num(r['Preço sugerido (R$)'] ?? r['Preço de venda (R$)'] ?? r['sale'] ?? 0).toFixed(2));
+        const sale = Number(num(r['Preço Venda Direta (R$)'] ?? r['Preço sugerido (R$)'] ?? r['Preço de venda (R$)'] ?? r['sale'] ?? 0).toFixed(2));
         const foto = String(r['Foto / arquivo'] ?? r['image_url'] ?? '').trim();
         const safeUrl = foto.startsWith('http') ? foto : '';
+        const cat = String(r['Categoria'] ?? r['category'] ?? '').trim();
+        const sub = String(r['Subcategoria'] ?? r['subcategory'] ?? '').trim();
+        const hasMtoCol = Object.prototype.hasOwnProperty.call(r, 'Sob encomenda') || Object.prototype.hasOwnProperty.call(r, 'made_to_order');
+        const mto = hasMtoCol ? parseBool(r['Sob encomenda'] ?? r['made_to_order']) : null;
+
+        if (cat && !db.categories.includes(cat)) db.categories.push(cat);
+
+        const importedMarket = {};
+        Object.keys(r).forEach(k => {
+          const chName = resolveChannelName(k);
+          if (!chName) return;
+          const val = Number(num(r[k]).toFixed(2));
+          if (val > 0) importedMarket[chName] = val;
+        });
 
         let existing = (sku ? db.products.find(x => (x.sku || '').toLowerCase() === sku.toLowerCase()) : null)
           || (name ? db.products.find(x => x.name.toLowerCase() === name.toLowerCase()) : null);
         if (existing) {
           const diff = qty - Number(existing.qty || 0);
           existing.qty = qty;
-          if (unitCost > 0) existing.cost = unitCost;
-          existing.inboundFreight = fre;
-          existing.supplies = Number((emb + oth).toFixed(2));
+          if (buy > 0) existing.cost = Number(buy.toFixed(2));
+          if (Object.prototype.hasOwnProperty.call(r, 'Imposto de importação (R$)')) existing.tax = Number(tax.toFixed(2));
+          existing.inboundFreight = Number(fre.toFixed(2));
+          existing.supplies = Number(emb.toFixed(2));
+          if (Object.prototype.hasOwnProperty.call(r, 'Outros custos (R$)')) existing.outboundFreight = Number(oth.toFixed(2));
           if (sale > 0) existing.sale = sale;
+          if (cat) existing.category = cat;
+          if (Object.prototype.hasOwnProperty.call(r, 'Subcategoria') || Object.prototype.hasOwnProperty.call(r, 'subcategory')) existing.subcategory = sub;
+          if (mto !== null) existing.made_to_order = mto;
+          if (Object.keys(importedMarket).length) {
+            existing.marketPrices = { ...(existing.marketPrices || {}), ...importedMarket };
+          }
           if (safeUrl && !existing.image && !existing.image_url) { existing.image = safeUrl; existing.image_url = safeUrl; }
           if (diff !== 0) db.movements.unshift({ id: id(), date: dateBack(0), type: diff > 0 ? 'Entrada' : 'Saída', productId: existing.id, qty: Math.abs(diff), note: 'Sincronização via planilha .xlsx' });
           updated++;
         } else {
           const newProd = {
-            id: id(), name: name || sku, sku, category: db.categories[0] || 'GERAL', subcategory: '',
-            qty, min: 1, cost: unitCost, inboundFreight: fre, supplies: Number((emb + oth).toFixed(2)),
-            outboundFreight: 0, sale, emoji: '📦', image: safeUrl, image_url: safeUrl, gallery: [], notes: ''
+            id: id(), name: name || sku, sku, category: cat || db.categories[0] || 'GERAL', subcategory: sub,
+            qty, min: 1, cost: Number(buy.toFixed(2)), tax: Number(tax.toFixed(2)), inboundFreight: Number(fre.toFixed(2)),
+            supplies: Number(emb.toFixed(2)), outboundFreight: Number(oth.toFixed(2)), sale,
+            made_to_order: !!mto, marketPrices: importedMarket,
+            emoji: '📦', image: safeUrl, image_url: safeUrl, gallery: [], notes: ''
           };
           db.products.unshift(newProd);
           if (qty > 0) db.movements.unshift({ id: id(), date: dateBack(0), type: 'Entrada', productId: newProd.id, qty, note: 'Importação via planilha .xlsx' });
@@ -1723,7 +2111,7 @@ function importCatalogXlsx(input) {
         }
       });
       save(); renderAll(); if(typeof selectPriceProduct==='function'&&document.getElementById('priceProduct')?.value)selectPriceProduct(document.getElementById('priceProduct').value);
-      toast(`Planilha importada: ${updated} atualizado(s) e ${created} novo(s). Preços e Formar Preço atualizados!`);
+      toast(`Planilha importada: ${updated} atualizado(s) e ${created} novo(s). Custos, marketplaces e Formar Preço atualizados!`);
     } catch (err) {
       toast('Erro ao ler planilha: ' + (err.message || 'formato inválido.'));
     } finally {
@@ -1742,59 +2130,77 @@ async function syncErpToVitrineTables(){
   const {data:existingProds}=await window._gpSb.from('products').select('id,sku,name').eq('store_id',sid);
   const byKey={};
   (existingProds||[]).forEach(ep=>{byKey[(ep.sku||ep.name).toLowerCase()]=ep.id;});
+  let anyMediaUpdated=false;
   for(const p of (db.products||[])){
-    let image_url=p.image_url||'';
+    const safeKey=(p.sku||p.id||'item').replace(/[^a-zA-Z0-9_-]/g,'_');
+    const stamp=Date.now();
+    const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const ownedRe=new RegExp('^'+escRe(safeKey)+'(_g\\d+)?(_\\d+)?\\.webp$');
+    const hasNewMain=!!(p.image&&p.image.startsWith('data:image/'));
+    const hasNewGal=Array.isArray(p.gallery)&&p.gallery.some(gu=>String(gu||'').startsWith('data:image/'));
+
+    let image_url='';
     if(p.image&&p.image.startsWith('http')){
       image_url=p.image;
-    }else if(p.image&&p.image.startsWith('data:image/')){
+    }else if(hasNewMain){
       try{
         const r=await fetch(p.image);
         const rawBlob=await r.blob();
         const blob=await gpCompressToWebP(rawBlob,1000,0.80);
-        const path=`${sid}/${(p.sku||p.id||'item').replace(/[^a-zA-Z0-9_-]/g,'_')}.webp`;
+        const path=`${sid}/${safeKey}_${stamp}.webp`;
         const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,blob,{contentType:'image/webp',upsert:true});
         if(!upErr){
-          image_url=window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+          image_url=window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
           p.image_url=image_url;
           p.image=image_url;
+          anyMediaUpdated=true;
         }
+      }catch(e){console.error('Upload capa falhou:',e);}
+    }else{
+      image_url=p.image_url||'';
+    }
+
+    const rawGal=Array.isArray(p.gallery)?p.gallery:[];
+    const cleanGal=[];
+    for(let gi=0;gi<rawGal.length;gi++){
+      const gu=String(rawGal[gi]||'').trim();
+      if(!gu)continue;
+      if(gu.startsWith('data:image/')){
+        try{
+          const r=await fetch(gu);
+          const rawBlob=await r.blob();
+          const blob=await gpCompressToWebP(rawBlob,1000,0.80);
+          const path=`${sid}/${safeKey}_g${gi}_${stamp}.webp`;
+          const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,blob,{contentType:'image/webp',upsert:true});
+          if(!upErr){
+            cleanGal.push(window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl);
+            anyMediaUpdated=true;
+          }
+        }catch(e){console.error('Upload galeria falhou:',e);}
+      }else{
+        cleanGal.push(gu);
+      }
+    }
+    p.gallery=cleanGal;
+
+    // Remove TODOS os arquivos antigos deste produto no Storage que não estão mais em uso
+    if(hasNewMain||hasNewGal||(!image_url&&!cleanGal.length)){
+      try{
+        const {data:listed}=await window._gpSb.storage.from('product-images').list(sid,{search:safeKey});
+        const keepUrls=[image_url,...cleanGal].filter(Boolean);
+        const keepNames=new Set(keepUrls.map(u=>u.split('?')[0].split('/').pop()));
+        const toDelete=(listed||[]).map(f=>f.name).filter(n=>ownedRe.test(n)&&!keepNames.has(n)).map(n=>`${sid}/${n}`);
+        if(toDelete.length)await window._gpSb.storage.from('product-images').remove(toDelete);
       }catch{}
     }
+
     const key=((p.sku||p.name)||'').toLowerCase();
     const payload={
       store_id:sid,category_name:p.category||'GERAL',subcategory:p.subcategory||'',
       name:p.name,sku:p.sku||'',qty:Number(p.qty)||0,min_qty:Number(p.min)||1,
       cost:Number(p.cost)||0,inbound_freight:Number(p.inboundFreight)||0,supplies:Number(p.supplies)||0,
       outbound_freight:Number(p.outboundFreight)||0,sale_price:Number(p.sale)||0,
-      image_url,gallery_urls:await (async()=>{
-        const raw=Array.isArray(p.gallery)?p.gallery:[];
-        const out=[];
-        const safeKey=(p.sku||p.id||'item').replace(/[^a-zA-Z0-9_-]/g,'_');
-        for(let gi=0;gi<raw.length;gi++){
-          const gu=String(raw[gi]||'').trim();
-          if(!gu)continue;
-          if(gu.startsWith('data:image/')){
-            try{
-              const r=await fetch(gu);
-              const rawBlob=await r.blob();
-              const blob=await gpCompressToWebP(rawBlob,1000,0.80);
-              const path=`${sid}/${safeKey}_g${gi}.webp`;
-              const {error:upErr}=await window._gpSb.storage.from('product-images').upload(path,blob,{contentType:'image/webp',upsert:true});
-              if(!upErr)out.push(window._gpSb.storage.from('product-images').getPublicUrl(path).data.publicUrl+'?v='+Date.now());
-              else out.push(gu);
-            }catch{out.push(gu);}
-          }else{out.push(gu);}
-        }
-        // Remove fotos antigas extras (_g*.webp) do Storage que não existem mais na nova galeria
-        try{
-          const {data:listed}=await window._gpSb.storage.from('product-images').list(sid,{search:`${safeKey}_g`});
-          const keepNames=new Set(out.map((u,i)=>`${safeKey}_g${i}.webp`));
-          const toDelete=(listed||[]).map(f=>f.name).filter(n=>n.startsWith(`${safeKey}_g`)&&!keepNames.has(n)).map(n=>`${sid}/${n}`);
-          if(toDelete.length)await window._gpSb.storage.from('product-images').remove(toDelete);
-        }catch{}
-        p.gallery=out;
-        return out;
-      })(),made_to_order:!!p.madeToOrder,notes:p.notes||'',active:true
+      image_url,gallery_urls:cleanGal,made_to_order:!!p.madeToOrder,notes:p.notes||'',active:true
     };
     let res;
     if(byKey[key]){
@@ -1808,6 +2214,9 @@ async function syncErpToVitrineTables(){
       if(byKey[key])await window._gpSb.from('products').update(payload).eq('id',byKey[key]);
       else await window._gpSb.from('products').insert(payload);
     }
+  }
+  if(anyMediaUpdated){
+    await window._gpSb.from('stores').update({erp_data:db}).eq('id',sid);
   }
   const activeKeys=new Set((db.products||[]).map(p=>((p.sku||p.name)||'').toLowerCase()).filter(Boolean));
   for(const ep of (existingProds||[])){
@@ -1824,7 +2233,9 @@ async function gpLoadErp(){
   document.getElementById('erpStoreSub').textContent=s.name||'Minha Loja';
   if(document.getElementById('sideStoreName'))document.getElementById('sideStoreName').textContent=s.name||'GogPos';
   if(document.getElementById('crumbStore'))document.getElementById('crumbStore').textContent=s.name||'GogPos';
-  if(document.getElementById('cloudAvatar'))document.getElementById('cloudAvatar').textContent=((window._gpUser?.email||'G')[0]).toUpperCase();
+  if(document.getElementById('cloudAvatar'))document.getElementById('cloudAvatar').textContent=((s.name||window._gpUser?.email||'G')[0]).toUpperCase();
+  if(document.getElementById('gpMenuStore'))document.getElementById('gpMenuStore').textContent=s.name||'Minha Loja';
+  if(document.getElementById('gpMenuEmail'))document.getElementById('gpMenuEmail').textContent=window._gpUser?.email||'Conta conectada';
   if(s.erp_data&&typeof s.erp_data==='object'&&Array.isArray(s.erp_data.products)){
     db=Object.assign({},seed,s.erp_data);
   }else{
@@ -2666,6 +3077,17 @@ function gpSavePurchaseNote() {
 }
 
 
+
+function gpClearAllProductPhotos(){
+  const mainInp=document.getElementById('photoData');
+  const prevEl=document.getElementById('photoPreview');
+  const galEl=document.getElementById('galleryText');
+  if(mainInp)mainInp.value='';
+  if(prevEl)prevEl.innerHTML='📦';
+  if(galEl)galEl.value='';
+  if(typeof gpRenderGalleryPreview==='function')gpRenderGalleryPreview();
+  toast('Fotos limpas. Escolha as novas fotos ou salve.');
+}
 function gpRenderGalleryPreview(){
   const box=document.getElementById('gpGalleryPreview');
   const galEl=document.getElementById('galleryText');
@@ -2705,7 +3127,76 @@ function gpPromoteGalleryPhoto(idx){
   gpRenderGalleryPreview();
 }
 
-gpInitSession();</script></body></html>
+gpInitSession();
+function toggleAccountMenu(e){
+  if(e)e.stopPropagation();
+  const w=document.getElementById('gpAcctWrap');
+  if(w)w.classList.toggle('open');
+}
+function closeAccountMenu(){
+  const w=document.getElementById('gpAcctWrap');
+  if(w)w.classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const w=document.getElementById('gpAcctWrap');
+  if(w&&w.classList.contains('open')&&!w.contains(e.target))w.classList.remove('open');
+});
+function openAccountModal(){
+  const email=window._gpUser?.email||'—';
+  const storeName=window._gpStore?.name||'Minha Loja';
+  const slug=window._gpStore?.slug||'';
+  document.getElementById('modalTitle').textContent='Minha conta & Segurança';
+  document.querySelector('.modal').style.width='min(560px,100%)';
+  document.querySelector('.modalfoot .btn').textContent='Fechar';
+  document.getElementById('modalBody').innerHTML=`
+    <div style="background:#faf5ff;border:1px solid #e9d5ff;border-radius:12px;padding:12px 14px;margin-bottom:16px">
+      <div class="quickrow" style="border:0;padding:4px 0"><span>Loja conectada</span><b>${esc(storeName)}</b></div>
+      <div class="quickrow" style="border:0;padding:4px 0"><span>E-mail da conta</span><b>${esc(email)}</b></div>
+      ${slug?`<div class="quickrow" style="border:0;padding:4px 0"><span>Slug da vitrine</span><b>${esc(slug)}</b></div>`:''}
+    </div>
+    <h4 style="margin:0 0 10px;font-size:13.5px">Alterar senha</h4>
+    <div class="formgrid">
+      <div class="field full"><label>Nova senha (mínimo 6 caracteres)</label><input id="acctNewPass" type="password" autocomplete="new-password" placeholder="Digite a nova senha"></div>
+      <div class="field full"><label>Confirmar nova senha</label><input id="acctNewPass2" type="password" autocomplete="new-password" placeholder="Repita a nova senha"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button type="button" class="btn primary" onclick="gpChangePassword()">Atualizar senha</button>
+      <button type="button" class="btn" onclick="gpSendPasswordReset()">Enviar link por e-mail</button>
+    </div>
+  `;
+  document.getElementById('modalSave').hidden=true;
+  document.getElementById('modalback').classList.add('show');
+}
+async function gpChangePassword(){
+  const p1=document.getElementById('acctNewPass')?.value||'';
+  const p2=document.getElementById('acctNewPass2')?.value||'';
+  if(p1.length<6)return toast('A nova senha precisa ter pelo menos 6 caracteres.');
+  if(p1!==p2)return toast('As senhas não coincidem.');
+  if(!window._gpSb)return toast('Conexão Supabase indisponível.');
+  try{
+    const {error}=await window._gpSb.auth.updateUser({password:p1});
+    if(error)return toast('Erro ao atualizar senha: '+error.message);
+    document.getElementById('acctNewPass').value='';
+    document.getElementById('acctNewPass2').value='';
+    closeModal();
+    toast('Senha atualizada com sucesso!');
+  }catch(e){
+    toast('Erro ao atualizar senha.');
+  }
+}
+async function gpSendPasswordReset(){
+  const email=window._gpUser?.email||'';
+  if(!email||!window._gpSb)return toast('E-mail da conta não encontrado.');
+  try{
+    const {error}=await window._gpSb.auth.resetPasswordForEmail(email);
+    if(error)return toast('Erro ao enviar link: '+error.message);
+    toast('Link de redefinição enviado para '+email);
+  }catch(e){
+    toast('Erro ao enviar link de redefinição.');
+  }
+}
+
+</script></body></html>
 
 
 
