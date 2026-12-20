@@ -295,7 +295,7 @@
     <button type="button" class="subtab" data-sub="categories" onclick="switchSubtab('products','categories')">Categorias</button>
     <button type="button" class="subtab" data-sub="movements" onclick="switchSubtab('products','movements')">Movimentações</button>
   </div>
-  <div class="subpanel active" id="sub-products"><div class="pagehead"><div><h1>Produtos</h1><p>Organize seu acervo e acompanhe cada unidade.</p></div><div class="actions"><button class="btn" type="button" onclick="downloadCatalogTemplateXlsx()">⇩ &nbsp;Modelo .xlsx</button><button class="btn" type="button" onclick="exportCatalogXlsx()">⇩ &nbsp;Exportar .xlsx</button><button class="btn" type="button" onclick="document.getElementById('importXlsxFile').click()">⇧ &nbsp;Importar .xlsx</button><input id="importXlsxFile" type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importCatalogXlsx(this)"><button class="btn primary" onclick="openModal('product')">＋ &nbsp;Cadastrar produto</button></div></div><div class="toolbar"><div class="filters"><select id="productCategory" onchange="renderProducts()"><option value="">Todas as categorias</option></select><select id="productSubcategory" onchange="renderProducts()"><option value="">Todas as linhas / franquias</option></select><select id="productStatus" onchange="renderProducts()"><option value="">Todos os estoques</option><option value="ok">Disponível</option><option value="low">Estoque baixo</option><option value="out">Sem estoque</option></select><select id="productSort" onchange="renderProducts()" title="Ordenar produtos"><option value="oldest">Primeiros cadastrados</option><option value="newest">Últimos cadastrados</option><option value="name-asc">Produto (A → Z)</option><option value="name-desc">Produto (Z → A)</option><option value="sku-asc">SKU (A → Z)</option><option value="category-asc">Categoria (A → Z)</option><option value="sub-asc">Linha / franquia (A → Z)</option><option value="qty-desc">Maior estoque</option><option value="qty-asc">Menor estoque</option><option value="price-desc">Maior preço</option><option value="price-asc">Menor preço</option></select></div><div class="tabletools"><input class="search" id="productSearch" placeholder="⌕  Buscar produto, SKU..." oninput="renderProducts()"></div></div><div class="card tablecard"><div class="tablewrap"><table><thead><tr><th>Produto</th><th>SKU</th><th>Categoria</th><th>Linha / franquia</th><th>Estoque</th><th>Custo total</th><th>Preço venda</th><th>Situação</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div></div></div>
+  <div class="subpanel active" id="sub-products"><div class="pagehead"><div><h1>Produtos</h1><p>Organize seu acervo e acompanhe cada unidade.</p></div><div class="actions"><button class="btn" type="button" onclick="downloadCatalogTemplateXlsx()">⇩ &nbsp;Modelo .xlsx</button><button class="btn" type="button" onclick="exportCatalogXlsx()">⇩ &nbsp;Exportar .xlsx</button><button class="btn" type="button" onclick="exportGeneralAdsXlsx()" title="Exporta SKU, fotos 1 a 6, descrição, estoque, custos e preços de todos os canais">⇩ &nbsp;Exportar anúncios</button><button class="btn" type="button" onclick="document.getElementById('importXlsxFile').click()">⇧ &nbsp;Importar .xlsx</button><input id="importXlsxFile" type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importCatalogXlsx(this)"><button class="btn primary" onclick="openModal('product')">＋ &nbsp;Cadastrar produto</button></div></div><div class="toolbar"><div class="filters"><select id="productCategory" onchange="renderProducts()"><option value="">Todas as categorias</option></select><select id="productSubcategory" onchange="renderProducts()"><option value="">Todas as linhas / franquias</option></select><select id="productStatus" onchange="renderProducts()"><option value="">Todos os estoques</option><option value="ok">Disponível</option><option value="low">Estoque baixo</option><option value="out">Sem estoque</option></select><select id="productSort" onchange="renderProducts()" title="Ordenar produtos"><option value="oldest">Primeiros cadastrados</option><option value="newest">Últimos cadastrados</option><option value="name-asc">Produto (A → Z)</option><option value="name-desc">Produto (Z → A)</option><option value="sku-asc">SKU (A → Z)</option><option value="category-asc">Categoria (A → Z)</option><option value="sub-asc">Linha / franquia (A → Z)</option><option value="qty-desc">Maior estoque</option><option value="qty-asc">Menor estoque</option><option value="price-desc">Maior preço</option><option value="price-asc">Menor preço</option></select></div><div class="tabletools"><input class="search" id="productSearch" placeholder="⌕  Buscar produto, SKU..." oninput="renderProducts()"></div></div><div class="card tablecard"><div class="tablewrap"><table><thead><tr><th>Produto</th><th>SKU</th><th>Categoria</th><th>Linha / franquia</th><th>Estoque</th><th>Custo total</th><th>Preço venda</th><th>Situação</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div></div></div>
   <div class="subpanel" id="sub-categories"><div class="pagehead"><div><h1>Categorias</h1><p>Crie grupos para deixar seu catálogo organizado.</p></div><div class="actions"><button class="btn primary" onclick="openModal('category')">＋ &nbsp;Nova categoria</button></div></div><div class="card tablecard"><div class="cardhead"><h3>Suas categorias</h3><span id="categoryCount"></span></div><div class="tablewrap"><table><thead><tr><th>Categoria</th><th>Produtos</th><th>Unidades em estoque</th><th></th></tr></thead><tbody id="categoryRows"></tbody></table></div></div></div>
   <div class="subpanel" id="sub-movements"><div class="pagehead"><div><h1>Movimentações</h1><p>Saídas, ajustes e entradas manuais do seu estoque.</p></div><div class="actions"><button class="btn primary" onclick="openModal('movement')">＋ &nbsp;Nova movimentação</button></div></div><div class="toolbar"><div class="filters"><select id="movementType" onchange="renderMovements()"><option value="">Todos os tipos</option><option value="Entrada">Entrada</option><option value="Saída">Saída</option><option value="Ajuste">Ajuste</option></select></div><input class="search" id="movementSearch" placeholder="⌕  Buscar produto..." oninput="renderMovements()"></div><div class="card tablecard"><div class="tablewrap"><table><thead><tr><th>Data</th><th>Tipo</th><th>Produto</th><th>Quantidade</th><th>Motivo / observação</th></tr></thead><tbody id="movementRows"></tbody></table></div></div></div>
 </section>
@@ -2014,6 +2014,111 @@ function exportCatalogXlsx() {
   XLSX.utils.book_append_sheet(wb, gpBuildRatesSheet(mkt), 'Taxas dos canais');
   XLSX.writeFile(wb, `gogpos-catalogo-${dateBack(0)}.xlsx`);
   toast('Catálogo exportado com fórmulas, marketplaces e taxas (.xlsx).');
+}
+
+function gpCollectHttpPhotos(p) {
+  const seen = new Set();
+  const urls = [];
+  let hasInline = false;
+  const push = (u) => {
+    const s = String(u || '').trim();
+    if (!s) return;
+    if (s.startsWith('data:image/')) { hasInline = true; return; }
+    if (!/^https?:\/\//i.test(s)) return;
+    if (seen.has(s)) return;
+    seen.add(s);
+    urls.push(s);
+  };
+  push(p.image_url);
+  push(p.image);
+  if (Array.isArray(p.gallery)) p.gallery.forEach(push);
+  if (Array.isArray(p.gallery_urls)) p.gallery_urls.forEach(push);
+  return { urls, hasInline };
+}
+
+function exportGeneralAdsXlsx() {
+  if (typeof XLSX === 'undefined') return toast('Biblioteca Excel indisponível.');
+  const mkt = gpXlsxMarketChannels();
+  const headers = [
+    'SKU', 'Título / Produto', 'Descrição / Detalhes',
+    'Categoria', 'Linha / Subcategoria',
+    'Estoque', 'Estoque mínimo', 'Sob encomenda',
+    'Foto 1', 'Foto 2', 'Foto 3', 'Foto 4', 'Foto 5', 'Foto 6',
+    'Qtd. fotos (link)', 'Aviso de fotos',
+    'Preço Venda Direta (R$)',
+    ...mkt.map(ch => `Preço ${ch.name} (R$)`),
+    'Preço de compra (R$)', 'Imposto de importação (R$)',
+    'Frete compra (R$)', 'Embalagem / Kit (R$)',
+    'Frete venda / Outros (R$)', 'Custo total unitário (R$)'
+  ];
+  const aoa = [headers];
+  const costStartCol = 17 + mkt.length; // 0-indexed index of 'Preço de compra (R$)'
+  const colLetter = (idx) => {
+    let n = idx + 1, s = '';
+    while (n > 0) { const rem = (n - 1) % 26; s = String.fromCharCode(65 + rem) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  };
+  const cStart = colLetter(costStartCol);
+  const cEnd = colLetter(costStartCol + 4);
+
+  const items = db.products || [];
+  items.forEach((p, idx) => {
+    const r = idx + 2;
+    const { urls, hasInline } = gpCollectHttpPhotos(p);
+    const cost = Number(p.cost || 0);
+    const tax = Number(p.tax || 0);
+    const inb = Number(p.inboundFreight || 0);
+    const sup = Number(p.supplies || 0);
+    const out = Number(p.outboundFreight || 0);
+    const totalCost = Number((cost + tax + inb + sup + out).toFixed(2));
+    const warn = hasInline ? 'Tem foto local ainda não enviada p/ nuvem' : (urls.length === 0 ? 'Sem link de foto' : '');
+
+    const row = [
+      p.sku || '',
+      p.name || '',
+      p.notes || '',
+      p.category || '',
+      p.subcategory || '',
+      Number(p.qty || 0),
+      Number(p.min || 0),
+      p.made_to_order ? 'Sim' : 'Não',
+      urls[0] || '', urls[1] || '', urls[2] || '', urls[3] || '', urls[4] || '', urls[5] || '',
+      urls.length,
+      warn,
+      { t: 'n', v: Number(p.sale || 0), z: '#,##0.00' },
+      ...mkt.map(ch => {
+        const val = (typeof gpCalcChannelPriceForProduct === 'function')
+          ? Number(gpCalcChannelPriceForProduct(p, ch) || 0)
+          : (p.marketPrices && Number(p.marketPrices[ch.name]) > 0 ? Number(p.marketPrices[ch.name]) : 0);
+        return { t: 'n', v: val, z: '#,##0.00' };
+      }),
+      { t: 'n', v: cost, z: '#,##0.00' },
+      { t: 'n', v: tax, z: '#,##0.00' },
+      { t: 'n', v: inb, z: '#,##0.00' },
+      { t: 'n', v: sup, z: '#,##0.00' },
+      { t: 'n', v: out, z: '#,##0.00' },
+      { t: 'n', v: totalCost, f: `SUM(${cStart}${r}:${cEnd}${r})`, z: '#,##0.00' }
+    ];
+    aoa.push(row);
+  });
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [
+    { wch: 14 }, { wch: 36 }, { wch: 48 },
+    { wch: 18 }, { wch: 18 },
+    { wch: 9 }, { wch: 14 }, { wch: 14 },
+    { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 30 },
+    { wch: 14 }, { wch: 30 },
+    { wch: 20 },
+    ...mkt.map(() => ({ wch: 22 })),
+    { wch: 16 }, { wch: 18 }, { wch: 14 }, { wch: 16 }, { wch: 18 }, { wch: 20 }
+  ];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Anúncios e Produtos');
+  XLSX.utils.book_append_sheet(wb, gpBuildRatesSheet(mkt), 'Taxas dos canais');
+  XLSX.writeFile(wb, `gogpos-anuncios-geral-${dateBack(0)}.xlsx`);
+  toast(`Exportação geral concluída (${items.length} produto(s), fotos 1 a 6, descrição e preços)!`);
 }
 
 function importCatalogXlsx(input) {
