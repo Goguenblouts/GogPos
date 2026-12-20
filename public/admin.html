@@ -177,6 +177,18 @@
   .gp-acct-name{max-width:95px}
 }
 
+
+/* ===== Top-Left Version Badge & Changelog ===== */
+.gp-ver-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer;transition:.15s;vertical-align:middle}
+.gp-ver-btn:hover{background:#ede9fe;border-color:#c4b5fd}
+.gp-ver-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;flex:none}
+.gp-cl-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fafaff}
+.gp-cl-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.gp-cl-tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#7c3aed;color:#fff;font-size:11.5px;font-weight:800}
+.gp-cl-tag.old{background:#ede9fe;color:#5b21b6}
+.gp-cl-date{font-size:11.5px;color:var(--muted);font-weight:600}
+.gp-cl-list{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+
 </style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -287,7 +299,7 @@
   <button data-page="vitrine" title="Personalizar vitrine, rodapé e banners"><span class="ico">🛍</span><span class="label">Minha Vitrine</span></button>
   <button data-page="settings" title="Configurações"><span class="ico">⚙</span><span class="label">Configurações</span></button>
   <button data-page="manuals" title="Manuais e passo a passo"><span class="ico">📘</span><span class="label">Manuais</span></button>
-</nav><input hidden type="file" id="restoreFile" accept=".json"><div class="sidefoot"><span id="sideStoreName">GogPos ERP</span><br><b style="color:#c084fc">Sincronizado na nuvem</b></div></aside><main class="main"><div class="top"><div class="crumb"><span id="crumbStore">GogPos</span> <span style="color:#c3c4cf"> / </span> <span id="crumb">Visão geral</span></div><div class="topright"><span class="today" id="today"></span><div class="gp-acct-wrap" id="gpAcctWrap"><button type="button" class="gp-acct-btn" id="gpAcctBtn" onclick="toggleAccountMenu(event)"><span class="gp-acct-avatar" id="cloudAvatar">G</span><span class="gp-acct-name" id="erpStoreSub">Minha Loja</span><span class="gp-acct-caret">▾</span></button><div class="gp-acct-menu" id="gpAcctMenu"><div class="gp-acct-head"><b id="gpMenuStore">Minha Loja</b><span id="gpMenuEmail">Conta conectada</span></div><button type="button" class="gp-acct-item" onclick="closeAccountMenu();openAccountModal()"><span class="ico">👤</span>Minha conta &amp; Senha</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();navigate('vitrine')"><span class="ico">🛍</span>Minha Vitrine</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();navigate('settings')"><span class="ico">⚙</span>Configurações da loja</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();openMyVitrine()"><span class="ico">↗</span>Abrir vitrine online</button><div class="gp-acct-sep"></div><button type="button" class="gp-acct-item danger" onclick="closeAccountMenu();gogposLogout()"><span class="ico">⎋</span>Sair da conta</button></div></div></div></div>
+</nav><input hidden type="file" id="restoreFile" accept=".json"><div class="sidefoot"><span id="sideStoreName">GogPos ERP</span><br><b style="color:#c084fc">Sincronizado na nuvem</b></div></aside><main class="main"><div class="top"><div class="crumb"><button type="button" class="gp-ver-btn" id="gpVersionBtn" onclick="openChangelogModal()" title="Ver versão e novidades do GogPos"><span class="gp-ver-dot"></span><span id="gpVersionLabel">v2.4.0</span><span style="font-weight:600;color:#7c3aed">· Novidades</span></button> <span style="color:#c3c4cf"> / </span> <span id="crumb">Visão geral</span></div><div class="topright"><span class="today" id="today"></span><div class="gp-acct-wrap" id="gpAcctWrap"><button type="button" class="gp-acct-btn" id="gpAcctBtn" onclick="toggleAccountMenu(event)"><span class="gp-acct-avatar" id="cloudAvatar">G</span><span class="gp-acct-name" id="erpStoreSub">Minha Loja</span><span class="gp-acct-caret">▾</span></button><div class="gp-acct-menu" id="gpAcctMenu"><div class="gp-acct-head"><b id="gpMenuStore">Minha Loja</b><span id="gpMenuEmail">Conta conectada</span></div><button type="button" class="gp-acct-item" onclick="closeAccountMenu();openAccountModal()"><span class="ico">👤</span>Minha conta &amp; Senha</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();navigate('vitrine')"><span class="ico">🛍</span>Minha Vitrine</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();navigate('settings')"><span class="ico">⚙</span>Configurações da loja</button><button type="button" class="gp-acct-item" onclick="closeAccountMenu();openMyVitrine()"><span class="ico">↗</span>Abrir vitrine online</button><div class="gp-acct-sep"></div><button type="button" class="gp-acct-item danger" onclick="closeAccountMenu();gogposLogout()"><span class="ico">⎋</span>Sair da conta</button></div></div></div></div>
 <section class="view active" id="view-dashboard"><div class="pagehead"><div><h1>Visão geral</h1><p>Um panorama rápido da sua operação.</p></div><div class="actions"><button class="btn" onclick="openModal('movement')">⇄ &nbsp;Registrar saída</button><button class="btn primary" onclick="openModal('purchase')">＋ &nbsp;Nova compra</button></div></div><div class="stats" id="stats"></div><div class="dashgrid"><div class="card"><div class="cardhead"><div><h3>Movimentação do estoque</h3><span>Entradas e saídas nos últimos 7 dias</span></div><span id="chartTotal"></span></div><div class="chart"><svg viewBox="0 0 620 170" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7566e9" stop-opacity=".22"/><stop offset="1" stop-color="#7566e9" stop-opacity="0"/></linearGradient></defs><g id="chartGrid"></g><path id="chartArea" class="area" d=""/><path id="chartLine" class="linechart" d=""/><g id="chartLabels"></g></svg></div><div class="legend"><span><i class="dot"></i>Itens movimentados</span></div></div><div class="card"><div class="cardhead"><div><h3>Estoque por categoria</h3><span>Distribuição dos itens cadastrados</span></div></div><div class="donutrow"><div class="donut" id="donut"><div class="donutlabel"><span id="donutTotal">0</span><small>unidades</small></div></div><div class="legendlist" id="categoryLegend"></div></div></div></div><div class="card tablecard"><div class="cardhead"><div><h3>Estoque para acompanhar</h3><span>Itens com baixo estoque ou sem unidades</span></div><span class="textpurple" onclick="navigate('products')">Ver produtos →</span></div><div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Situação</th><th>Preço de venda</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div></section>
 <section class="view" id="view-products">
   <div class="subtabs">
@@ -2337,7 +2349,6 @@ async function gpLoadErp(){
   
   document.getElementById('erpStoreSub').textContent=s.name||'Minha Loja';
   if(document.getElementById('sideStoreName'))document.getElementById('sideStoreName').textContent=s.name||'GogPos';
-  if(document.getElementById('crumbStore'))document.getElementById('crumbStore').textContent=s.name||'GogPos';
   if(document.getElementById('cloudAvatar'))document.getElementById('cloudAvatar').textContent=((s.name||window._gpUser?.email||'G')[0]).toUpperCase();
   if(document.getElementById('gpMenuStore'))document.getElementById('gpMenuStore').textContent=s.name||'Minha Loja';
   if(document.getElementById('gpMenuEmail'))document.getElementById('gpMenuEmail').textContent=window._gpUser?.email||'Conta conectada';
@@ -2536,7 +2547,6 @@ async function saveVitrineBranding(){
   if(error)return toast(error.message);
   window._gpStore=data;
   if(document.getElementById('erpStoreSub'))document.getElementById('erpStoreSub').textContent=data.name;
-  if(document.getElementById('crumbStore'))document.getElementById('crumbStore').textContent=data.name;
   populateVitrineBranding();
   save();
   toast('Personalização e rodapé salvos!');
@@ -2748,140 +2758,214 @@ async function markOrderPaid(orderId){
 }
 
 
+const GP_APP_VERSION = 'v2.4.0';
+const GP_APP_UPDATED = '19/12/2026';
+
+const GP_CHANGELOG = [
+  {
+    version: 'v2.4.0',
+    date: '19/12/2026',
+    current: true,
+    items: [
+      'Novo botão de versão e histórico de atualizações no canto superior esquerdo do painel.',
+      'Menu de conta centralizado no topo direito com troca de senha, e-mail da conta, atalhos para Vitrine/Configurações e Sair (removendo o botão duplicado da barra lateral).',
+      'Aba Formar Preço redesenhada com seleção de canal em botões (pills), atalhos rápidos de margem (20% a 100%) e comparativo em todos os canais.',
+      'Aba Minha Vitrine reorganizada em 2 colunas com barra de link rápido e 3 cards separados para os banners.',
+      'Novo botão "Exportar anúncios" (.xlsx) com SKU, título, descrição completa, estoque, fotos 1 a 6 e preços por canal — ideal para Mercado Livre.',
+      'Planilha de catálogo (.xlsx) atualizada com aba "Taxas dos canais", fórmulas automáticas de marketplaces, imposto separado, Categoria, Subcategoria e Sob encomenda.',
+      'Manuais atualizados com todos os novos fluxos do sistema.'
+    ]
+  },
+  {
+    version: 'v2.3.0',
+    date: '17/12/2026',
+    current: false,
+    items: [
+      'Upload de várias fotos por produto de uma vez, com opção de substituir fotos antigas automaticamente e limpar todas as fotos.',
+      'Correção na limpeza de imagens antigas no Supabase Storage usando nomes únicos com carimbo de tempo e regravação do erp_data.',
+      'Galeria da vitrine com setas (‹ ›), contador de fotos (1 / N) e atalhos de teclado.',
+      'Atalhos diretos para Cloudinary e ImgBB no cadastro de produto.'
+    ]
+  },
+  {
+    version: 'v2.2.0',
+    date: '15/12/2026',
+    current: false,
+    items: [
+      'Entrada de compras por nota fiscal com múltiplos itens em lote (produtos para estoque ou insumos/embalagens) e Kardex por fornecedor.',
+      'Financeiro com baixa parcial, histórico de pagamentos, edição de contas e coerência entre Tipo (A pagar/A receber) e Situação (Pago/Recebido).',
+      'Padronização global "SKU - Nome do produto" em seletores, compras, vendas, relatórios e Formar Preço.',
+      'Preços dos marketplaces movidos da tabela principal para dentro de "Visualizar produto", com divisórias e ordenação padrão pelos primeiros cadastrados.'
+    ]
+  },
+  {
+    version: 'v2.1.0',
+    date: '10/12/2026',
+    current: false,
+    items: [
+      'Lançamento da aba Manuais com guia sequencial em 10 passos.',
+      'Suporte a produtos "Sob encomenda" na vitrine e opção "Retirar / Entrega em mãos (Sem frete)".',
+      'Finalização de pedidos pelo WhatsApp gravando automaticamente em Pedidos & Vendas e Clientes.'
+    ]
+  }
+];
+
+function openChangelogModal(){
+  document.getElementById('modalTitle').textContent=`Versão ${GP_APP_VERSION} · Atualizações do GogPos`;
+  document.querySelector('.modal').style.width='min(680px,100%)';
+  document.querySelector('.modalfoot .btn').textContent='Fechar';
+  document.getElementById('modalBody').innerHTML=`
+    <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div>
+        <strong style="color:#5b21b6;font-size:14px">GogPos ERP ${esc(GP_APP_VERSION)}</strong>
+        <div style="font-size:12px;color:#6b7280;margin-top:2px">Última atualização em ${esc(GP_APP_UPDATED)} · Multi-tenant gratuito (Supabase + Vercel)</div>
+      </div>
+      <span class="pill" style="background:#ecfdf5;color:#15803d;font-weight:700">Atualizado</span>
+    </div>
+    ${GP_CHANGELOG.map(c=>`
+      <div class="gp-cl-item">
+        <div class="gp-cl-head">
+          <span class="gp-cl-tag ${c.current?'':'old'}">${esc(c.version)}${c.current?' · Atual':''}</span>
+          <span class="gp-cl-date">${esc(c.date)}</span>
+        </div>
+        <ul class="gp-cl-list">
+          ${c.items.map(it=>`<li>${esc(it)}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('modalSave').hidden=true;
+  document.getElementById('modalback').classList.add('show');
+}
+
 const GP_MANUALS = [
   {
     id: 'setup',
     step: 1,
     icon: '⚙️',
-    title: 'Configurações Iniciais & Taxas',
-    desc: 'Comece por aqui: ajuste seu WhatsApp, taxas de marketplace e backup antes de cadastrar os produtos.',
+    title: 'Configurações, Conta & Taxas',
+    desc: 'Ajuste as taxas dos marketplaces, gerencie sua senha no menu da conta no topo e acompanhe a versão do GogPos.',
     targetPage: 'settings',
     targetLabel: 'Ir para Configurações',
     steps: [
-      'Abra a aba Configurações no menu lateral.',
-      'Em "Perfis de taxas por canal", confira e ajuste a comissão (%), taxa extra, tarifa fixa e frete pago por você para Mercado Livre, Shopee, TikTok Shop e Venda Direta.',
-      'Clique em "Salvar taxas" — esses valores serão usados automaticamente na aba Formar preço e na tabela de Produtos.',
-      'Sempre que fizer grandes alterações, use "Exportar backup (.json)" para guardar uma cópia segura no seu computador.'
+      'No canto superior direito, clique no botão com o nome da sua loja para abrir o menu da conta: lá você pode alterar sua senha, enviar link de redefinição por e-mail ou sair da conta.',
+      'No canto superior esquerdo, clique no botão de versão (ex.: v2.4.0 · Novidades) sempre que quiser consultar o histórico de atualizações do sistema.',
+      'Em Configurações → Perfis de taxas por canal, confira comissão (%), taxa extra, tarifa fixa e frete para Mercado Livre Clássico/Premium, Shopee e TikTok Shop.',
+      'Clique em "Salvar taxas" e faça backups periódicos em "Exportar backup (.json)".'
     ],
-    tip: 'Começar pelas taxas evita ter que recalcular todos os produtos depois.'
+    tip: 'Use sempre o botão de versão para confirmar que o GitHub/Vercel já publicou a atualização mais recente.'
   },
   {
     id: 'vitrine',
     step: 2,
     icon: '🏪',
     title: 'Configurar Minha Vitrine Online',
-    desc: 'Defina nome, logo, cor principal, banners, rodapé e CEP de origem para o cálculo de frete.',
+    desc: 'Personalize identidade, link curto, rodapé, banners promocionais e CEP de origem em um painel de 2 colunas.',
     targetPage: 'vitrine',
     targetLabel: 'Ir para Minha Vitrine',
     steps: [
-      'Acesse a aba Minha Vitrine no menu lateral.',
-      'Preencha o WhatsApp da loja (com DDI 55 + DDD + número) e o CEP de origem de onde os pedidos saem.',
-      'Personalize a cor principal, logo e banners (você pode usar URL externa para economizar Storage).',
-      'Preencha o rodapé com informações de atendimento, redes sociais e formas de pagamento.',
-      'Clique em salvar e use o botão "Copiar link da vitrine" para divulgar sua loja no Instagram e WhatsApp.'
+      'Acesse Minha Vitrine no menu lateral. No topo você já vê o endereço da loja com atalhos para Copiar link, Abrir vitrine ↗ e Salvar tudo.',
+      'Na coluna da esquerda, preencha Identidade da loja (nome, slug, WhatsApp com DDI 55, CEP de origem, cor principal e logo).',
+      'Logo abaixo, complete Rodapé & Confiança (atendimento, redes sociais, formas de pagamento exibidas e CNPJ se desejar).',
+      'Na coluna da direita, envie os 3 banners promocionais (Principal Topo e 2 Laterais) e clique em "Salvar alterações da vitrine".'
     ],
-    tip: 'O cálculo de frete automático na vitrine sempre parte do CEP de origem configurado aqui.'
+    tip: 'O cálculo de frete na vitrine sempre parte do CEP de origem cadastrado aqui.'
   },
   {
     id: 'categories_products',
     step: 3,
     icon: '📦',
     title: 'Categorias & Cadastro de Produtos',
-    desc: 'Crie suas categorias primeiro e depois cadastre os produtos com SKU, estoque mínimo e opção Sob encomenda.',
+    desc: 'Organize categorias, cadastre itens com SKU padronizado, Sob encomenda e visualize os preços de marketplace no detalhe.',
     targetPage: 'products',
     targetLabel: 'Ir para Produtos',
     steps: [
-      'Em Produtos → Categorias, crie as categorias principais da sua loja (ex.: Funko Pop, Pokémon TCG, Action Figures).',
-      'Volte para Produtos → Produtos e clique em "+ Cadastrar produto".',
-      'Preencha Nome, SKU (código único, essencial para planilha e Formar preço), Categoria e Linha/Franquia.',
-      'Informe Quantidade atual e Estoque mínimo. Se o item for vendido sem estoque físico, marque "Sob encomenda (exibir na vitrine)".',
-      'Preencha Custo unitário, Frete de compra, Insumos/Embalagem e Preço de venda.'
+      'Em Produtos → Categorias, crie as categorias principais da sua loja (ex.: ACTION FIGURE, QUADROS DECORATIVOS).',
+      'Em Produtos → Produtos, clique em "+ Cadastrar produto" e preencha Nome, SKU único, Categoria, Linha/Franquia, Estoque e Custos.',
+      'Se o item for vendido mesmo com estoque zerado, marque "Sob encomenda (exibir na vitrine)".',
+      'Use os filtros e a ordenação (padrão: Primeiros cadastrados). Para ver os preços calculados de todos os marketplaces, clique para visualizar o produto.'
     ],
-    tip: 'Use um padrão simples de SKU (ex.: FUN-001, TCG-001) para localizar qualquer item rápido.'
+    tip: 'Em todas as abas (compras, vendas, relatórios e Formar preço), os produtos aparecem no padrão SKU - Nome.'
   },
   {
     id: 'cloud_photos',
     step: 4,
     icon: '☁️',
-    title: 'Fotos Detalhadas na Nuvem (3 a 4 fotos)',
-    desc: 'Organize fotos em pastas por categoria no Cloudinary ou ImgBB e cole os links diretos sem gastar o Supabase.',
+    title: 'Fotos Múltiplas & Substituição Limpa',
+    desc: 'Suba várias fotos de uma vez do computador ou cole links externos (Cloudinary/ImgBB) com substituição automática.',
     targetPage: 'products',
     targetLabel: 'Ir para Produtos',
     steps: [
-      'No cadastro de produto, clique em "Abrir Cloudinary (Pastas por categoria)" ou "Abrir ImgBB (Álbuns rápidos)" e crie sua conta gratuita.',
-      'Crie pastas separadas por categoria ou SKU (ex.: loja/funko-pop/fun-001).',
-      'Suba a foto principal do produto e mais 3 fotos detalhadas (frente, verso, detalhes da caixa).',
-      'Copie sempre o LINK DIRETO da imagem (terminando em .jpg, .png ou .webp). Links comuns do Google Drive não carregam direto no site.',
-      'Cole a foto inteira em "Foto principal" e as fotos detalhadas extras (uma por linha) em "Galeria de fotos reais".'
+      'No cadastro de produto, você pode selecionar várias fotos de uma vez pelo botão de upload — todas são convertidas para WebP leve automaticamente.',
+      'Deixe marcada a opção "Substituir fotos atuais ao escolher novas" quando quiser trocar as imagens sem misturar com as antigas, ou use "Limpar todas as fotos".',
+      'Para economizar os 1 GB do Storage gratuito do Supabase, prefira subir em pastas no Cloudinary ou ImgBB pelos atalhos do cadastro e colar os links diretos (.jpg/.png/.webp).',
+      'Na vitrine, o cliente navega entre as fotos usando as setas (‹ ›) e o contador.'
     ],
-    tip: 'Na vitrine, todas as fotos extras aparecem automaticamente em galeria com zoom para o cliente conferir a peça real.'
+    tip: 'Ao salvar fotos novas, o GogPos apaga as antigas daquele SKU no Storage e atualiza a vitrine sem cache velho.'
   },
   {
     id: 'supplies_kits',
     step: 5,
     icon: '🧰',
-    title: 'Compras, Insumos & Kits de Embalagem',
-    desc: 'Controle caixas, plástico bolha e fita em separado do estoque, monte kits e some o custo no valor de venda.',
+    title: 'Compras em Lote, Insumos & Kits',
+    desc: 'Lance notas com vários produtos ou insumos de uma vez, acompanhe o Kardex por fornecedor e monte kits de embalagem.',
     targetPage: 'purchases',
-    targetLabel: 'Ir para Compras & Insumos',
+    targetLabel: 'Ir para Compras',
     steps: [
-      'Em Compras → Insumos & Embalagens, cadastre cada material (ex.: Caixa Maleta, Plástico Bolha, Fita) com valor pago e quantidade da nota.',
-      'O sistema calcula automaticamente o custo unitário (ex.: R$ 1,10/caixa ou R$ 1,22/metro de bolha).',
-      'Monte um Kit de Embalagem combinando os insumos usados em cada envio (ex.: 1 caixa + 1m de bolha).',
-      'Clique em "Aplicar nos produtos" e deixe marcada a opção "Somar o valor do kit ao preço final de venda".',
-      'Você também pode selecionar o kit direto dentro da edição de qualquer produto pelo menu "Usar kit...".'
+      'Em Compras → Insumos & Embalagens, cadastre caixas, plástico bolha e fita para o sistema calcular o custo unitário real.',
+      'Monte Kits de Embalagem e aplique nos produtos marcando "Somar o valor do kit ao preço final de venda".',
+      'Ao registrar uma compra, escolha entre "Produtos para estoque" ou "Insumos / Embalagens" e marque vários itens da mesma nota de uma só vez.',
+      'Use o toggle "Atualizar estoque automaticamente" conforme desejar e acompanhe total de compras e valor gasto no Kardex de cada fornecedor.'
     ],
-    tip: 'Assim seu preço de venda já cobre toda a embalagem sem comer sua margem de lucro.'
+    tip: 'Assim seu custo base já inclui produto, frete de compra e embalagem sem comer a margem.'
   },
   {
     id: 'excel_sync',
     step: 6,
     icon: '📊',
-    title: 'Planilha Excel (.xlsx) com Fórmulas',
-    desc: 'Baixe o catálogo com fórmulas prontas de soma e margem, atualize vários produtos de uma vez e reimporte.',
+    title: 'Planilhas Excel (.xlsx) & Exportar Anúncios',
+    desc: 'Use "Exportar .xlsx" para atualizar preços/estoque com fórmulas e "Exportar anúncios" para levar SKU, descrição e fotos 1–6 para marketplaces.',
     targetPage: 'products',
     targetLabel: 'Ir para Produtos',
     steps: [
-      'Em Produtos, clique em "Exportar .xlsx" (ou "Modelo .xlsx" se estiver começando do zero).',
-      'A planilha já vem com fórmulas automáticas: Custo total = SOMA(E:I), Preço sugerido = J*(1+K), Lucro unitário e Lucro total.',
-      'Ajuste custos, quantidades e a margem desejada (%) diretamente no Excel ou Google Sheets.',
-      'Salve o arquivo e clique em "Importar .xlsx" no painel.',
-      'O GogPos atualiza produtos existentes pelo SKU ou Nome (preservando suas fotos) e sincroniza tudo com o Formar preço.'
+      'Em Produtos → "Modelo .xlsx" ou "Exportar .xlsx", você baixa o catálogo com duas abas: "Catálogo e custos" e "Taxas dos canais".',
+      'As colunas de custo total, venda direta, lucro e preços estimados de marketplaces usam fórmulas automáticas ligadas às taxas.',
+      'Reimportando pelo botão "Importar .xlsx", o GogPos atualiza custos, imposto, estoque, categoria, sob encomenda e preços de marketplaces pelo SKU sem apagar fotos.',
+      'Quando for preencher planilhas de anúncio em massa (ex.: Mercado Livre), use o botão "Exportar anúncios" para baixar SKU, título, descrição, estoque, fotos 1 a 6 e preços de todos os canais.'
     ],
-    tip: 'Nunca altere o SKU de um produto já cadastrado se quiser apenas atualizar preço e estoque.'
+    tip: 'Mantenha o SKU igual na planilha e no sistema para a sincronização atualizar o produto certo.'
   },
   {
     id: 'pricing',
     step: 7,
     icon: '％',
-    title: 'Formar Preço (Direto & Marketplaces)',
-    desc: 'Busque pelo SKU exato ou lista com mini foto, calcule o preço por canal e salve direto no produto.',
+    title: 'Formar Preço (Novo Layout)',
+    desc: 'Digite o SKU, clique no botão (pill) do canal, escolha um atalho de margem e compare todos os canais na mesma tela.',
     targetPage: 'pricing',
     targetLabel: 'Ir para Formar preço',
     steps: [
-      'Abra a aba Formar preço.',
-      'Digite o código no campo "Buscar por SKU exato" — ao digitar corretamente, o produto carrega na hora — ou escolha na lista suspensa com mini foto e SKU primeiro.',
-      'Selecione o Canal de venda (Venda direta, ML Clássico, ML Premium, Shopee, TikTok Shop).',
-      'Ajuste Impostos (%) e Margem sobre o custo (%) para ver o lucro líquido estimado.',
-      'Clique em "Salvar preço neste canal" para atualizar a coluna Preços Marketplaces na tabela de Produtos (ou em "Salvar também como Preço Direto").'
+      'Abra Formar preço e digite o código em "Buscar por SKU exato" ou escolha o item no seletor visual com mini foto.',
+      'Clique no botão (pill) do canal desejado (Venda direta, ML Clássico, ML Premium, Shopee ou TikTok Shop).',
+      'Use os atalhos de margem (20%, 35%, 50%, 75%, 100%) ou digite uma margem personalizada e ajuste imposto sobre a venda se houver.',
+      'Clique em "Salvar preço neste canal" (ou "Salvar também como Preço Direto"). Abaixo, a grade "Todos os canais deste produto" mostra todos os preços lado a lado.'
     ],
-    tip: 'A margem aqui é calculada sobre o custo total (produto + frete de compra + kit de embalagem).'
+    tip: 'Sempre confira o degrau de R$ 79 no Mercado Livre antes de fechar o preço final de itens leves.'
   },
   {
     id: 'orders_vitrine',
     step: 8,
     icon: '🛒',
     title: 'Pedidos da Vitrine & Rastreio',
-    desc: 'Acompanhe pedidos recebidos pelo WhatsApp, escolha Sem frete/Entrega em mãos e envie código de rastreio.',
+    desc: 'Receba pedidos pelo WhatsApp com opção Retirar/Entrega em mãos e envie rastreio em 1 clique.',
     targetPage: 'orders',
     targetLabel: 'Ir para Pedidos & Vendas',
     steps: [
-      'Na vitrine, o cliente adiciona os produtos, escolhe o frete (ou "Retirar / Entrega em mãos - Sem frete") e preenche nome, CPF, e-mail, WhatsApp e endereço.',
-      'Ao clicar em "Finalizar pedido pelo WhatsApp", o pedido é gravado automaticamente em Pedidos & Vendas e o cliente é cadastrado na aba Clientes.',
-      'Use "👁 Detalhes" para ver todos os dados prontos para copiar na etiqueta de envio.',
-      'Após postar, preencha o código e o link de rastreio, clique em "Salvar rastreio" e envie em 1 clique por WhatsApp ou E-mail.'
+      'Na vitrine, o cliente escolhe o frete (ou "Retirar / Entrega em mãos - Sem frete"), informa os dados e clica em "Finalizar pedido pelo WhatsApp".',
+      'O pedido entra automaticamente em Pedidos & Vendas e o cliente é cadastrado na aba Clientes.',
+      'Clique em "Detalhes" para copiar endereço e itens para a etiqueta de envio.',
+      'Ao postar, salve o código/link de rastreio e envie para o cliente por WhatsApp ou E-mail.'
     ],
-    tip: 'Ao abrir Visão geral, Pedidos ou Clientes, o painel já busca novos pedidos automaticamente.'
+    tip: 'Ao abrir Visão geral, Pedidos ou Clientes, o painel sincroniza novos pedidos automaticamente.'
   },
   {
     id: 'pdv_sales',
@@ -2892,28 +2976,28 @@ const GP_MANUALS = [
     targetPage: 'pdv',
     targetLabel: 'Ir para PDV',
     steps: [
-      'Para vendas com vários itens na hora, use a aba PDV (Ponto de venda), busque os produtos, informe pagamento e finalize.',
+      'Para vendas com vários itens, use a aba Ponto de venda (PDV), selecione os produtos e finalize com a forma de pagamento.',
       'Para vendas individuais rápidas, use "+ Registrar venda" em Pedidos & Vendas → Vendas.',
-      'Toda venda registrada dá baixa automática no estoque e cria a movimentação no Kardex.',
-      'Se precisar cancelar uma venda, use o botão de estorno para devolver as unidades ao estoque.'
+      'Toda venda dá baixa automática no estoque e registra a saída no Kardex.',
+      'Se cancelar uma venda, o estorno devolve a unidade ao estoque.'
     ],
-    tip: 'Clientes cadastrados podem ser vinculados na venda para manter o histórico completo.'
+    tip: 'Vincular o cliente na venda ajuda a manter o histórico de compras recorrentes.'
   },
   {
     id: 'customers_finance',
     step: 10,
     icon: '📈',
-    title: 'Clientes, Financeiro, Caixa & Relatórios',
-    desc: 'Acompanhe contas a pagar/receber, abertura de caixa, Kardex de estoque e exporte relatórios em CSV, Excel ou PDF.',
+    title: 'Clientes, Financeiro (Baixa Parcial) & Relatórios',
+    desc: 'Controle contas a pagar/receber com baixa parcial, edição, caixa diário, Kardex e relatórios exportáveis.',
     targetPage: 'finance',
     targetLabel: 'Ir para Financeiro',
     steps: [
-      'Na aba Clientes, confira todos os clientes cadastrados automaticamente pela vitrine ou manualmente, e exporte em CSV/Excel quando quiser.',
-      'Em Financeiro → Contas, controle pagamentos de fornecedores/insumos e recebimentos pendentes.',
-      'Em Financeiro → Caixa, abra e feche o caixa do dia acompanhando entradas e retiradas.',
+      'Na aba Clientes, gerencie os cadastros vindos da vitrine ou manuais e exporte em CSV/Excel.',
+      'Em Financeiro → Contas, dê baixa total ou parcial em notas/pagamentos (com histórico), e edite qualquer lançamento pelo ícone de lápis.',
+      'Em Financeiro → Caixa, abra e feche o caixa acompanhando entradas e retiradas.',
       'Em Financeiro → Relatórios, gere Vendas, Kardex por produto, Clientes e Posição de estoque para imprimir/PDF ou exportar em .xlsx.'
     ],
-    tip: 'Consulte o Kardex sempre que quiser conferir todas as entradas, saídas e ajustes de um SKU.'
+    tip: 'Consulte o Kardex sempre que quiser revisar entradas, saídas e ajustes de um SKU.'
   }
 ];
 
