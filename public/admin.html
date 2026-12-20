@@ -499,7 +499,7 @@
           <div class="field"><label>Link curto (slug)</label><input id="cfgStoreSlug" placeholder="Ex: minha-loja"></div>
           <div class="field"><label>WhatsApp da vitrine</label><input id="cfgStoreWa" placeholder="5511999999999"></div>
           <div class="field"><label>CEP de origem (frete)</label><input id="cfgStoreZip" placeholder="00000000"></div>
-          <div class="field"><label>Cor principal</label><input id="cfgStoreColor" type="color" value="#7c3aed" style="height:40px;padding:4px;cursor:pointer"></div>
+          <div class="field"><label>Cor principal (cabeçalho em degradê)</label><input id="cfgStoreColor" type="color" value="#7c3aed" style="height:40px;padding:4px;cursor:pointer" oninput="gpPreviewHeaderGradient(this.value)"><div id="cfgHeaderPreview" style="margin-top:6px;height:28px;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)">Prévia do cabeçalho</div></div>
           <div class="field"><label>Logo da loja (PNG/JPG)</label><input id="cfgStoreLogo" type="file" accept="image/*"></div>
         </div>
       </div>
@@ -3384,6 +3384,38 @@ async function gpSendPasswordReset(){
     toast('Erro ao enviar link de redefinição.');
   }
 }
+
+
+function gpHexToHsl(hex){
+  let h=String(hex||'').trim().replace('#','');
+  if(h.length===3)h=h.split('').map(c=>c+c).join('');
+  if(!/^[0-9a-fA-F]{6}$/.test(h))return null;
+  let r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b);
+  let hue=0,sat=0,l=(max+min)/2;
+  if(max!==min){
+    const d=max-min;
+    sat=l>0.5?d/(2-max-min):d/(max+min);
+    if(max===r)hue=(g-b)/d+(g<b?6:0);
+    else if(max===g)hue=(b-r)/d+2;
+    else hue=(r-g)/d+4;
+    hue/=6;
+  }
+  return {h:Math.round(hue*360),s:Math.round(sat*100),l:Math.round(l*100),lum:0.299*r+0.587*g+0.114*b};
+}
+function gpPreviewHeaderGradient(hex){
+  const el=document.getElementById('cfgHeaderPreview');
+  if(!el)return;
+  const c=gpHexToHsl(hex);
+  if(!c)return;
+  const startL=Math.max(8,Math.min(34,c.l-28));
+  const midL=Math.max(14,Math.min(46,c.l-12));
+  const endL=Math.max(20,Math.min(62,c.l));
+  const sH=(c.h-8+360)%360,eH=(c.h+10)%360;
+  el.style.background=`linear-gradient(90deg, hsl(${sH},${Math.min(92,c.s+8)}%,${startL}%) 0%, hsl(${c.h},${Math.min(90,c.s+4)}%,${midL}%) 58%, hsl(${eH},${Math.min(90,c.s)}%,${endL}%) 100%)`;
+  el.style.color=c.lum>0.72?'#111827':'#ffffff';
+}
+setTimeout(()=>{const ci=document.getElementById('cfgStoreColor');if(ci)gpPreviewHeaderGradient(ci.value);},200);
 
 </script></body></html>
 
