@@ -1751,9 +1751,29 @@ async function gogposLogout(){
   location.reload();
 }
 
+function gpGetVitrineUrl(){
+  const slug=String(window._gpStore?.slug||document.getElementById('cfgStoreSlug')?.value||'').trim();
+  if(!slug)return '';
+  const base=(location.protocol==='http:'||location.protocol==='https:')?(location.origin+'/vitrine.html'):'./vitrine.html';
+  return base+'?loja='+encodeURIComponent(slug);
+}
+
 function openMyVitrine(){
-  if(!window._gpStore)return;
-  window.open('./vitrine.html?loja='+encodeURIComponent(window._gpStore.slug),'_blank');
+  const url=gpGetVitrineUrl();
+  if(!url){
+    if(typeof toast==='function')toast('Loja ainda carregando ou sem link curto (slug). Verifique em Minha Vitrine.');
+    return;
+  }
+  const win=window.open(url,'_blank','noopener');
+  if(!win){
+    const a=document.createElement('a');
+    a.href=url;
+    a.target='_blank';
+    a.rel='noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
 }
 
 function openStoreSetupModal(){
@@ -2553,8 +2573,11 @@ async function saveVitrineBranding(){
 }
 
 function copyVitrineLink(){
-  if(!window._gpStore)return;
-  const url=`${location.origin}/vitrine.html?loja=${window._gpStore.slug}`;
+  const url=gpGetVitrineUrl();
+  if(!url){
+    if(typeof toast==='function')toast('Loja ainda carregando ou sem link curto (slug). Verifique em Minha Vitrine.');
+    return;
+  }
   navigator.clipboard?.writeText(url).then(()=>toast('Link da vitrine copiado!')).catch(()=>prompt('Copie o link:',url));
 }
 
