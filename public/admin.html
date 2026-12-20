@@ -2437,7 +2437,7 @@ function populateVitrineBranding(){
   if(g('cfgStoreSlug'))g('cfgStoreSlug').value=s.slug||'';
   if(g('cfgStoreWa'))g('cfgStoreWa').value=s.whatsapp||db.catalogWhatsApp||'';
   if(g('cfgStoreZip'))g('cfgStoreZip').value=s.origin_zip||'';
-  if(g('cfgStoreColor')&&s.primary_color)g('cfgStoreColor').value=s.primary_color;
+  if(g('cfgStoreColor')&&s.primary_color){g('cfgStoreColor').value=s.primary_color;if(typeof gpPreviewHeaderGradient==='function')gpPreviewHeaderGradient(s.primary_color);}
   if(g('cfgStoreUrlPreview'))g('cfgStoreUrlPreview').textContent=`${location.origin}/vitrine.html?loja=${s.slug}`;
   const ft=db.storefrontFooter||(s.erp_data&&s.erp_data.storefrontFooter)||{};
   if(g('cfgCnpj'))g('cfgCnpj').value=ft.cnpj||'';
