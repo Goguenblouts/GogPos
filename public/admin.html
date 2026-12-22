@@ -1089,10 +1089,10 @@ function viewPurchaseNote(pid){
       <span class="pill ${x.stockUpdated===false?'gray':'ok'}">${x.stockUpdated===false?'Só financeiro/histórico (sem mexer no estoque)':'Entrada feita no estoque'}</span>
     </div>
     ${x.note?`<p style="font-size:12px;color:var(--muted);margin:0 0 10px"><b>Observação:</b> ${esc(x.note)}</p>`:''}
-    <div class="tablewrap"><table><thead><tr><th>Item</th><th>Qtd.</th><th>Custo un.</th>${isSupply?'':'<th>Frete un.</th><th>Emb. un.</th>'}<th>Subtotal</th></tr></thead><tbody>
+    <div class="tablewrap"><table><thead><tr><th>Item</th><th>Qtd.</th><th>Custo un.</th><th>Frete un.</th>${isSupply?'':'<th>Emb. un.</th>'}<th>Subtotal</th></tr></thead><tbody>
       ${items.map(it=>{
         const sub=Number(it.qty||0)*(Number(it.cost||0)+Number(it.freight||0)+Number(it.supplies||0));
-        return `<tr><td>${it.sku?`<span class="gp-sku-badge">${esc(it.sku)}</span>`:''}${esc(it.name)}</td><td>${it.qty}</td><td>${money(it.cost)}</td>${isSupply?'':`<td>${money(it.freight||0)}</td><td>${money(it.supplies||0)}</td>`}<td><b>${money(sub)}</b></td></tr>`;
+        return `<tr><td>${it.sku?`<span class="gp-sku-badge">${esc(it.sku)}</span>`:''}${esc(it.name)}</td><td>${it.qty}</td><td>${money(it.cost)}</td><td>${money(it.freight||0)}</td>${isSupply?'':`<td>${money(it.supplies||0)}</td>`}<td><b>${money(sub)}</b></td></tr>`;
       }).join('')}
     </tbody></table></div>
     ${Number(x.noteFreight||0)>0?`<div class="quickrow" style="margin-top:8px"><span>Frete da nota (rateado nos itens)</span><b>${money(x.noteFreight)}</b></div>`:''}<div class="gp-ptotal-bar"><span>Total da nota</span><strong>${money(gpPurchaseTotal(x))}</strong></div>
@@ -1540,6 +1540,7 @@ else if(kind==='account'){let kindName=data==='payable'?'payable':'receivable';t
     <div class="field"><label>Estoque atual (${esc(data.unit||'un/m')}) *</label><input name="qty" type="number" min="0" step="0.01" value="${data.qty??0}" required></div>
     <div class="field"><label>Estoque mínimo de alerta</label><input name="minQty" type="number" min="0" step="0.01" value="${data.minQty??5}"></div>
     <div class="field"><label>Valor pago no lote / NF (R$)</label><input name="totalPaid" type="number" min="0" step="0.01" value="${data.totalPaid??0}" placeholder="Ex: 60.00"></div>
+    <div class="field"><label>Frete pago no lote / NF (R$)</label><input name="freightPaid" type="number" min="0" step="0.01" value="${data.freightPaid??0}" placeholder="Ex: 15.00"></div>
     <div class="field"><label>Qtd. que veio no lote / NF</label><input name="packQty" type="number" min="0.01" step="0.01" value="${data.packQty??(data.qty||1)}" placeholder="Ex: 100 (metros ou un.)"></div>
     <div class="field"><label>Fornecedor (opcional)</label><select name="supplierId"><option value="">Selecione</option>${supps}</select></div>
     <div class="field full"><label>Número da NF / Observação</label><input name="note" value="${esc(data.note||'')}" placeholder="Ex: NF 1234 — Compra inicial"></div>
@@ -1547,14 +1548,14 @@ else if(kind==='account'){let kindName=data==='payable'?'payable':'receivable';t
   saveFn=f=>{
     if(!f.name.trim())throw Error('Informe o nome do insumo.');
     const qty=Math.max(0,Number(f.qty||0)),minQty=Math.max(0,Number(f.minQty||0));
-    const totalPaid=Math.max(0,Number(f.totalPaid||0)),packQty=Math.max(0.01,Number(f.packQty||qty||1));
-    const unitCost=totalPaid>0?Number((totalPaid/packQty).toFixed(4)):Number(data.unitCost||0);
+    const totalPaid=Math.max(0,Number(f.totalPaid||0)),freightPaid=Math.max(0,Number(f.freightPaid||0)),packQty=Math.max(0.01,Number(f.packQty||qty||1));
+    const unitCost=(totalPaid+freightPaid)>0?Number(((totalPaid+freightPaid)/packQty).toFixed(4)):Number(data.unitCost||0);
     db.suppliesItems=db.suppliesItems||[];
     if(data.id){
       const s=db.suppliesItems.find(x=>x.id===data.id);
-      if(s)Object.assign(s,{name:f.name.trim(),unit:f.unit,qty,minQty,totalPaid,packQty,unitCost,supplierId:f.supplierId,note:f.note,updatedAt:dateBack(0)});
+      if(s)Object.assign(s,{name:f.name.trim(),unit:f.unit,qty,minQty,totalPaid,freightPaid,packQty,unitCost,supplierId:f.supplierId,note:f.note,updatedAt:dateBack(0)});
     }else{
-      db.suppliesItems.unshift({id:id(),name:f.name.trim(),unit:f.unit,qty,minQty,totalPaid,packQty,unitCost,supplierId:f.supplierId,note:f.note,updatedAt:dateBack(0)});
+      db.suppliesItems.unshift({id:id(),name:f.name.trim(),unit:f.unit,qty,minQty,totalPaid,freightPaid,packQty,unitCost,supplierId:f.supplierId,note:f.note,updatedAt:dateBack(0)});
     }
     recalcPackagingKits();
   };
@@ -3189,8 +3190,8 @@ function gpRenderPurchaseItems() {
       ${sel ? `<div class="gp-pitem-inputs ${isProd ? '' : 'supply-cols'}">
         <label>Qtd.<input type="number" min="0.01" step="${isProd?'1':'0.01'}" value="${sel.qty}" oninput="gpUpdatePurchaseItemField('${x.id}','qty',this.value)"></label>
         <label>Custo un. (R$)<input type="number" min="0" step="0.01" value="${sel.cost}" oninput="gpUpdatePurchaseItemField('${x.id}','cost',this.value)"></label>
-        ${isProd ? `<label>Frete un. (R$)<input type="number" min="0" step="0.01" value="${sel.freight}" oninput="gpUpdatePurchaseItemField('${x.id}','freight',this.value)"></label>
-        <label>Emb. un. (R$)<input type="number" min="0" step="0.01" value="${sel.supplies}" oninput="gpUpdatePurchaseItemField('${x.id}','supplies',this.value)"></label>` : ''}
+        <label>Frete un. (R$)<input type="number" min="0" step="0.01" value="${sel.freight||0}" oninput="gpUpdatePurchaseItemField('${x.id}','freight',this.value)"></label>
+        ${isProd ? `<label>Emb. un. (R$)<input type="number" min="0" step="0.01" value="${sel.supplies}" oninput="gpUpdatePurchaseItemField('${x.id}','supplies',this.value)"></label>` : ''}
       </div>` : ''}
     </div>`;
   }).join('');
@@ -3232,7 +3233,7 @@ function gpSavePurchaseNote() {
     const qty = Number(row.qty || 0);
     if (qty <= 0) return;
     const cost = Number(row.cost || 0);
-    const freight = isProd ? Number(row.freight || 0) : 0;
+    const freight = Number(row.freight || 0);
     const supplies = isProd ? Number(row.supplies || 0) : 0;
     const lineVal = qty * (cost + freight + supplies);
     rawItemsTotal += lineVal;
@@ -3269,7 +3270,7 @@ function gpSavePurchaseNote() {
     } else {
       const s = (db.suppliesItems || []).find(x => x.id === itemId);
       if (!s) return;
-      const unitCostWithFreight = Number((cost + extraFreightPerUnit).toFixed(4));
+      const unitCostWithFreight = Number((cost + freight + extraFreightPerUnit).toFixed(4));
       if (updateStock) {
         const oldQty = Number(s.qty || 0);
         const combined = oldQty + qty;
@@ -3277,7 +3278,7 @@ function gpSavePurchaseNote() {
         s.qty = Number(combined.toFixed(2));
         if (typeof recalcPackagingKits === 'function') recalcPackagingKits();
       }
-      items.push({ id: s.id, sku: '', name: s.name, unit: s.unit || 'un', qty, cost, freight: Number(extraFreightPerUnit.toFixed(4)), supplies: 0 });
+      items.push({ id: s.id, sku: '', name: s.name, unit: s.unit || 'un', qty, cost, freight: Number((freight + extraFreightPerUnit).toFixed(4)), supplies: 0 });
     }
   });
 
