@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#1e063b" />
-  <link rel="icon" type="image/png" href="./assets/goguen-icone.png" />
+  <link id="dynamicFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b21b6'/%3E%3Ctext x='50%25' y='55%25' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='middle'%3EG%3C/text%3E%3C/svg%3E" />
   <title>Vitrine Online | GogPos</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
@@ -242,7 +242,7 @@
   <header class="hero">
     <div class="head-inner">
       <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
-        <span class="mark"><img id="storeLogoImg" src="./assets/goguen-icone.png" alt="Logo da loja" /></span>
+        <span class="mark"><img id="storeLogoImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b21b6'/%3E%3C/svg%3E" alt="Logo da loja" /></span>
         <span>
           <span class="brand-name" id="storeName">Carregando loja...</span>
           <span class="brand-sub" id="storeSub">Peças selecionadas · Loja Oficial</span>
@@ -563,7 +563,16 @@
       document.getElementById("storeName").textContent = s.name.toUpperCase();
       document.getElementById("footerStore").textContent = s.name.toUpperCase();
       renderStoreFooter(s);
-      if (s.logo_url) document.getElementById("storeLogoImg").src = s.logo_url;
+      const storeIconColor = s.primary_color || "#5b21b6";
+      const storeInitial = String(s.name || "L").trim().charAt(0).toUpperCase().replace(/[^A-Z0-9]/g, "") || "L";
+      const fallbackIconSvg = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${storeIconColor}"/><text x="50%" y="55%" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="white" text-anchor="middle" dominant-baseline="middle">${storeInitial}</text></svg>`)}`;
+      const finalStoreIcon = s.logo_url || fallbackIconSvg;
+      const logoImgEl = document.getElementById("storeLogoImg");
+      if (logoImgEl) logoImgEl.src = finalStoreIcon;
+      let favEl = document.getElementById("dynamicFavicon");
+      if (!favEl) { favEl = document.createElement("link"); favEl.id = "dynamicFavicon"; favEl.rel = "icon"; document.head.appendChild(favEl); }
+      favEl.removeAttribute("type");
+      favEl.href = finalStoreIcon;
       if (s.primary_color) {
         applyStoreTheme(s.primary_color);
       }
