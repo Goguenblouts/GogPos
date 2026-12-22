@@ -1095,7 +1095,7 @@ function viewPurchaseNote(pid){
         return `<tr><td>${it.sku?`<span class="gp-sku-badge">${esc(it.sku)}</span>`:''}${esc(it.name)}</td><td>${it.qty}</td><td>${money(it.cost)}</td>${isSupply?'':`<td>${money(it.freight||0)}</td><td>${money(it.supplies||0)}</td>`}<td><b>${money(sub)}</b></td></tr>`;
       }).join('')}
     </tbody></table></div>
-    <div class="gp-ptotal-bar"><span>Total da nota</span><strong>${money(gpPurchaseTotal(x))}</strong></div>
+    ${Number(x.noteFreight||0)>0?`<div class="quickrow" style="margin-top:8px"><span>Frete da nota (rateado nos itens)</span><b>${money(x.noteFreight)}</b></div>`:''}<div class="gp-ptotal-bar"><span>Total da nota</span><strong>${money(gpPurchaseTotal(x))}</strong></div>
   `;
   document.getElementById('modalSave').hidden=true;
   document.querySelector('.modalfoot .btn').textContent='Fechar';
@@ -3091,7 +3091,8 @@ function openPurchaseNoteModal(data = {}) {
       <div class="field"><label>Fornecedor</label><select id="gpPurSupplier"><option value="">Selecione (opcional)</option>${supps}</select></div>
       <div class="field"><label>Data da compra</label><input id="gpPurDate" type="date" value="${data.date||dateBack(0)}"></div>
       <div class="field"><label>Nº da Nota / Pedido</label><input id="gpPurNoteCode" placeholder="Ex.: NF 00123 ou AliExpress #884"></div>
-      <div class="field"><label>Observação</label><input id="gpPurNote" placeholder="Condição, lote, cartão usado..."></div>
+      <div class="field"><label>Frete da nota (R$)</label><input id="gpPurNoteFreight" type="number" min="0" step="0.01" value="${Number(data.noteFreight||0)}" placeholder="0,00" oninput="gpCalcPurchaseTotal()"><small style="color:var(--muted)">Rateado automaticamente nos itens e somado ao total.</small></div>
+      <div class="field full"><label>Observação</label><input id="gpPurNote" placeholder="Condição, lote, cartão usado..."></div>
     </div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;padding:8px 10px;border-radius:8px;background:#f5f3ff;font-size:12px">
       <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#4c1d95"><input type="checkbox" id="gpPurUpdateStock" checked style="width:auto;margin:0"> Atualizar estoque automaticamente (desmarque se já lançou manual)</label>
@@ -3197,14 +3198,16 @@ function gpRenderPurchaseItems() {
 
 function gpCalcPurchaseTotal() {
   const keys = Object.keys(_gpPurState.selected);
-  let total = 0;
+  let itemsTotal = 0;
   keys.forEach(k => {
     const it = _gpPurState.selected[k];
-    total += Number(it.qty || 0) * (Number(it.cost || 0) + Number(it.freight || 0) + Number(it.supplies || 0));
+    itemsTotal += Number(it.qty || 0) * (Number(it.cost || 0) + Number(it.freight || 0) + Number(it.supplies || 0));
   });
+  const noteFreight = Math.max(0, Number(document.getElementById('gpPurNoteFreight')?.value || 0));
+  const total = itemsTotal + noteFreight;
   const cnt = document.getElementById('gpPurSelectedCount');
   const tot = document.getElementById('gpPurTotalVal');
-  if (cnt) cnt.textContent = `${keys.length} item(ns) marcado(s)`;
+  if (cnt) cnt.textContent = `${keys.length} item(ns) marcado(s)` + (noteFreight > 0 ? ` · Itens ${money(itemsTotal)} + Frete ${money(noteFreight)}` : '');
   if (tot) tot.textContent = money(total);
 }
 
@@ -3215,13 +3218,15 @@ function gpSavePurchaseNote() {
   const date = document.getElementById('gpPurDate')?.value || dateBack(0);
   const noteCode = (document.getElementById('gpPurNoteCode')?.value || '').trim();
   const note = (document.getElementById('gpPurNote')?.value || '').trim();
+  const noteFreight = Math.max(0, Number(document.getElementById('gpPurNoteFreight')?.value || 0));
   const updateStock = !!document.getElementById('gpPurUpdateStock')?.checked;
   const addPayable = !!document.getElementById('gpPurAddPayable')?.checked;
   const isProd = _gpPurState.type === 'product';
   const supName = supplier(supplierId)?.name || '';
-  const items = [];
-  let grandTotal = 0;
 
+  const validRows = [];
+  let rawItemsTotal = 0;
+  let totalQtyAll = 0;
   keys.forEach(itemId => {
     const row = _gpPurState.selected[itemId];
     const qty = Number(row.qty || 0);
@@ -3229,36 +3234,55 @@ function gpSavePurchaseNote() {
     const cost = Number(row.cost || 0);
     const freight = isProd ? Number(row.freight || 0) : 0;
     const supplies = isProd ? Number(row.supplies || 0) : 0;
-    grandTotal += qty * (cost + freight + supplies);
+    const lineVal = qty * (cost + freight + supplies);
+    rawItemsTotal += lineVal;
+    totalQtyAll += qty;
+    validRows.push({ itemId, qty, cost, freight, supplies, lineVal });
+  });
+
+  if (!validRows.length) return toast('Informe quantidade maior que zero para os itens.');
+
+  const items = [];
+  let itemsSubtotal = 0;
+  validRows.forEach(vr => {
+    const { itemId, qty, cost, freight, supplies, lineVal } = vr;
+    const share = noteFreight > 0
+      ? (rawItemsTotal > 0 ? noteFreight * (lineVal / rawItemsTotal) : noteFreight * (qty / totalQtyAll))
+      : 0;
+    const extraFreightPerUnit = share / qty;
+    itemsSubtotal += lineVal;
 
     if (isProd) {
       const p = product(itemId);
       if (!p) return;
+      const unitFreightTotal = Number((freight + extraFreightPerUnit).toFixed(2));
       if (updateStock) {
         const oldQty = Number(p.qty || 0);
         const combined = oldQty + qty;
         p.cost = combined ? Number(((Number(p.cost || 0) * oldQty + cost * qty) / combined).toFixed(2)) : cost;
-        if (freight > 0) p.inboundFreight = combined ? Number(((Number(p.inboundFreight || 0) * oldQty + freight * qty) / combined).toFixed(2)) : freight;
+        if (unitFreightTotal > 0) p.inboundFreight = combined ? Number(((Number(p.inboundFreight || 0) * oldQty + unitFreightTotal * qty) / combined).toFixed(2)) : unitFreightTotal;
         if (supplies > 0) p.supplies = supplies;
         p.qty = combined;
         db.movements.unshift({ id: id(), date, type: 'Entrada', productId: p.id, qty, note: `Compra${noteCode ? ' ' + noteCode : ''}${supName ? ' · ' + supName : ''}${note ? ' · ' + note : ''}` });
       }
-      items.push({ id: p.id, sku: p.sku || '', name: p.name, qty, cost, freight, supplies });
+      items.push({ id: p.id, sku: p.sku || '', name: p.name, qty, cost, freight: unitFreightTotal, supplies });
     } else {
       const s = (db.suppliesItems || []).find(x => x.id === itemId);
       if (!s) return;
+      const unitCostWithFreight = Number((cost + extraFreightPerUnit).toFixed(4));
       if (updateStock) {
         const oldQty = Number(s.qty || 0);
         const combined = oldQty + qty;
-        s.unitCost = combined ? Number(((Number(s.unitCost || 0) * oldQty + cost * qty) / combined).toFixed(4)) : cost;
+        s.unitCost = combined ? Number(((Number(s.unitCost || 0) * oldQty + unitCostWithFreight * qty) / combined).toFixed(4)) : unitCostWithFreight;
         s.qty = Number(combined.toFixed(2));
         if (typeof recalcPackagingKits === 'function') recalcPackagingKits();
       }
-      items.push({ id: s.id, sku: '', name: s.name, unit: s.unit || 'un', qty, cost, freight: 0, supplies: 0 });
+      items.push({ id: s.id, sku: '', name: s.name, unit: s.unit || 'un', qty, cost, freight: Number(extraFreightPerUnit.toFixed(4)), supplies: 0 });
     }
   });
 
   if (!items.length) return toast('Informe quantidade maior que zero para os itens.');
+  const grandTotal = Number((itemsSubtotal + noteFreight).toFixed(2));
   db.purchases.unshift({
     id: id(),
     purchaseType: _gpPurState.type,
@@ -3266,9 +3290,10 @@ function gpSavePurchaseNote() {
     supplierId,
     noteCode,
     note,
+    noteFreight: Number(noteFreight.toFixed(2)),
     stockUpdated: updateStock,
     items,
-    total: Number(grandTotal.toFixed(2))
+    total: grandTotal
   });
 
   if (addPayable && grandTotal > 0) {
@@ -3277,7 +3302,7 @@ function gpSavePurchaseNote() {
       id: id(),
       description: `Compra ${isProd ? 'de produtos' : 'de insumos'}${noteCode ? ' · ' + noteCode : ''} (${items.length} item(ns))`,
       party: supName || 'Fornecedor',
-      amount: Number(grandTotal.toFixed(2)),
+      amount: grandTotal,
       dueDate: date,
       category: isProd ? 'Compra de estoque' : 'Insumos / Embalagens',
       status: 'Em aberto'
